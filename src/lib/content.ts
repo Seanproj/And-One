@@ -5,6 +5,7 @@ import { SHOW_DRAFTS } from 'astro:env/server';
 export type Article = CollectionEntry<'articles'>;
 export type Product = CollectionEntry<'products'>;
 export type Brand = CollectionEntry<'brands'>;
+export type Model = CollectionEntry<'models'>;
 
 /**
  * 개발 서버에서는 draft(SAMPLE 포함)도 보이고, 프로덕션 빌드에서는 숨긴다.
@@ -26,6 +27,11 @@ export async function getProducts(): Promise<Product[]> {
 
 export async function getBrands(): Promise<Brand[]> {
   const all = await getCollection('brands');
+  return all.sort((a, b) => a.data.name.localeCompare(b.data.name, 'en'));
+}
+
+export async function getModels(): Promise<Model[]> {
+  const all = await getCollection('models');
   return all.sort((a, b) => a.data.name.localeCompare(b.data.name, 'en'));
 }
 
@@ -118,3 +124,37 @@ export const STATUS_LABEL: Record<ReleaseStatus, string> = {
   tba: 'TBA',
   inline: 'INLINE',
 };
+
+export const modelHref = (id: string) => url(`/models/${id}/`);
+
+export const DROP_METHOD_LABEL = {
+  fcfs: '선착순',
+  raffle: '추첨',
+  'in-store': '매장 한정',
+  'app-draw': '앱 드로우',
+} as const;
+
+export const SIZING_LABEL = {
+  'true-to-size': '정사이즈',
+  'half-down': '반 치수 작게',
+  'half-up': '반 치수 크게',
+  'full-down': '한 치수 작게',
+  'full-up': '한 치수 크게',
+} as const;
+
+export const WIDTH_LABEL = {
+  narrow: '발볼 좁음',
+  regular: '발볼 보통',
+  wide: '발볼 넓음',
+} as const;
+
+/** 한국 구매 정보: KR 발매·KRW 정가·KR 판매처. 하나도 없으면 null (= 국내 미확인) */
+export function koreaInfo(product: Product) {
+  const r = product.data.release;
+  if (!r) return null;
+  const drop = r.drops.find((d) => d.region === 'KR');
+  const price = r.prices.find((x) => x.currency === 'KRW' || x.region === 'KR');
+  const retailers = r.retailers.filter((x) => x.region === 'KR');
+  if (!drop && !price && retailers.length === 0) return null;
+  return { drop, price, retailers };
+}

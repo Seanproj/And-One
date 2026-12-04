@@ -1,0 +1,19 @@
+# TODO: 첫 출시 연도(2000년 전후로 알려짐) — New Balance 1차 자료로 확인 후 introduced 기입.
+name: '991'
+nameKo: '991'
+brand: new-balance
+category: sneaker
+aliases: [991v1, 991v2, M991]
+summary: >-
+  New Balance의 Made in UK 라인을 대표하는 모델 가운데 하나. 영국 컴브리아 Flimby 공장에서
+  만든다. v1과 v2는 이름이 같은 계열이지만 다른 신발이다.
+lineage:
+  - name: 991 (v1)
+    note: Made in UK 라인으로 생산. New Balance 공식 표기는 'Made in UK 991v1'.
+  - name: 991v2
+    note: 후속 버전. Made in UK로 생산되며 U991로 시작하는 스타일 코드를 쓴다.
+sources:
+  - name: New Balance — The Made in UK 991v1
+    url: https://www.newbalance.com/made-in-the-uk/
+  - name: New Balance — Made in UK 991v2
+    url: https://www.newbalance.com/pd/made-in-uk-991v2/U991V2_LI-FTW-802265.html

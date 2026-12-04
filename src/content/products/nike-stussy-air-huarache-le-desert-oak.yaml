@@ -4,6 +4,7 @@ draft: true
 brand: nike
 collaborators: [stussy]
 model: Air Huarache LE
+modelLine: nike-air-huarache
 name: Nike × Stüssy Air Huarache LE "Desert Oak"
 category: sneaker
 colorway: Desert Oak
@@ -17,6 +18,14 @@ release:
   retailers:
     - { name: Stüssy (Chapter stores · stussy.com), url: https://www.stussy.com, region: GLOBAL }
     - { name: Nike SNKRS, url: https://www.nike.com/launch, region: GLOBAL }
+  drops:
+    - region: GLOBAL
+      date: 2021-02-12
+      retailer: Stüssy Chapter stores · Dover Street Market · stussy.com
+      note: Stüssy 선발매
+    - region: GLOBAL
+      date: 2021-02-18
+      retailer: Nike SNKRS · 일부 리테일러
 sources:
   - name: Nike SNKRS (SG) — Air Huarache Stüssy "Desert Oak"
     url: https://www.nike.com/sg/launch/t/air-huarache-st%C3%BCssy-desert-oak

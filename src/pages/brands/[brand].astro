@@ -10,7 +10,9 @@ import {
   brandHref,
   getArticles,
   getBrands,
+  getModels,
   getProducts,
+  modelHref,
   productBrandIds,
   productHref,
   releaseStatus,
@@ -31,6 +33,7 @@ interface Props {
 const { brand } = Astro.props;
 const b = brand.data;
 
+const models = (await getModels()).filter((m) => m.data.brand.id === brand.id);
 const articles = (await getArticles()).filter((a) => a.data.brands.some((r) => r.id === brand.id));
 const products = (await getProducts())
   .filter((p) => productBrandIds(p).includes(brand.id))
@@ -130,6 +133,24 @@ const facts = [
             </>
           )}
         </dl>
+
+        {models.length > 0 && (
+          <div class="mt-8">
+            <h2 class="meta font-bold">Models</h2>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {models.map((m) => (
+                <li>
+                  <a
+                    href={modelHref(m.id)}
+                    class="meta inline-flex min-h-11 items-center border border-ink px-3 hover:bg-ink hover:text-paper"
+                  >
+                    {m.data.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {partners.length > 0 && (
           <div class="mt-8">

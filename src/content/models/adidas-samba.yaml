@@ -1,0 +1,20 @@
+# 첫 출시 연도는 adidas 자료 안에서도 1949/1950으로 갈린다 → introduced 비워 둠 (TODO).
+# TODO: Samba Classic 등 다른 버전 — 공식 상품 페이지로 차이를 확인한 뒤 lineage에 추가.
+name: Samba
+nameKo: 삼바
+brand: adidas
+category: sneaker
+aliases: [Samba OG]
+summary: >-
+  얼어붙은 축구장에서 훈련하기 위해 만든 실내·트레이닝 축구화에서 출발했다.
+  같은 이름을 수십 년째 쓰면서 축구장, 테라스 문화, 거리를 차례로 지나왔다.
+lineage:
+  - name: Samba OG
+    note: 지금 상시 판매되는 OG 사양. T-토 오버레이와 검 솔이 특징. 이 아카이브의 기준 제품은 B75806.
+  - name: Samba ADV
+    note: adidas Skateboarding 라인의 스케이트 버전. 이름은 같지만 다른 신발로 구분한다.
+sources:
+  - name: 'adidas UK — A classic legacy: the story of adidas Samba'
+    url: https://www.adidas.co.uk/go/campaign/originals/archive/samba
+  - name: adidas Germany — Samba
+    url: https://www.adidas.de/en/samba
