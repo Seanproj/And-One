@@ -2,7 +2,7 @@
 name: Stüssy
 nameKo: 스투시
 aliases: [Stussy, STÜSSY]
-founded: 1980
+# TODO: 시작 연도 — '1980년대 초' / 1984(법인)로 자료가 갈린다. 공식 확인 후 기입
 founder: Shawn Stussy
 origin: Laguna Beach, CA
 summary: >-
@@ -10,3 +10,12 @@ summary: >-
   스트릿웨어라는 장르의 출발점으로 자주 언급된다.
 website: https://www.stussy.com
 instagram: stussy
+timeline:
+  - year: 1984
+    # 2차 자료 일치 — 공식 출처 확보 시 sources 맨 위에 추가
+    event: Shawn Stussy와 Frank Sinatra Jr.가 Stüssy Inc. 설립
+sources:
+  - name: Complex — The Oral History of Stüssy (Part 1)
+    url: https://www.complex.com/style/a/jian-deleon/the-oral-history-of-stussy-part-1
+  - name: Funding Universe — Stussy, Inc. History
+    url: https://www.fundinguniverse.com/company-histories/stussy-inc-history/

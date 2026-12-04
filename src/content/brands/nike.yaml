@@ -11,5 +11,12 @@ summary: >-
 website: https://www.nike.com
 instagram: nike
 timeline:
+  - year: 1964
+    event: Phil Knight와 Bill Bowerman이 Blue Ribbon Sports 설립
   - year: 1971
     event: Blue Ribbon Sports에서 Nike 브랜드로 전환
+sources:
+  - name: Nike — The Handshake That Started It All
+    url: https://about.nike.com/en/magazine/the-handshake-that-started-it-all
+  - name: Britannica — Nike, Inc.
+    url: https://www.britannica.com/money/Nike-Inc
