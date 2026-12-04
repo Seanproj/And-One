@@ -16,11 +16,14 @@
 1. **Archive** — 모든 콘텐츠는 영구 URL, 구조화된 데이터(브랜드·제품·날짜)를 가진다. 글은 지워지지 않고 `updatedAt`으로 갱신된다.
 2. **Magazine** — 레이아웃은 잡지처럼. 블로그 카드 나열 금지.
 3. **Street** — 과감한 타이포, 흑백 대비, 브랜드 문화 맥락.
-4. **1인 운영 가능성** — 기능이 글 쓰는 시간을 늘리면 만들지 않는다. 글 하나 발행이 15분 이내 작업(초안 제외)이어야 한다.
+4. **소규모 운영 가능성** — 운영자 1명 + 편집 admin 2명. 기능이 글 쓰는 시간을 늘리면 만들지 않는다. 글 하나 발행이 15분 이내 작업(초안 제외)이어야 한다.
 
 ## 스택
 Astro(최신 안정판) · TypeScript strict · MDX · Content Collections(`src/content.config.ts`, `glob()` 로더, `astro/zod`) · Tailwind · Pagefind · @astrojs/rss · @astrojs/sitemap · pnpm · Cloudflare Pages(정적).
-- DB·CMS·로그인·SSR 도입 금지(별도 합의 전까지).
+- DB·SSR 도입 금지(별도 합의 전까지).
+- CMS는 **Git 기반 Sveltia CMS만** 허용 (2026.12.04 합의). `/admin`에서 GitHub 로그인 → 편집은 저장소 파일로 저장되고, **운영자 승인(PR 머지) 후에만** 사이트에 반영된다. 서버·DB·별도 로그인 시스템은 만들지 않는다. → `docs/ADMIN_GUIDE.md`
+  - admin이 편집하는 범위는 기사(articles)뿐. 제품·브랜드·모델은 운영자가 코드로 관리한다.
+  - CMS에서 기사 삭제는 막는다(영구 URL 원칙). 내릴 때는 `draft: true`(숨기기).
 - 새 의존성은 이유를 말하고 확인받는다.
 - Astro API는 기억에 의존하지 말고 설치된 버전의 공식 문서 기준으로 작성한다.
 

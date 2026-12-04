@@ -1,0 +1,185 @@
+# Sveltia CMS 설정 — and one 편집 admin용 (docs/ADMIN_GUIDE.md)
+# 원칙: admin은 기사만 편집한다. 저장하면 GitHub에 '검토 요청(PR)'이 생기고,
+#       운영자가 PR을 머지(승인)해야 사이트에 반영된다. 삭제 대신 '숨기기'(draft).
+# 스키마의 원본은 src/content.config.ts — 필드를 바꾸면 이 파일도 같이 고친다.
+
+backend:
+  name: github
+  repo: Seanproj/And-One
+  branch: main
+  # 지금은 GitHub 토큰으로 로그인. 'GitHub로 로그인' 버튼을 쓰려면 Cloudflare Worker(sveltia-cms-auth)를
+  # 배포한 뒤 base_url을 넣고 auth_methods에 oauth를 추가한다 (docs/ADMIN_GUIDE.md 6장).
+  # base_url: https://and-one-cms-auth.<계정>.workers.dev
+  auth_methods: [token]
+  commit_messages:
+    create: 'content: create {{collection}} "{{slug}}"'
+    update: 'content: update {{collection}} "{{slug}}"'
+    delete: 'content: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'content: upload "{{path}}"'
+    deleteMedia: 'content: delete "{{path}}"'
+
+# 승인 후 반영: 저장 → 검토 요청(PR). admin 화면에서는 직접 발행할 수 없고(publish: false),
+# 운영자가 GitHub에서 PR을 머지하면 사이트가 다시 빌드된다.
+publish_mode: editorial_workflow
+
+app_title: and one — Admin
+site_url: https://seanproj.github.io/And-One/
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+editor:
+  preview: false
+
+# 기본 미디어 폴더 (기사 이미지는 아래 articles 컬렉션 설정이 우선)
+media_folder: src/assets/articles
+public_folder: /src/assets/articles
+
+collections:
+  - name: articles
+    label: 기사
+    label_singular: 기사
+    description: 저장하면 운영자 검토 요청이 됩니다. 승인(머지) 후 사이트에 반영됩니다.
+    icon: article
+    folder: src/content/articles
+    extension: mdx
+    format: frontmatter
+    create: true
+    delete: false # 영구 URL 원칙 — 내릴 때는 '숨기기'
+    publish: false # 발행은 운영자만 (GitHub에서 PR 머지)
+    # 이미지: src/assets/articles/ 에 저장, 기사 파일 기준 상대 경로로 기록 → Astro가 최적화한다
+    media_folder: /src/assets/articles
+    public_folder: ../../assets/articles
+    slug:
+      template: '{{year}}-{{month}}-{{day}}-{{titleEn}}'
+      editable: [create]
+      hint: '주소에 쓰이는 이름. 날짜-영문소문자-하이픈 (예: 2026-12-04-stussy-brand-file). 저장 후에는 바꿀 수 없습니다.'
+      pattern: ['^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$', '날짜-영문소문자-하이픈 형식으로 적어 주세요']
+    summary: '{{title}} — {{publishedAt}}'
+    sortable_fields: [publishedAt, title]
+    table_columns: [title, section, publishedAt, draft]
+    fields:
+      - { name: title, label: 제목 (한국어), widget: string }
+      - name: titleEn
+        label: 영문 제목
+        widget: string
+        required: false
+        hint: 제목 아래 작은 영문 줄. 새 글 주소(slug)도 이 값으로 만들어집니다.
+      - { name: dek, label: 요약 (dek), widget: text, hint: '제목 아래 한두 문장. 목록·공유 카드에도 쓰입니다.' }
+      - name: section
+        label: 섹션
+        widget: select
+        options:
+          - { label: 01 BRAND FILE, value: brand-file }
+          - { label: 02 SNEAKER CULTURE, value: sneaker-culture }
+          - { label: 03 STREET STYLE, value: street-style }
+          - { label: 04 COLLABORATION, value: collaboration }
+          - { label: 05 PRODUCT STUDY, value: product-study }
+          - { label: 06 THE LATEST, value: the-latest }
+      - name: brands
+        label: 브랜드
+        widget: relation
+        collection: brands
+        value_field: '{{slug}}'
+        display_fields: [name]
+        search_fields: [name, nameKo]
+        multiple: true
+        required: false
+        hint: THE LATEST 외 섹션은 1개 이상, COLLABORATION은 2개 이상
+      - name: products
+        label: 관련 제품
+        widget: relation
+        collection: products
+        value_field: '{{slug}}'
+        display_fields: [name]
+        search_fields: [name, model, styleCode]
+        multiple: true
+        required: false
+        hint: 고른 제품은 본문에 넣지 않아도 기사 하단에 스펙 카드로 붙습니다.
+      - { name: tags, label: 태그, widget: list, required: false }
+      - name: publishedAt
+        label: 발행일
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      - name: updatedAt
+        label: 수정일
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+        hint: 공개된 글을 고칠 때 오늘 날짜로
+      - name: cover
+        label: 커버 이미지
+        widget: object
+        fields:
+          - { name: src, label: 이미지, widget: image }
+          - { name: alt, label: 대체 텍스트 (필수), widget: string, hint: '무엇이 어떻게 보이는지 한 문장' }
+          - { name: credit, label: 크레딧, widget: string, default: 'Photo: and one', hint: "직접 촬영 'Photo: and one' / 브랜드 이미지 'Image: 브랜드명'" }
+      - name: sources
+        label: 출처 (최소 1개)
+        widget: list
+        min: 1
+        summary: '{{name}}'
+        fields:
+          - { name: name, label: 출처 이름, widget: string, hint: '예: adidas UK — The story of Samba' }
+          - { name: url, label: 주소, widget: string, pattern: ['^https?://', 'http(s)://로 시작하는 주소'] }
+      - name: study
+        label: PRODUCT STUDY 정보
+        widget: object
+        required: false
+        collapsed: true
+        hint: PRODUCT STUDY 섹션에서만 씁니다.
+        fields:
+          - { name: sizeWorn, label: 착용 사이즈, widget: string, required: false }
+          - { name: wearerHeightCm, label: 착용자 키 (cm), widget: number, value_type: int, required: false }
+          - { name: fitNotes, label: 핏 노트, widget: text }
+          - { name: verdict, label: 한 줄 결론, widget: string }
+      - name: featured
+        label: 홈 커버 기사
+        widget: boolean
+        default: false
+      - name: draft
+        label: 숨기기 (사이트에 표시 안 함)
+        widget: boolean
+        default: true
+        hint: 새 글은 숨김 상태로 시작합니다. 공개는 운영자가 번호를 붙이며 결정합니다.
+      - name: 'no'
+        label: 인덱스 번호 (운영자 전용)
+        widget: number
+        value_type: int
+        required: false
+        hint: 공개할 때 운영자가 붙입니다. 비워 두세요.
+      - name: body
+        label: 본문
+        widget: richtext
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image, hr, product-spec, measurement-table, editor-note]
+        linked_images: false
+        captioned_images: false
+
+  # 기사에서 고를 수 있도록 읽기 전용으로만 연결 (편집은 운영자가 코드로)
+  - name: products
+    label: 제품 (읽기 전용)
+    folder: src/content/products
+    extension: yaml
+    format: yaml
+    readonly: true
+    identifier_field: name
+    fields:
+      - { name: name, label: 이름, widget: string }
+      - { name: model, label: 모델, widget: string }
+      - { name: styleCode, label: 스타일 코드, widget: string, required: false }
+
+  - name: brands
+    label: 브랜드 (읽기 전용)
+    folder: src/content/brands
+    extension: yaml
+    format: yaml
+    readonly: true
+    identifier_field: name
+    fields:
+      - { name: name, label: 이름, widget: string }
+      - { name: nameKo, label: 한글 이름, widget: string }
