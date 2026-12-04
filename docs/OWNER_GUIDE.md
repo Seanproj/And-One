@@ -132,7 +132,6 @@
 - [ ] 메뉴·푸터 링크를 손가락으로 누르기 편한가
 - [ ] 인스타그램 카드 이미지([예시](https://seanproj.github.io/And-One/ig/adidas-samba-history.png))를 저장해 피드 미리보기로 보았을 때 어떤가
 - [ ] 카카오톡에 기사 링크를 보냈을 때 미리보기 카드가 뜨는가
-  - 미리보기 사이트는 검색 노출을 막아 둬서 일부 앱에서 카드가 안 뜰 수 있다.
 
 ### PC에서
 - [ ] [ARCHIVE](https://seanproj.github.io/And-One/archive/)에서 브랜드를 Stüssy로 거른 뒤, 그 주소를 새 탭에 붙여넣었을 때 같은 결과가 나오는가
