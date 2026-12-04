@@ -1,6 +1,6 @@
 /**
  * 기사 카드 이미지 (Phase 5) — 디자인 2안 CATALOG.
- * 커버 사진(위 60%) + 굵은 룰 + NO. 0042 · SECTION · 날짜 + 제목, 맨 아래 소문자 and one.
+ * 커버 사진(위 60%) + 굵은 룰 + NO. 0042 · SECTION · 날짜 + 제목, 맨 아래 워드마크(소문자 and one).
  *
  * - OG: 1200×630  → /og/<id>.png  (og:image)
  * - IG: 1080×1350 → /ig/<id>.png  (인스타그램 4:5 피드)
@@ -16,6 +16,7 @@ import { Resvg } from '@resvg/resvg-js';
 import type { Article } from './content';
 import { getSection } from './sections';
 import { formatDate, formatIndex } from './format';
+import { WORDMARK } from './wordmark';
 
 const require = createRequire(import.meta.url);
 const pkgFile = (pkg: string, file: string) =>
@@ -75,6 +76,10 @@ async function coverDataUri(src: ImageMetadata): Promise<string> {
   return `data:${mime};base64,${(await readFile(fsPath)).toString('base64')}`;
 }
 
+const wordmarkUri = `data:image/svg+xml;base64,${Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${WORDMARK.viewBox}"><path fill="${C.ink}" d="${WORDMARK.path}"/></svg>`,
+).toString('base64')}`;
+
 /* satori는 React 없이 { type, props } 객체를 받는다 */
 type Node = { type: string; props: Record<string, unknown> };
 const h = (type: string, style: Record<string, unknown>, ...children: (Node | string)[]): Node => ({
@@ -97,8 +102,8 @@ export async function renderCard(article: Article, kind: CardKind): Promise<Buff
   const photoH = Math.round(height * 0.6);
   const pad = ig ? 64 : 48;
   const s = ig
-    ? { meta: 26, title: 64, dek: 30, brand: 44, lines: 3 }
-    : { meta: 18, title: 40, dek: 0, brand: 30, lines: 2 };
+    ? { meta: 26, title: 64, dek: 30, brand: 40, lines: 3 }
+    : { meta: 18, title: 40, dek: 0, brand: 26, lines: 2 };
 
   const meta = [
     a.draft ? 'SAMPLE' : formatIndex(a.no),
@@ -176,16 +181,15 @@ export async function renderCard(article: Article, kind: CardKind): Promise<Buff
       h(
         'div',
         { marginTop: 'auto', justifyContent: 'space-between', alignItems: 'flex-end' },
-        h(
-          'span',
-          {
-            fontFamily: 'Pretendard',
-            fontWeight: 700,
-            fontSize: s.brand,
-            letterSpacing: '-0.03em',
+        {
+          type: 'img',
+          props: {
+            src: wordmarkUri,
+            width: Math.round((s.brand * WORDMARK.width) / WORDMARK.height),
+            height: s.brand,
+            style: { display: 'flex' },
           },
-          'and one',
-        ),
+        },
         h(
           'span',
           { fontFamily: 'JetBrains Mono', fontWeight: 700, fontSize: s.meta - 2, color: C.muted },
