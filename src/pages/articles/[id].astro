@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import { getEntries, render } from 'astro:content';
+import { url } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Credit from '../../components/article/Credit.astro';
 import Figure from '../../components/article/Figure.astro';
@@ -79,7 +80,7 @@ const jsonLd = {
   title={a.title}
   description={a.dek}
   ogType="article"
-  ogImage={a.cover.src.src}
+  ogImage={url(`/og/${article.id}.png`)}
   currentSection={a.section}
   noindex={a.draft}
 >

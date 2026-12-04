@@ -6,7 +6,8 @@
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export function url(path: string): string {
-  if (!path.startsWith('/')) throw new Error(`[and one] url()에는 /로 시작하는 경로를 넘긴다: "${path}"`);
+  if (!path.startsWith('/'))
+    throw new Error(`[and one] url()에는 /로 시작하는 경로를 넘긴다: "${path}"`);
   return `${BASE}${path}`;
 }
 
