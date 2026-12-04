@@ -112,8 +112,8 @@ const fmt = (v: number) => v.toFixed(1);
           <ol class="meta mt-4 flex flex-wrap gap-x-4 gap-y-1">
             {g.products.map((p, i) => (
               <li>
-                <span class="text-signal">{String.fromCharCode(65 + i)}</span>{' '}
-                <a href={productHref(p.id)} class="font-bold hover:text-signal">
+                <span class="text-ink">{String.fromCharCode(65 + i)}</span>{' '}
+                <a href={productHref(p.id)} class="font-bold hover:text-ink">
                   {p.data.name}
                 </a>
                 {p.data.measurements!.measuredBy === 'brand' && (
@@ -136,7 +136,7 @@ const fmt = (v: number) => v.toFixed(1);
                   const letter = String.fromCharCode(65 + g.products.indexOf(line.product));
                   return (
                     <div class="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center border-b border-hairline py-2">
-                      <span class="font-bold text-signal">{letter}</span>
+                      <span class="font-bold text-ink">{letter}</span>
                       <div class="relative mr-4 ml-2 h-8">
                         <div class="absolute top-1/2 right-0 left-0 h-px bg-ink" />
                         {line.points.map((pt) => (
@@ -183,7 +183,7 @@ const fmt = (v: number) => v.toFixed(1);
                           scope="row"
                           class="w-1/3 py-1.5 pr-3 text-left font-sans text-xs font-normal"
                         >
-                          <span class="font-mono font-bold text-signal">
+                          <span class="font-mono font-bold text-ink">
                             {String.fromCharCode(65 + g.products.indexOf(line.product))}
                           </span>{' '}
                           {line.product.data.name}

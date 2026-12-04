@@ -27,16 +27,19 @@ const UTILITY = [
 <header class="wrap pt-3">
   <div class="meta flex items-center justify-between gap-4 pb-2 text-muted">
     <span class="hidden sm:inline">Independent Street Archive</span>
-    <nav aria-label="아카이브">
-      <ul class="flex flex-wrap gap-x-4 gap-y-1">
+    <nav
+      aria-label="아카이브"
+      class="-mx-4 min-w-0 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"
+    >
+      <ul class="flex gap-x-4 whitespace-nowrap">
         {UTILITY.map((l) => (
           <li>
             <a
               href={l.href}
               aria-current={path.startsWith(l.href) ? 'page' : undefined}
               class:list={[
-                'font-bold hover:text-signal',
-                path.startsWith(l.href) ? 'text-signal' : 'text-ink',
+                'font-bold text-ink hover:text-signal',
+                path.startsWith(l.href) && 'underline decoration-2 underline-offset-4',
               ]}
             >
               {l.label}
@@ -45,7 +48,7 @@ const UTILITY = [
         ))}
       </ul>
     </nav>
-    <time datetime={todayIso} class="shrink-0">
+    <time datetime={todayIso} class="hidden shrink-0 sm:block">
       {today}
     </time>
   </div>
@@ -68,7 +71,7 @@ const UTILITY = [
     )}
   </div>
 
-  <nav aria-label="섹션" class="rule-thin border-b-2 border-ink">
+  <nav aria-label="섹션" class="rule-thin relative border-b-2 border-ink">
     <ul class="-mx-4 flex overflow-x-auto px-4 sm:mx-0 sm:px-0 [scrollbar-width:none]">
       {SECTIONS.map((s) => {
         const active = s.slug === current;
@@ -89,5 +92,10 @@ const UTILITY = [
         );
       })}
     </ul>
+    {/* 모바일: 섹션이 오른쪽으로 더 있다는 표시 */}
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute top-0 right-0 h-full w-10 bg-linear-to-l from-paper to-transparent sm:hidden"
+    ></span>
   </nav>
 </header>

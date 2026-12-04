@@ -21,7 +21,7 @@ const Heading = headingLevel;
     return (
       <li class="rule-thin grid grid-cols-4 gap-x-4 py-4 sm:grid-cols-12 sm:gap-x-6">
         <p class="meta col-span-2 text-muted sm:col-span-2">
-          <span class="block">{formatIndex(a.data.no)}</span>
+          <span class="block">{a.data.draft ? 'DRAFT' : formatIndex(a.data.no)}</span>
           <time class="block" datetime={isoDate(a.data.publishedAt)}>
             {formatDate(a.data.publishedAt)}
           </time>
@@ -36,7 +36,6 @@ const Heading = headingLevel;
         >
           <Heading class="headline-ko text-xl sm:text-2xl">
             <a href={articleHref(a.id)} class="hover:text-signal">
-              {a.data.draft && <span class="meta mr-2 align-middle text-signal">DRAFT</span>}
               {a.data.title}
             </a>
           </Heading>

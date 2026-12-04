@@ -100,14 +100,21 @@ const jsonLd = {
     <!-- TABLOID: 첫 화면 = 커버 + 제목 + dek -->
     <header class="wrap mt-6 sm:mt-10">
       <p class="meta flex flex-wrap gap-x-3 gap-y-1">
-        {a.draft && <span class="bg-signal px-1.5 text-paper">DRAFT</span>}
-        <span>{formatIndex(a.no)}</span>
+        {a.draft ? (
+          <span class="bg-ink px-1.5 text-paper">DRAFT</span>
+        ) : (
+          <span>{formatIndex(a.no)}</span>
+        )}
         <a href={sectionHref(a.section)} class="text-signal hover:underline">
           {section.no} {section.label}
         </a>
       </p>
-      {a.titleEn && <p class="display mt-4 text-5xl sm:text-7xl lg:text-8xl">{a.titleEn}</p>}
-      <h1 class="headline-ko mt-4 max-w-4xl text-3xl sm:text-5xl">{a.title}</h1>
+      <h1 class="headline-ko mt-4 max-w-4xl text-4xl sm:text-6xl">{a.title}</h1>
+      {a.titleEn && (
+        <p lang="en" class="display mt-3 text-xl text-muted sm:text-2xl">
+          {a.titleEn}
+        </p>
+      )}
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{a.dek}</p>
     </header>
 
@@ -198,7 +205,7 @@ const jsonLd = {
 
           {a.study && (
             <section class="mt-12 border-y-2 border-ink py-5" aria-labelledby="verdict-title">
-              <h2 id="verdict-title" class="meta font-bold text-signal">
+              <h2 id="verdict-title" class="meta font-bold">
                 Verdict
               </h2>
               <p class="headline-ko mt-2 text-2xl">{a.study.verdict}</p>
@@ -225,7 +232,7 @@ const jsonLd = {
   </article>
 
   {related.length > 0 && (
-    <section class="wrap mt-20" aria-labelledby="related-title">
+    <section class="wrap mt-20" aria-labelledby="related-title" data-pagefind-ignore>
       <h2 id="related-title" class="rule display pt-2 text-3xl sm:text-4xl">
         Related
       </h2>

@@ -116,5 +116,5 @@ export const STATUS_LABEL: Record<ReleaseStatus, string> = {
   upcoming: 'UPCOMING',
   released: 'RELEASED',
   tba: 'TBA',
-  inline: 'IN LINE',
+  inline: 'INLINE',
 };

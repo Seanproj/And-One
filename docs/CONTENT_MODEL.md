@@ -77,7 +77,7 @@ brands ──< products >── articles
 }
 ```
 
-**출시 상태는 저장하지 않고 계산한다.** `releaseStatus()` (`src/lib/content.ts`)가 `release.date`와 빌드 날짜(서울 기준)를 비교해 `upcoming` / `released` / `tba`를 정한다. `release` 블록이 아예 없는 상시 판매(GR) 모델은 `inline`(표시: IN LINE)이며 출시 캘린더에 나오지 않는다. 이를 위해 하루 1회 자동 재빌드(Cloudflare Pages deploy hook + GitHub Actions cron)를 둔다 (Phase 4).
+**출시 상태는 저장하지 않고 계산한다.** `releaseStatus()` (`src/lib/content.ts`)가 `release.date`와 빌드 날짜(서울 기준)를 비교해 `upcoming` / `released` / `tba`를 정한다. `release` 블록이 아예 없는 상시 판매(GR) 모델은 `inline`(표시: INLINE)이며 출시 캘린더에 나오지 않는다. 이를 위해 하루 1회 자동 재빌드(Cloudflare Pages deploy hook + GitHub Actions cron)를 둔다 (Phase 4).
 
 ### MeasureKey (사이트 전체 공통 측정 기준)
 측정 방법은 `docs/MEASURE_GUIDE.md`.
