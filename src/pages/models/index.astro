@@ -1,0 +1,53 @@
+---
+/** 모델 계보 목록 — 이름이 비슷한 모델(Samba OG / ADV)을 구분해 주는 아카이브의 뼈대 */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Empty from '../../components/Empty.astro';
+import { getBrands, getModels, getProducts, modelHref } from '../../lib/content';
+
+const [models, brands, products] = await Promise.all([getModels(), getBrands(), getProducts()]);
+const brandName = new Map(brands.map((b) => [b.id, b.data.name]));
+const rows = models.map((m) => ({
+  model: m,
+  productCount: products.filter((p) => p.data.modelLine?.id === m.id).length,
+}));
+---
+
+<BaseLayout title="Models" description="and one 모델 계보 — 모델별 세대·버전과 기록된 제품.">
+  <PageHead
+    kicker="Index"
+    title="Models"
+    titleKo="모델 계보"
+    lead="같은 이름 아래 다른 신발이 있습니다. 모델마다 세대·버전과 아카이브에 기록된 제품을 모아 둡니다."
+  />
+
+  <section class="wrap mt-8" aria-label="모델 목록">
+    {rows.length === 0 ? (
+      <Empty message="아직 기록된 모델이 없습니다." />
+    ) : (
+      <ol class="border-b border-ink">
+        {rows.map(({ model, productCount }) => (
+          <li class="rule-thin">
+            <a
+              href={modelHref(model.id)}
+              class="group grid grid-cols-4 items-baseline gap-x-4 py-4 sm:grid-cols-12 sm:gap-x-6"
+            >
+              <span class="display col-span-3 text-4xl group-hover:text-signal sm:col-span-5 sm:text-5xl">
+                {model.data.name}
+              </span>
+              <span class="meta col-span-1 text-right text-muted sm:order-last sm:col-span-2">
+                {model.data.introduced ?? ''}
+              </span>
+              <span class="col-span-4 text-base font-bold sm:col-span-2">
+                {brandName.get(model.data.brand.id)}
+              </span>
+              <span class="meta col-span-4 text-muted sm:col-span-3">
+                {model.data.lineage.length} versions · {productCount} products
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+</BaseLayout>

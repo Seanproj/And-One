@@ -1,0 +1,23 @@
+# TODO: 2000년 Stüssy 런던 매장판 — 1차 자료 확보 후 lineage에 연도와 함께 추가.
+name: Air Huarache
+nameKo: 에어 허라취
+brand: nike
+category: sneaker
+aliases: [Huarache]
+introduced: 1991
+designer: Tinker Hatfield
+summary: >-
+  수상스키 부츠의 네오프렌 이너에서 착안해, 발을 감싸는 네오프렌 부티 위에
+  지지 구조를 얹은 러닝화. 스우시 없이도 알아볼 수 있는 실루엣으로 기억된다.
+lineage:
+  - year: 1991
+    name: Air Huarache
+    note: 첫 모델. 네오프렌 부티와 외부 힐 지지대.
+  - year: 2021
+    name: Air Huarache LE (Nike × Stüssy)
+    note: Stüssy와의 첫 협업판으로 알려진 2000년 모델의 재발매(DD1381-200, Desert Oak).
+sources:
+  - name: Nike — The History of the Huarache
+    url: https://www.nike.com/a/huarache-history
+  - name: 'Nike SNKRS — Behind the Design: Air Huarache'
+    url: https://www.nike.com/launch/t/behind-design-air-huarache

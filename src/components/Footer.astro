@@ -2,22 +2,26 @@
 import { url } from '../lib/url';
 import { SECTIONS, sectionHref } from '../lib/sections';
 import { SITE } from '../lib/site';
+import Wordmark from './Wordmark.astro';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="mt-24 bg-ink text-paper">
   <div class="wrap py-10 sm:py-14">
-    <p class="headline-ko text-6xl leading-none lowercase sm:text-8xl">and one</p>
+    <Wordmark class="block h-auto w-64 sm:w-96" />
     <p class="mt-3 max-w-md text-sm text-paper/80">{SITE.tagline}</p>
 
     <div class="grid-12 mt-10 gap-y-8 border-t border-paper/40 pt-6">
       <nav aria-label="섹션 (푸터)" class="col-span-4 sm:col-span-6">
         <h2 class="meta mb-3 text-paper/70">Sections</h2>
-        <ul class="grid grid-cols-2 gap-x-6 gap-y-2">
+        <ul class="grid grid-cols-2 gap-x-6">
           {SECTIONS.map((s) => (
             <li>
-              <a href={sectionHref(s.slug)} class="meta hover:underline">
+              <a
+                href={sectionHref(s.slug)}
+                class="meta flex min-h-11 items-center gap-1 hover:underline"
+              >
                 <span class="text-paper/60">{s.no}</span> {s.label}
               </a>
             </li>
@@ -27,50 +31,68 @@ const year = new Date().getFullYear();
 
       <nav aria-label="사이트 정보" class="col-span-4 sm:col-span-3">
         <h2 class="meta mb-3 text-paper/70">Info</h2>
-        <ul class="space-y-2">
+        <ul class="grid grid-cols-2 gap-x-6 sm:grid-cols-1">
           <li>
-            <a href={url('/about/')} class="meta hover:underline">
+            <a href={url('/about/')} class="meta flex min-h-11 items-center hover:underline">
               About
             </a>
           </li>
           <li>
-            <a href={url('/archive/')} class="meta hover:underline">
+            <a href={url('/archive/')} class="meta flex min-h-11 items-center hover:underline">
               Archive
             </a>
           </li>
           <li>
-            <a href={url('/releases/')} class="meta hover:underline">
+            <a href={url('/releases/')} class="meta flex min-h-11 items-center hover:underline">
               Releases
             </a>
           </li>
           <li>
-            <a href={url('/collabs/')} class="meta hover:underline">
+            <a href={url('/collabs/')} class="meta flex min-h-11 items-center hover:underline">
               Collabs
             </a>
           </li>
           <li>
-            <a href={url('/brands/')} class="meta hover:underline">
+            <a href={url('/brands/')} class="meta flex min-h-11 items-center hover:underline">
               Brands
             </a>
           </li>
           <li>
-            <a href={url('/measurements/')} class="meta hover:underline">
+            <a href={url('/models/')} class="meta flex min-h-11 items-center hover:underline">
+              Models
+            </a>
+          </li>
+          <li>
+            <a href={url('/measurements/')} class="meta flex min-h-11 items-center hover:underline">
               Measurements
             </a>
           </li>
           <li>
-            <a href={url('/impressum/')} class="meta hover:underline" lang="de">
+            <a
+              href={url('/impressum/')}
+              class="meta flex min-h-11 items-center hover:underline"
+              lang="de"
+            >
               Impressum
             </a>
           </li>
           <li>
-            <a href={url('/datenschutz/')} class="meta hover:underline" lang="de">
+            <a
+              href={url('/datenschutz/')}
+              class="meta flex min-h-11 items-center hover:underline"
+              lang="de"
+            >
               Datenschutz
             </a>
           </li>
           <li>
-            <a href={url('/rss.xml')} class="meta hover:underline">
+            <a href={url('/rss.xml')} class="meta flex min-h-11 items-center hover:underline">
               RSS
+            </a>
+          </li>
+          <li>
+            <a href={url('/releases.ics')} class="meta flex min-h-11 items-center hover:underline">
+              Calendar (.ics)
             </a>
           </li>
         </ul>

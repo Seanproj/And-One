@@ -166,6 +166,53 @@
   color: var(--color-signal);
 }
 .ao-search mark {
-  background: var(--color-signal);
+  background: var(--color-ink); /* 빨강은 섹션 번호·UPCOMING·호버에만 */
   color: var(--color-paper);
+}
+/* 검색창·결과·필터를 사이트 문법(모노 메타 라벨·굵은 룰·각진 버튼)에 맞춘다 */
+.ao-search .pagefind-ui__search-input {
+  font-weight: 700;
+}
+.ao-search .pagefind-ui__message,
+.ao-search .pagefind-ui__search-clear,
+.ao-search .pagefind-ui__filter-name,
+.ao-search .pagefind-ui__filter-label,
+.ao-search .pagefind-ui__result-tag,
+.ao-search .pagefind-ui__button {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.ao-search .pagefind-ui__message {
+  color: var(--color-muted);
+}
+.ao-search .pagefind-ui__result {
+  border-top: 1px solid var(--color-ink);
+}
+.ao-search .pagefind-ui__result:first-of-type {
+  border-top-width: 2px;
+}
+.ao-search .pagefind-ui__result-link {
+  text-decoration: none;
+}
+.ao-search .pagefind-ui__result-excerpt {
+  color: var(--color-muted);
+}
+.ao-search .pagefind-ui__result-tag {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--color-ink);
+}
+.ao-search .pagefind-ui__button {
+  min-height: 2.75rem;
+  border: 2px solid var(--color-ink);
+  font-weight: 700;
+}
+.ao-search .pagefind-ui__button:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.ao-search .pagefind-ui__filter-checkbox {
+  border-radius: 0;
 }

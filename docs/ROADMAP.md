@@ -45,5 +45,16 @@
 - [x] 인스타그램 4:5 카드 이미지 자동 생성 → `/ig/<id>.png` (1080×1350, 캡처 스크립트 대신 OG와 같은 빌드 생성)
 - [x] 실측 비교 페이지 (같은 카테고리 제품끼리) → `/measurements/` (상의·하의별, cm 눈금자 + 표)
 
+## Phase 6 — 전문가 검토 반영 (`docs/REVIEW_EXPERT_2026-12.md`)
+- [x] 1–4 모바일 헤더 압축, 한국어 제목 우선, 빨강 역할 정리, 검색 색인·draft 표시·INLINE
+- [x] 5 콘텐츠 모델: `fit`·`nickname`·`madeIn`·`release.drops[]`
+- [x] 6 제품 페이지 헤더(Anton 모델명 + 부제), 이미지 없을 때 스타일 코드 플레이스홀더, Korea 행 우선
+- [x] 7 검색 UI 스킨, 터치 영역 44px, 링크 복사/공유, 출시 캘린더 구독 `/releases.ics`
+- [x] 8 워드마크 SVG(A안) + 파비콘, 사진 가이드 `docs/PHOTO_GUIDE.md`
+- [x] 9 모델 계보 `models` 컬렉션, `/models`, `/models/[id]` (Samba, Air Jordan 11, Air Huarache, 991)
+  - 운영자 확인 필요: 각 모델 YAML의 TODO (Samba 첫 출시 연도, 991 첫 출시 연도, 2000년 Huarache LE)
+- [ ] 신발 `fit` 데이터 — 직접 신어 본 제품부터 채우기 (운영자)
+
 ## 이후 검토
-- 뉴스레터, 영문판, 다크 모드, 모델 계보(models) 컬렉션
+- 뉴스레터, 영문판, 다크 모드
+- 긴 글의 소제목 목차 (리뷰 P3), 관리·인증 가이드 시리즈 (리뷰 P3)

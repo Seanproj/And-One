@@ -8,9 +8,14 @@ import Credit from './Credit.astro';
 import {
   brandHref,
   CONFIDENCE_LABEL,
+  DROP_METHOD_LABEL,
+  koreaInfo,
+  modelHref,
   productHref,
   releaseStatus,
+  SIZING_LABEL,
   STATUS_LABEL,
+  WIDTH_LABEL,
 } from '../../lib/content';
 import { formatDate, formatPrice, isoDate } from '../../lib/format';
 
@@ -18,9 +23,11 @@ interface Props {
   id: string;
   /** 제품명을 제품 페이지로 링크 (제품 페이지 자신에서는 false) */
   linkToPage?: boolean;
+  /** 이미지가 없을 때 스타일 코드 타이포 플레이스홀더 (제품 페이지용) */
+  placeholder?: boolean;
 }
 
-const { id, linkToPage = true } = Astro.props;
+const { id, linkToPage = true, placeholder = false } = Astro.props;
 const product = await getEntry('products', id);
 if (!product) throw new Error(`[and one] ProductSpec: 제품 "${id}"이(가) 없다.`);
 
@@ -29,14 +36,24 @@ const brand = await getEntry(p.brand);
 const collaborators = await getEntries(p.collaborators);
 const status = releaseStatus(product);
 const release = p.release;
+const korea = koreaInfo(product);
+const modelLine = p.modelLine ? await getEntry(p.modelLine) : undefined;
+const showPlaceholder = placeholder && !p.image;
 
-const rows: { label: string; value?: string }[] = [
-  { label: 'Model', value: p.model },
+const rows: { label: string; value?: string; href?: string }[] = [
+  { label: 'Model', value: p.model, href: modelLine && modelHref(modelLine.id) },
   { label: 'Colorway', value: p.colorway },
+  { label: 'Nickname', value: p.nickname && `"${p.nickname}"` },
   { label: 'Style Code', value: p.styleCode },
+  { label: 'Made in', value: p.madeIn },
   { label: 'Season', value: p.season },
-  { label: 'Materials', value: p.materials.length ? p.materials.join(', ') : undefined },
+  {
+    label: 'Materials',
+    value: p.materials.filter((m) => m !== 'TODO').join(', ') || undefined,
+  },
 ];
+const dt = 'meta border-b border-hairline py-2 text-muted';
+const dd = 'border-b border-hairline py-2 font-mono';
 ---
 
 <section class="not-prose my-10 border-t-2 border-ink" aria-label={`제품 정보: ${p.name}`}>
@@ -53,7 +70,17 @@ const rows: { label: string; value?: string }[] = [
         <Credit credit={p.image.credit} class="mt-1" />
       </div>
     )}
-    <div class:list={[!p.image && 'sm:col-span-2']}>
+    {showPlaceholder && (
+      <div
+        aria-hidden="true"
+        class="flex aspect-[4/5] flex-col justify-between border-2 border-ink p-5 sm:p-6"
+      >
+        <span class="meta text-muted">No image yet</span>
+        <span class="display text-5xl break-all sm:text-6xl">{p.styleCode ?? p.model}</span>
+        <span class="meta">{brand.data.name}</span>
+      </div>
+    )}
+    <div class:list={[!p.image && !showPlaceholder && 'sm:col-span-2']}>
       <p class="meta flex flex-wrap gap-2" data-pagefind-ignore>
         <span
           class:list={[
@@ -91,12 +118,52 @@ const rows: { label: string; value?: string }[] = [
       </p>
 
       <dl class="mt-4 grid grid-cols-[7.5rem_minmax(0,1fr)] border-t border-ink text-sm">
+        {/* 한국 구매자 우선: 국내 발매·정가·판매처를 맨 위에 */}
+        {
+          <>
+            <dt class="meta border-b border-hairline bg-ink/5 py-2 pl-1 font-bold">Korea</dt>
+            <dd class:list={[dd, 'bg-ink/5']}>
+              {korea ? (
+                <ul>
+                  {korea.drop?.date && (
+                    <li>
+                      <time datetime={isoDate(korea.drop.date)}>{formatDate(korea.drop.date)}</time>
+                      {korea.drop.time && ` ${korea.drop.time}`}
+                      {korea.drop.method && (
+                        <span class="ml-2 text-xs text-muted">
+                          {DROP_METHOD_LABEL[korea.drop.method]}
+                        </span>
+                      )}
+                    </li>
+                  )}
+                  {korea.price && <li>{formatPrice(korea.price.amount, korea.price.currency)}</li>}
+                  {[
+                    ...(korea.drop?.retailer ? [{ name: korea.drop.retailer }] : []),
+                    ...korea.retailers,
+                  ].map((r) => (
+                    <li class="font-sans">{r.name}</li>
+                  ))}
+                </ul>
+              ) : (
+                <span class="font-sans text-muted">국내 발매·정가 미확인</span>
+              )}
+            </dd>
+          </>
+        }
         {rows
           .filter((r) => r.value)
           .map((r) => (
             <>
-              <dt class="meta border-b border-hairline py-2 text-muted">{r.label}</dt>
-              <dd class="border-b border-hairline py-2 font-mono">{r.value}</dd>
+              <dt class={dt}>{r.label}</dt>
+              <dd class={dd}>
+                {r.href ? (
+                  <a href={r.href} class="underline underline-offset-2 hover:text-signal">
+                    {r.value}
+                  </a>
+                ) : (
+                  r.value
+                )}
+              </dd>
             </>
           ))}
         {release && (
@@ -111,6 +178,38 @@ const rows: { label: string; value?: string }[] = [
               <span class="ml-2 text-xs text-muted">
                 {CONFIDENCE_LABEL[release.dateConfidence]}
               </span>
+            </dd>
+          </>
+        )}
+        {release && release.drops.length > 0 && (
+          <>
+            <dt class={dt}>Drops</dt>
+            <dd class={dd}>
+              <ul class="space-y-1">
+                {release.drops.map((d) => (
+                  <li>
+                    {d.date ? <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time> : 'TBA'}
+                    {d.time && ` ${d.time}`}
+                    <span class="ml-2 text-xs text-muted">{d.region}</span>
+                    {d.method && (
+                      <span class="ml-2 text-xs text-muted">{DROP_METHOD_LABEL[d.method]}</span>
+                    )}
+                    {(d.retailer || d.note) && (
+                      <span class="block font-sans text-xs text-muted">
+                        {d.url ? (
+                          <a href={d.url} rel="noopener" target="_blank" class="underline">
+                            {d.retailer ?? d.note}
+                          </a>
+                        ) : (
+                          d.retailer
+                        )}
+                        {d.retailer && d.note && ` — ${d.note}`}
+                        {!d.retailer && !d.url && d.note}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </dd>
           </>
         )}
@@ -152,6 +251,25 @@ const rows: { label: string; value?: string }[] = [
                   </li>
                 ))}
               </ul>
+            </dd>
+          </>
+        )}
+        {p.fit && (
+          <>
+            <dt class={dt}>Fit</dt>
+            <dd class="border-b border-hairline py-2">
+              <p class="font-bold">
+                {SIZING_LABEL[p.fit.sizing]}
+                {p.fit.width && <span class="ml-2 font-normal">{WIDTH_LABEL[p.fit.width]}</span>}
+              </p>
+              {(p.fit.insoleMm || p.fit.testedSize) && (
+                <p class="font-mono text-xs text-muted">
+                  {p.fit.testedSize && `${p.fit.testedSize}`}
+                  {p.fit.testedSize && p.fit.insoleMm && ' · '}
+                  {p.fit.insoleMm && `깔창 ${p.fit.insoleMm}mm (직접 측정)`}
+                </p>
+              )}
+              {p.fit.note && <p class="mt-1 text-xs leading-relaxed">{p.fit.note}</p>}
             </dd>
           </>
         )}

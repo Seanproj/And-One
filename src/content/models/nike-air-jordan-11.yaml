@@ -1,0 +1,22 @@
+name: Air Jordan 11
+nameKo: 에어 조던 11
+brand: nike
+category: sneaker
+aliases: [AJ11, Jordan 11, Air Jordan XI]
+introduced: 1995
+designer: Tinker Hatfield
+summary: >-
+  Michael Jordan이 처음 은퇴해 있던 시기에 Tinker Hatfield가 작업을 시작한 모델.
+  일본에서 맞춤 제작된 Nike 야구화에서 착안한 페이턴트 가죽 랜드가 발을 잡아 주는 구조이자
+  이 모델을 알아보게 하는 표식이 됐다.
+lineage:
+  - year: 1995
+    name: Air Jordan 11 (OG)
+    note: Michael Jordan이 1995년 플레이오프에서 처음 신었다고 기록된다.
+  - name: Air Jordan 11 Retro
+    note: 이후 재발매 라인. 연도·컬러별 기록은 제품 엔트리로 쌓는다.
+sources:
+  - name: 'Nike SNKRS — Behind the Design: Air Jordan 11 OG'
+    url: https://www.nike.com/launch/t/behind-design-air-jordan-11-og
+  - name: Nike — Air Jordan 11 history
+    url: https://www.nike.com/ie/a/air-jordan-11-history

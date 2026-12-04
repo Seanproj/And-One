@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import ReleaseRow from '../components/ReleaseRow.astro';
 import Empty from '../components/Empty.astro';
 import { getProducts, releaseStatus, todayInSeoul, type Product } from '../lib/content';
+import { url } from '../lib/url';
 
 const products = (await getProducts()).filter((p) => p.data.release);
 const time = (p: Product) => p.data.release?.date?.getTime() ?? 0;
@@ -28,6 +29,10 @@ function byMonth(list: Product[]) {
 }
 
 const today = todayInSeoul().replaceAll('-', '.');
+// 캘린더 구독: webcal:// 은 휴대폰 캘린더 앱이 바로 구독으로 연다
+const icsHref = url('/releases.ics');
+const icsUrl = new URL(icsHref, Astro.site);
+const webcal = `webcal://${icsUrl.host}${icsUrl.pathname}`;
 ---
 
 <BaseLayout
@@ -40,6 +45,24 @@ const today = todayInSeoul().replaceAll('-', '.');
     lead="출시일은 날짜가 지나면 자동으로 RELEASED로 바뀝니다. 확정되지 않은 일정은 EXPECTED · RUMORED로 표시합니다."
   >
     <p class="meta mt-6 text-muted">As of {today} (KST)</p>
+    <p class="mt-4 flex flex-wrap gap-2">
+      <a
+        href={webcal}
+        class="meta inline-flex min-h-11 items-center border-2 border-ink px-4 font-bold hover:bg-ink hover:text-paper"
+      >
+        캘린더 구독
+      </a>
+      <a
+        href={icsHref}
+        download
+        class="meta inline-flex min-h-11 items-center px-2 text-muted underline underline-offset-2 hover:text-signal"
+      >
+        .ics 내려받기
+      </a>
+    </p>
+    <p class="mt-2 text-sm text-muted">
+      휴대폰 캘린더에 RELEASES 일정이 뜨고, 사이트가 갱신될 때 같이 바뀝니다.
+    </p>
   </PageHead>
 
   <nav aria-label="출시 구분" class="wrap meta mt-8 flex flex-wrap gap-2">

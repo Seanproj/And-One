@@ -54,7 +54,10 @@ brands ──< products >── articles
   model: string,                           // 'Samba OG'
   name: string,                            // 표시명 'adidas Samba OG "Cloud White"'
   category: 'sneaker' | 'apparel' | 'accessory',
-  colorway?: string,
+  colorway?: string,                       // 공식 컬러명 (브랜드 표기 그대로)
+  nickname?: string,                       // 통칭 'Space Jam' — 공식 컬러명과 분리, 검색·부제에 쓴다
+  madeIn?: string,                         // 'Germany', 'United Kingdom' — 확인된 경우만
+  modelLine?: reference('models'),         // 모델 계보 페이지에 자동 연결
   styleCode?: string,
   season?: string,                         // 'FW26' 형식 검증 (SS|FW|HO|SP|SU|FA + 2자리)
   release?: {
@@ -63,6 +66,18 @@ brands ──< products >── articles
     dateConfidence: 'confirmed' | 'expected' | 'rumored',
     prices: { amount, currency: 'KRW'|'USD'|'EUR'|'JPY'|'GBP', region?: 'KR'|'EU'|'US'|'JP'|'UK'|'GLOBAL' }[],
     retailers: { name, url?, region? }[],
+    drops: {                               // 지역·판매처별 발매 (대표 날짜와 다를 때)
+      region, date?, time?: 'HH:MM',
+      method?: 'fcfs' | 'raffle' | 'in-store' | 'app-draw',   // 선착순·추첨·매장 한정·앱 드로우
+      retailer?, url?, note?,
+    }[],
+  },
+  fit?: {                                  // 신발 전용, 직접 신어 본 경우만
+    sizing: 'true-to-size' | 'half-down' | 'half-up' | 'full-down' | 'full-up',
+    width?: 'narrow' | 'regular' | 'wide', // 발볼
+    insoleMm?: number,                     // 직접 잰 깔창 길이 (testedSize 기준)
+    testedSize?: string,                   // 'US 9 / 270'
+    note?: string,
   },
   image?: { src: image(), alt, credit },
   measurements?: {                          // PRODUCT STUDY용. 단위 cm. 신발은 금지
@@ -77,6 +92,9 @@ brands ──< products >── articles
 }
 ```
 
+**한국 구매 정보 우선.** 제품 스펙 표 맨 위 `Korea` 행에 KR 발매(`drops`의 KR) · KRW 정가 · KR 판매처를 모아 보여 준다. 하나도 없으면 "국내 발매·정가 미확인"을 적는다(빈칸보다 낫다).
+**신발 사이즈.** 신발은 실측표 대신 `fit`(사이즈감·발볼·깔창 길이)을 쓴다. 의류는 `measurements`. 서로 바꿔 쓰면 빌드가 멈춘다.
+
 **출시 상태는 저장하지 않고 계산한다.** `releaseStatus()` (`src/lib/content.ts`)가 `release.date`와 빌드 날짜(서울 기준)를 비교해 `upcoming` / `released` / `tba`를 정한다. `release` 블록이 아예 없는 상시 판매(GR) 모델은 `inline`(표시: INLINE)이며 출시 캘린더에 나오지 않는다. 이를 위해 하루 1회 자동 재빌드(Cloudflare Pages deploy hook + GitHub Actions cron)를 둔다 (Phase 4).
 
 ### MeasureKey (사이트 전체 공통 측정 기준)
@@ -84,6 +102,24 @@ brands ──< products >── articles
 - 상의: `length`(총장), `chest`(가슴단면), `shoulder`(어깨), `sleeve`(소매), `hem`(밑단단면)
 - 하의: `waist`(허리단면), `rise`(밑위), `thigh`(허벅지단면), `inseam`(인심), `legOpening`(밑단단면), `length`(총장)
 - 신발: 실측 대신 기사 `study.fitNotes`(정사이즈/반업/반다운, 발볼)
+
+## 2-1. models — `src/content/models/*.yaml` (모델 계보)
+이름이 비슷한 모델(Samba OG / Samba ADV, 991 / 991v2)을 구분하는 페이지. id = `brand-model` (`adidas-samba`).
+```ts
+{
+  name: string,                 // 'Samba'
+  nameKo?: string,              // '삼바' — 검색용
+  brand: reference('brands'),
+  category: 'sneaker' | 'apparel' | 'accessory',
+  aliases: string[],
+  introduced?: number,          // 첫 출시 연도 — 확인된 경우만
+  designer?: string,
+  summary: string,              // 직접 쓴 2–3문장
+  lineage: { year?, name, note }[],   // 세대·버전
+  sources: { name, url }[],     // 최소 1개
+}
+```
+제품은 `modelLine: adidas-samba`로 연결하면 모델 페이지 Products 목록에 자동으로 들어간다.
 
 ## 3. articles — `src/content/articles/*.mdx`
 ```ts
@@ -125,7 +161,9 @@ draft는 `pnpm dev`에서만 보이고 프로덕션 빌드(RSS 포함)에서는 
 | `/brands/[brand]` | 해당 브랜드의 articles + products + 협업 |
 | `/releases` | products.release.date 기준 다가오는 / 지난 출시 |
 | `/collabs` | collaborators가 있는 products를 브랜드 페어별 타임라인으로 |
-| `/products/[id]` | 제품 정보 + 실측표 + 관련 기사 |
+| `/products/[id]` | 제품 정보(Korea 행 우선) + 사이즈감/실측표 + 관련 기사 |
+| `/models`, `/models/[id]` | models + modelLine으로 연결된 products + 그 제품을 다룬 기사 |
+| `/releases.ics` | 날짜가 있는 출시를 종일 일정으로 (캘린더 구독) |
 | `/archive` | articles를 연도·섹션·브랜드·태그로 필터 |
 
 ## 5. 검색 관련 메모

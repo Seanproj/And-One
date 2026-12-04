@@ -8,6 +8,7 @@ import Credit from '../../components/article/Credit.astro';
 import Figure from '../../components/article/Figure.astro';
 import Link from '../../components/article/Link.astro';
 import SourceList from '../../components/article/SourceList.astro';
+import ShareLink from '../../components/article/ShareLink.astro';
 import ProductSpec from '../../components/article/ProductSpec.astro';
 import MeasurementTable from '../../components/article/MeasurementTable.astro';
 import ArticleIndex from '../../components/ArticleIndex.astro';
@@ -222,6 +223,8 @@ const jsonLd = {
               ))}
             </section>
           )}
+
+          <ShareLink title={a.title} />
 
           <div class="mt-12">
             <SourceList sources={a.sources} />

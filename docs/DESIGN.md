@@ -9,7 +9,10 @@ Street × Magazine × Archive → **"인쇄물 같은 웹"**. 신문·진(zine)�
 - 컬러 토큰 (`src/styles/global.css`): ink `#0A0A0A` · paper `#FAFAF7` · signal `#E10600` · muted `#5C5C57` · hairline `#D6D6CF`
   - signal은 paper 위 4.75:1(AA 통과). ink 위에서는 3.99:1이므로 큰 글자·장식에만.
 - 폰트: Anton(영문 디스플레이) · Pretendard Variable(한글, 유니코드 범위 분할) · JetBrains Mono(메타). 모두 OFL, npm 패키지에서 빌드 시 자체 호스팅 → 외부 폰트 서버 요청 없음.
-- 워드마크: 항상 소문자 `and one`, Pretendard 900. AND1과 혼동되지 않도록 대문자·이탤릭·Anton 워드마크는 쓰지 않는다. (이름 최종 확정은 운영자 결정 대기)
+- 워드마크: 항상 소문자 `and one`, Pretendard Black, 자간 -6%. 윤곽선 SVG로 고정 (`src/components/Wordmark.astro`, 원본 경로 `src/lib/wordmark.ts`) — 헤더·푸터·카드 이미지가 같은 모양을 쓴다. 색은 글자색(currentColor). AND1과 혼동되지 않도록 대문자·숫자 1·이탤릭·Anton 워드마크는 쓰지 않는다. (2026.12 검토에서 A안 채택. 이름 최종 확정은 운영자 결정 대기)
+- 파비콘: 잉크 사각형 + 같은 서체의 소문자 `a`.
+- 빨강(signal)의 역할은 셋뿐: ① 섹션 번호 ② 시간에 민감한 상태(UPCOMING) ③ 링크 호버. DRAFT·PREVIEW·검색 하이라이트는 검정 반전.
+- 터치 영역: 링크·버튼 최소 44px 높이(`min-h-11`). 글자 크기는 그대로 두고 패딩으로 확보.
 - 토큰 확인용 페이지: `/styleguide` (noindex, sitemap 제외)
 
 ## 기본값 (Phase 1 이전 초안)
@@ -50,3 +53,6 @@ Street × Magazine × Archive → **"인쇄물 같은 웹"**. 신문·진(zine)�
 - draft 글은 번호 대신 빨간 `SAMPLE`.
 - 인스타그램 게시: 발행 후 `/ig/<id>.png`를 열어 저장해 올린다.
 - 커버 형식: jpg·png·webp·gif.
+
+## 사진
+운영자용 촬영 가이드: `docs/PHOTO_GUIDE.md` (종이색 배경, 4:5, 정면·측면·디테일 3컷).

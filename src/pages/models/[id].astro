@@ -1,0 +1,165 @@
+---
+/**
+ * 모델 페이지: 개요 + 세대·버전 연표(lineage) + 이 모델로 기록된 제품(modelLine으로 자동 연결) + 관련 글.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ArticleIndex from '../../components/ArticleIndex.astro';
+import SourceList from '../../components/article/SourceList.astro';
+import Empty from '../../components/Empty.astro';
+import {
+  brandHref,
+  getArticles,
+  getModels,
+  getProducts,
+  productHref,
+  releaseStatus,
+  STATUS_LABEL,
+  type Model,
+} from '../../lib/content';
+import { formatDate } from '../../lib/format';
+
+export const getStaticPaths = (async () => {
+  const models = await getModels();
+  return models.map((model) => ({ params: { id: model.id }, props: { model } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  model: Model;
+}
+
+const { model } = Astro.props;
+const m = model.data;
+const brand = await getEntry(m.brand);
+const time = (d?: Date) => d?.getTime() ?? 0;
+const products = (await getProducts())
+  .filter((p) => p.data.modelLine?.id === model.id)
+  .sort((p, q) => time(q.data.release?.date) - time(p.data.release?.date));
+const productIds = new Set(products.map((p) => p.id));
+const stories = (await getArticles()).filter((a) =>
+  a.data.products.some((p) => productIds.has(p.id)),
+);
+// 연도 있는 버전은 연도순, 없는 버전은 뒤에 적은 순서대로
+const lineage = [...m.lineage].sort(
+  (a, b) => (a.year ?? Number.MAX_SAFE_INTEGER) - (b.year ?? Number.MAX_SAFE_INTEGER),
+);
+
+const facts = [
+  { label: 'Brand', value: brand.data.name, href: brandHref(brand.id) },
+  { label: 'Introduced', value: m.introduced?.toString() },
+  { label: 'Designer', value: m.designer },
+  { label: 'Category', value: m.category },
+].filter((f) => f.value);
+---
+
+<BaseLayout title={`${m.name} — Model`} description={m.summary}>
+  <div data-pagefind-body>
+    <div hidden aria-hidden="true">
+      <p data-pagefind-filter="type">MODEL</p>
+      <p data-pagefind-filter="brand">{brand.data.name}</p>
+      <p>{[m.nameKo, ...m.aliases, ...m.lineage.map((l) => l.name)].join(' ')}</p>
+    </div>
+    <PageHead
+      kicker={`Model · ${brand.data.name}`}
+      title={m.name}
+      titleKo={m.nameKo}
+      lead={m.summary}
+    />
+  </div>
+
+  <div class="wrap mt-10">
+    <div class="grid-12 gap-y-10">
+      <aside class="col-span-4 sm:col-span-4" aria-label="모델 정보">
+        <dl class="grid grid-cols-[6.5rem_minmax(0,1fr)] border-t-2 border-ink text-sm">
+          {facts.map((f) => (
+            <>
+              <dt class="meta border-b border-hairline py-2 text-muted">{f.label}</dt>
+              <dd class="border-b border-hairline py-2 font-mono">
+                {f.href ? (
+                  <a href={f.href} class="underline underline-offset-2 hover:text-signal">
+                    {f.value}
+                  </a>
+                ) : (
+                  f.value
+                )}
+              </dd>
+            </>
+          ))}
+        </dl>
+      </aside>
+
+      <section class="col-span-4 sm:col-span-8" aria-labelledby="lineage-title">
+        <h2 id="lineage-title" class="rule display pt-2 text-4xl">
+          Lineage
+        </h2>
+        <p class="mt-2 text-sm text-muted">세대·버전. 이름이 같아도 다른 신발은 여기서 나눕니다.</p>
+        {lineage.length === 0 ? (
+          <Empty message="아직 정리된 버전이 없습니다." />
+        ) : (
+          <ol class="mt-2">
+            {lineage.map((l) => (
+              <li class="rule-thin grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 py-3 sm:grid-cols-[6rem_minmax(0,1fr)]">
+                <span class="display text-3xl sm:text-4xl">{l.year ?? '—'}</span>
+                <div>
+                  <p lang="en" class="font-bold">
+                    {l.name}
+                  </p>
+                  <p class="mt-1 text-sm leading-relaxed">{l.note}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    </div>
+  </div>
+
+  <section class="wrap mt-16" aria-labelledby="products-title">
+    <h2 id="products-title" class="rule display pt-2 text-4xl">
+      Products
+    </h2>
+    {products.length === 0 ? (
+      <Empty message="아직 기록된 제품이 없습니다." />
+    ) : (
+      <ul class="mt-2">
+        {products.map((x) => {
+          const r = x.data.release;
+          return (
+            <li class="rule-thin grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-3 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
+              <span class="meta text-muted">
+                {r?.date ? formatDate(r.date) : (r?.window ?? '—')}
+              </span>
+              <div>
+                <a href={productHref(x.id)} class="font-bold hover:text-signal">
+                  {x.data.draft && <span class="meta mr-2 bg-ink px-1 text-paper">DRAFT</span>}
+                  {x.data.name}
+                </a>
+                {x.data.styleCode && <span class="meta ml-2 text-muted">{x.data.styleCode}</span>}
+              </div>
+              <span class="meta col-start-2 text-muted sm:col-start-auto">
+                {STATUS_LABEL[releaseStatus(x)]}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </section>
+
+  {stories.length > 0 && (
+    <section class="wrap mt-16" aria-labelledby="stories-title" data-pagefind-ignore>
+      <h2 id="stories-title" class="rule display pt-2 text-4xl">
+        Stories
+      </h2>
+      <div class="mt-2">
+        <ArticleIndex articles={stories} />
+      </div>
+    </section>
+  )}
+
+  <div class="wrap mt-12 max-w-4xl">
+    <SourceList sources={m.sources} />
+  </div>
+</BaseLayout>

@@ -1,7 +1,8 @@
 /**
  * and one 콘텐츠 모델 — docs/CONTENT_MODEL.md 가 설명서다. 구조를 바꾸면 그 문서도 함께 고친다.
  *
- * brands ──< products >── articles
+ * brands ──< models ──< products >── articles
+ *        └──────< products
  */
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
@@ -44,6 +45,11 @@ const source = z.object({
 
 export const CURRENCIES = ['KRW', 'USD', 'EUR', 'JPY', 'GBP'] as const;
 export const REGIONS = ['KR', 'EU', 'US', 'JP', 'UK', 'GLOBAL'] as const;
+/** 발매 방식: 선착순 · 추첨 · 매장 한정 · 앱 드로우 */
+export const DROP_METHODS = ['fcfs', 'raffle', 'in-store', 'app-draw'] as const;
+/** 신발 사이즈감 (평소 신는 사이즈 기준) */
+export const SIZINGS = ['true-to-size', 'half-down', 'half-up', 'full-down', 'full-up'] as const;
+export const WIDTHS = ['narrow', 'regular', 'wide'] as const;
 
 const measureValues = z
   .object(
@@ -80,6 +86,36 @@ const brands = defineCollection({
 });
 
 /* ------------------------------------------------------------------ */
+/* models — src/content/models/*.yaml  (모델 계보: Samba, Air Jordan 11) */
+/* ------------------------------------------------------------------ */
+
+const models = defineCollection({
+  loader: glob({ base: './src/content/models', pattern: '*.{yaml,yml}', generateId: dataId }),
+  schema: z.object({
+    name: z.string().min(1), // 'Samba'
+    nameKo: z.string().optional(), // '삼바' — 검색용
+    brand: reference('brands'),
+    category: z.enum(['sneaker', 'apparel', 'accessory']),
+    aliases: z.array(z.string()).default([]),
+    /** 첫 출시 연도 — 확인된 경우만 */
+    introduced: z.number().int().min(1900).max(2100).optional(),
+    designer: z.string().optional(),
+    summary: z.string().min(1), // 2–3문장, 직접 쓴 문장
+    /** 세대·버전 연표. 같은 이름의 다른 모델(OG·Classic·ADV)을 구분하는 곳 */
+    lineage: z
+      .array(
+        z.object({
+          year: z.number().int().optional(),
+          name: z.string().min(1), // 'Samba OG'
+          note: z.string().min(1),
+        }),
+      )
+      .default([]),
+    sources: z.array(source).min(1, '모델 페이지도 출처 최소 1개'),
+  }),
+});
+
+/* ------------------------------------------------------------------ */
 /* products — src/content/products/*.yaml                              */
 /* ------------------------------------------------------------------ */
 
@@ -93,7 +129,14 @@ const products = defineCollection({
         model: z.string().min(1), // 'Samba OG'
         name: z.string().min(1), // 표시명 'adidas Samba OG "Cloud White"'
         category: z.enum(['sneaker', 'apparel', 'accessory']),
+        /** 공식 컬러명 (브랜드 표기 그대로) */
         colorway: z.string().optional(),
+        /** 통칭·별명 ('Space Jam', 'Bred'). 공식 컬러명과 따로 적고 검색에 쓴다 */
+        nickname: z.string().optional(),
+        /** 생산국 — 'Germany', 'United Kingdom'. 확인된 경우만 */
+        madeIn: z.string().optional(),
+        /** 모델 계보 (models 컬렉션) */
+        modelLine: reference('models').optional(),
         styleCode: z.string().optional(),
         season: z
           .string()
@@ -124,6 +167,39 @@ const products = defineCollection({
                 }),
               )
               .default([]),
+            /**
+             * 지역·판매처별 발매. 대표 날짜는 위의 date, 지역마다 다를 때 여기에 적는다.
+             * (예: 한국은 하루 늦게, Stüssy 매장 선발매 → SNKRS 일반 발매)
+             */
+            drops: z
+              .array(
+                z.object({
+                  region: z.enum(REGIONS),
+                  date: z.coerce.date().optional(),
+                  /** 현지 시각 'HH:MM' */
+                  time: z
+                    .string()
+                    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "예: '10:00'")
+                    .optional(),
+                  method: z.enum(DROP_METHODS).optional(),
+                  retailer: z.string().optional(),
+                  url: z.url().optional(),
+                  note: z.string().optional(),
+                }),
+              )
+              .default([]),
+          })
+          .optional(),
+        /** 신발 사이즈감 — 직접 신어 본 경우만. 의류는 measurements를 쓴다 */
+        fit: z
+          .object({
+            sizing: z.enum(SIZINGS),
+            width: z.enum(WIDTHS).optional(),
+            /** 직접 잰 깔창 길이(mm) — testedSize 기준 */
+            insoleMm: z.number().int().min(150).max(350).optional(),
+            /** 잰 사이즈 'US 9 / 270' */
+            testedSize: z.string().optional(),
+            note: z.string().optional(),
           })
           .optional(),
         image: z
@@ -146,7 +222,14 @@ const products = defineCollection({
           ctx.addIssue({
             code: 'custom',
             path: ['measurements'],
-            message: '신발은 실측표 대신 기사의 study.fitNotes 로 핏을 기록한다.',
+            message: '신발은 실측표 대신 fit(사이즈감·깔창 길이)을 쓴다.',
+          });
+        }
+        if (p.category !== 'sneaker' && p.fit) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['fit'],
+            message: 'fit은 신발 전용이다. 의류는 measurements를 쓴다.',
           });
         }
         if (
@@ -233,4 +316,4 @@ const articles = defineCollection({
       }),
 });
 
-export const collections = { brands, products, articles };
+export const collections = { brands, models, products, articles };

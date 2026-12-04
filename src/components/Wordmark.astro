@@ -1,0 +1,28 @@
+---
+/**
+ * and one 워드마크 (DESIGN.md: 워드마크). Pretendard Black, 자간 -6%, 항상 소문자.
+ * 'AND1'(실존 브랜드)과 혼동되지 않게 대문자·숫자 1을 쓰지 않는다.
+ * 글리프를 윤곽선(path)으로 고정해 폰트 로딩과 관계없이 같은 모양이다. 색은 글자색(currentColor).
+ */
+import { WORDMARK } from '../lib/wordmark';
+
+interface Props {
+  class?: string;
+  /** 링크처럼 이름이 이미 붙어 있으면 true (스크린리더가 두 번 읽지 않게) */
+  decorative?: boolean;
+}
+const { class: className, decorative = false } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={WORDMARK.viewBox}
+  class={className}
+  fill="currentColor"
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : 'and one'}
+  aria-hidden={decorative ? 'true' : undefined}
+  focusable="false"
+>
+  <path d={WORDMARK.path}></path>
+</svg>

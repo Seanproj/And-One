@@ -2,9 +2,11 @@
 draft: true
 brand: nike
 model: Air Jordan 11 Retro
+modelLine: nike-air-jordan-11
 name: Air Jordan 11 Retro "Space Jam"
 category: sneaker
-colorway: Space Jam
+# 'Space Jam'은 통칭. TODO: 공식 컬러명 — Nike 런치 페이지 공개 후 colorway에 기입
+nickname: Space Jam
 styleCode: CT8012-900
 release:
   date: 2026-12-12
