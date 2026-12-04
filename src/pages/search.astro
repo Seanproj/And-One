@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+---
+
+<BaseLayout title="Search" description="and one 검색." noindex>
+  <PageHead
+    kicker="Search"
+    title="Search"
+    lead="기사·제품·브랜드를 검색합니다. 한국어는 조사가 붙으면 잘 안 찾아질 수 있어요. '스투시의' 대신 '스투시'처럼 짧게 검색해 보세요."
+  />
+
+  <section class="wrap mt-8">
+    <div id="search" class="ao-search"></div>
+    <noscript>
+      <p class="rule-thin mt-4 py-6">
+        검색에는 JavaScript가 필요합니다.{' '}
+        <a href="/archive/" class="underline">
+          아카이브
+        </a>
+        에서 필터로 찾아보세요.
+      </p>
+    </noscript>
+    <p id="search-fallback" class="rule-thin mt-4 py-6 text-muted" hidden>
+      검색 색인이 없습니다 (개발 서버에서는 <code>pnpm build && pnpm preview</code>로 확인).
+      <a href="/archive/" class="underline">
+        아카이브
+      </a>
+      에서 필터로 찾아보세요.
+    </p>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" slot="head" />
+</BaseLayout>
+
+<script is:inline>
+  // Pagefind UI는 빌드 후 생성되는 /pagefind/ 에서 불러온다 (검색 페이지에서만 로드)
+  const s = document.createElement('script');
+  s.src = '/pagefind/pagefind-ui.js';
+  s.onload = () => {
+    // eslint-disable-next-line no-undef
+    new PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      showImages: false,
+      resetStyles: false,
+      autofocus: true,
+    });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      const input = document.querySelector('#search input');
+      if (input) {
+        input.value = q;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+  };
+  s.onerror = () => (document.getElementById('search-fallback').hidden = false);
+  document.body.appendChild(s);
+</script>

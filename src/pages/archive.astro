@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { articleHref, getArticles, getBrands } from '../lib/content';
+import { SECTIONS, getSection } from '../lib/sections';
+import { formatDate, formatIndex, isoDate } from '../lib/format';
+
+const articles = await getArticles();
+const brands = await getBrands();
+const brandName = new Map(brands.map((b) => [b.id, b.data.name]));
+
+const years = [...new Set(articles.map((a) => a.data.publishedAt.getUTCFullYear()))].sort(
+  (a, b) => b - a,
+);
+const usedBrands = brands.filter((b) =>
+  articles.some((a) => a.data.brands.some((r) => r.id === b.id)),
+);
+const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort((a, b) =>
+  a.localeCompare(b, 'ko'),
+);
+const usedSections = SECTIONS.filter((s) => articles.some((a) => a.data.section === s.slug));
+const PAGE = 30;
+---
+
+<BaseLayout title="Archive" description="and one의 모든 글. 연도·섹션·브랜드·태그로 찾는다.">
+  <PageHead
+    kicker="Index"
+    title="Archive"
+    lead="지금까지 쓴 모든 글. 연도·섹션·브랜드·태그로 좁혀 찾을 수 있습니다."
+  />
+
+  <section class="wrap mt-10" aria-label="아카이브">
+    <form
+      id="archive-filter"
+      class="grid grid-cols-2 gap-3 border-t-2 border-ink pt-4 sm:grid-cols-5"
+      hidden
+    >
+      {[
+        {
+          name: 'year',
+          label: 'Year',
+          options: years.map((y) => ({ value: String(y), label: String(y) })),
+        },
+        {
+          name: 'section',
+          label: 'Section',
+          options: usedSections.map((s) => ({ value: s.slug, label: `${s.no} ${s.label}` })),
+        },
+        {
+          name: 'brand',
+          label: 'Brand',
+          options: usedBrands.map((b) => ({
+            value: b.id,
+            label: `${b.data.name} ${b.data.nameKo}`,
+          })),
+        },
+        { name: 'tag', label: 'Tag', options: tags.map((t) => ({ value: t, label: `#${t}` })) },
+      ].map((f) => (
+        <label class="block">
+          <span class="meta text-muted">{f.label}</span>
+          <select
+            name={f.name}
+            class="mt-1 block h-11 w-full border border-ink bg-paper px-2 font-mono text-sm"
+          >
+            <option value="">ALL</option>
+            {f.options.map((o) => (
+              <option value={o.value}>{o.label}</option>
+            ))}
+          </select>
+        </label>
+      ))}
+      <div class="col-span-2 flex items-end justify-between gap-3 sm:col-span-1">
+        <p class="meta pb-3" aria-live="polite">
+          <span id="archive-count">{articles.length}</span> articles
+        </p>
+        <button type="reset" class="meta h-11 border border-ink px-3 hover:bg-ink hover:text-paper">
+          Reset
+        </button>
+      </div>
+    </form>
+
+    <ol id="archive-list" class="mt-6">
+      {articles.map((a) => {
+        const section = getSection(a.data.section);
+        return (
+          <li
+            class="rule-thin grid grid-cols-4 gap-x-4 py-3 sm:grid-cols-12 sm:gap-x-6"
+            data-year={a.data.publishedAt.getUTCFullYear()}
+            data-section={a.data.section}
+            data-brands={a.data.brands.map((b) => b.id).join(' ')}
+            data-tags={a.data.tags.join('\u001f')}
+          >
+            <p class="meta col-span-2 text-muted">
+              {formatIndex(a.data.no)}
+              <time class="block" datetime={isoDate(a.data.publishedAt)}>
+                {formatDate(a.data.publishedAt)}
+              </time>
+            </p>
+            <p class="meta col-span-2 text-right text-signal sm:order-last sm:col-span-3 sm:text-left">
+              {section.no} {section.label}
+            </p>
+            <div class="col-span-4 mt-1 sm:col-span-7 sm:mt-0">
+              <a href={articleHref(a.id)} class="headline-ko text-lg hover:text-signal sm:text-xl">
+                {a.data.draft && <span class="meta mr-2 align-middle text-signal">DRAFT</span>}
+                {a.data.title}
+              </a>
+              <p class="meta mt-1 text-muted normal-case">
+                {a.data.brands.map((b) => brandName.get(b.id)).join(' · ')}
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    <p id="archive-empty" class="rule-thin py-10 text-center text-muted" hidden>
+      조건에 맞는 글이 없습니다.
+    </p>
+    <div class="mt-8 text-center">
+      <button
+        id="archive-more"
+        type="button"
+        class="meta h-11 border-2 border-ink px-6 font-bold hover:bg-ink hover:text-paper"
+        hidden
+      >
+        More
+      </button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ PAGE }}>
+  // 필터·페이지네이션 (JS가 없으면 전체 목록이 그대로 보인다)
+  const form = document.getElementById('archive-filter');
+  const items = [...document.querySelectorAll('#archive-list > li')];
+  const count = document.getElementById('archive-count');
+  const empty = document.getElementById('archive-empty');
+  const more = document.getElementById('archive-more');
+  const FIELDS = ['year', 'section', 'brand', 'tag'];
+  let limit = PAGE;
+
+  form.hidden = false;
+
+  // URL ?section=...&brand=... 로 공유 가능
+  const params = new URLSearchParams(location.search);
+  for (const f of FIELDS) {
+    const v = params.get(f);
+    if (v && [...form.elements[f].options].some((o) => o.value === v)) form.elements[f].value = v;
+  }
+
+  function matches(li, v) {
+    const d = li.dataset;
+    return (
+      (!v.year || d.year === v.year) &&
+      (!v.section || d.section === v.section) &&
+      (!v.brand || d.brands.split(' ').includes(v.brand)) &&
+      (!v.tag || d.tags.split('\u001f').includes(v.tag))
+    );
+  }
+
+  function render() {
+    const v = Object.fromEntries(FIELDS.map((f) => [f, form.elements[f].value]));
+    const hits = items.filter((li) => matches(li, v));
+    items.forEach((li) => (li.hidden = true));
+    hits.slice(0, limit).forEach((li) => (li.hidden = false));
+    count.textContent = String(hits.length);
+    empty.hidden = hits.length > 0;
+    more.hidden = hits.length <= limit;
+
+    const q = new URLSearchParams();
+    FIELDS.forEach((f) => v[f] && q.set(f, v[f]));
+    const qs = q.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  }
+
+  form.addEventListener('change', () => {
+    limit = PAGE;
+    render();
+  });
+  form.addEventListener('reset', () =>
+    setTimeout(() => {
+      limit = PAGE;
+      render();
+    }),
+  );
+  more.addEventListener('click', () => {
+    limit += PAGE;
+    render();
+  });
+  render();
+</script>

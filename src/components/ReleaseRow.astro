@@ -1,0 +1,56 @@
+---
+/** 출시 목록 한 줄: 날짜 · 브랜드 · 제품 · 가격 · 상태 */
+import { getEntry, getEntries } from 'astro:content';
+import {
+  CONFIDENCE_LABEL,
+  productHref,
+  releaseStatus,
+  STATUS_LABEL,
+  type Product,
+} from '../lib/content';
+import { formatDate, formatPrice, isoDate } from '../lib/format';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const p = product.data;
+const r = p.release;
+const status = releaseStatus(product);
+const brand = await getEntry(p.brand);
+const collaborators = await getEntries(p.collaborators);
+const brandLine = [brand.data.name, ...collaborators.map((c) => c.data.name)].join(' × ');
+// 한국 독자 우선: KRW가 있으면 KRW, 없으면 첫 가격
+const price = r?.prices.find((x) => x.currency === 'KRW') ?? r?.prices[0];
+---
+
+<li class="rule-thin grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-3 sm:grid-cols-[8rem_minmax(0,1fr)_10rem_7rem]">
+  <p class="meta">
+    {r?.date ? <time datetime={isoDate(r.date)}>{formatDate(r.date)}</time> : (r?.window ?? 'TBA')}
+    {r && <span class="block text-muted">{CONFIDENCE_LABEL[r.dateConfidence]}</span>}
+  </p>
+  <div>
+    <p class="meta text-muted">{brandLine}</p>
+    <a href={productHref(product.id)} class="font-bold hover:text-signal">
+      {p.draft && <span class="meta mr-2 text-signal">DRAFT</span>}
+      {p.name}
+    </a>
+  </div>
+  <p class="col-start-2 font-mono text-sm sm:col-start-auto sm:text-right">
+    {price ? formatPrice(price.amount, price.currency) : '—'}
+  </p>
+  <p class="col-start-2 sm:col-start-auto sm:text-right">
+    <span
+      class:list={[
+        'meta inline-block px-1.5',
+        status === 'upcoming'
+          ? 'bg-signal text-paper'
+          : status === 'released'
+            ? 'bg-ink text-paper'
+            : 'border border-ink',
+      ]}
+    >
+      {STATUS_LABEL[status]}
+    </span>
+  </p>
+</li>

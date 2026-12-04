@@ -1,0 +1,109 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductSpec from '../../components/article/ProductSpec.astro';
+import MeasurementTable from '../../components/article/MeasurementTable.astro';
+import SourceList from '../../components/article/SourceList.astro';
+import ArticleIndex from '../../components/ArticleIndex.astro';
+import {
+  articlesForProduct,
+  brandHref,
+  getArticles,
+  getProducts,
+  productHref,
+  releaseStatus,
+  STATUS_LABEL,
+  type Product,
+} from '../../lib/content';
+import { formatDate } from '../../lib/format';
+
+export const getStaticPaths = (async () => {
+  const products = await getProducts();
+  return products.map((product) => ({
+    params: { id: product.id },
+    props: { product, all: products },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  product: Product;
+  all: Product[];
+}
+
+const { product, all } = Astro.props;
+const p = product.data;
+const brand = await getEntry(p.brand);
+const stories = articlesForProduct(await getArticles(), product.id);
+// 연결된 PRODUCT STUDY의 착용 사이즈를 실측표 하이라이트로 쓴다
+const worn = stories.find((a) => a.data.study?.sizeWorn)?.data.study?.sizeWorn;
+const more = all.filter((x) => x.id !== product.id && x.data.brand.id === p.brand.id).slice(0, 6);
+const description = [p.name, p.colorway, p.season].filter(Boolean).join(' · ');
+---
+
+<BaseLayout title={p.name} description={description} ogImage={p.image?.src.src} noindex={p.draft}>
+  <article data-pagefind-body>
+    <div hidden aria-hidden="true">
+      <p data-pagefind-filter="type">PRODUCT</p>
+      <p data-pagefind-filter="brand">{brand.data.name}</p>
+    </div>
+    <header class="wrap mt-8 sm:mt-12">
+      <p class="meta flex flex-wrap gap-x-3">
+        <span class="text-signal">Product</span>
+        <a href={brandHref(brand.id)} class="hover:text-signal">
+          {brand.data.name}
+        </a>
+        <span class="text-muted">{p.category}</span>
+      </p>
+      <h1 class="headline-ko mt-3 max-w-4xl text-3xl sm:text-5xl">{p.name}</h1>
+      <span hidden aria-hidden="true">
+        {brand.data.nameKo} {brand.data.aliases.join(' ')}
+      </span>
+    </header>
+
+    <div class="wrap">
+      <div class="max-w-4xl">
+        <ProductSpec id={product.id} linkToPage={false} />
+        {p.measurements && <MeasurementTable id={product.id} worn={worn} />}
+        {p.sources.length > 0 && <SourceList sources={p.sources} />}
+      </div>
+    </div>
+  </article>
+
+  <section class="wrap mt-16" aria-labelledby="stories-title">
+    <h2 id="stories-title" class="rule display pt-2 text-4xl">
+      Stories
+    </h2>
+    <div class="mt-2">
+      {stories.length > 0 ? (
+        <ArticleIndex articles={stories} />
+      ) : (
+        <p class="rule-thin py-6 text-muted">이 제품을 다룬 글이 아직 없습니다.</p>
+      )}
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="wrap mt-16" aria-labelledby="more-title">
+      <h2 id="more-title" class="rule display pt-2 text-4xl">
+        More {brand.data.name}
+      </h2>
+      <ul class="mt-2">
+        {more.map((x) => {
+          const r = x.data.release;
+          return (
+            <li class="rule-thin grid grid-cols-[7rem_minmax(0,1fr)_auto] items-baseline gap-x-4 py-3">
+              <span class="meta text-muted">
+                {r?.date ? formatDate(r.date) : (r?.window ?? 'TBA')}
+              </span>
+              <a href={productHref(x.id)} class="font-bold hover:text-signal">
+                {x.data.name}
+              </a>
+              <span class="meta text-muted">{STATUS_LABEL[releaseStatus(x)]}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

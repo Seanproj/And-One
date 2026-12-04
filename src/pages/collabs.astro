@@ -1,0 +1,114 @@
+---
+import { getEntries } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import ReleaseRow from '../components/ReleaseRow.astro';
+import Empty from '../components/Empty.astro';
+import {
+  articleHref,
+  brandHref,
+  getArticles,
+  getProducts,
+  pairKey,
+  productBrandIds,
+  type Product,
+} from '../lib/content';
+import { formatDate } from '../lib/format';
+
+const products = (await getProducts()).filter((p) => p.data.collaborators.length > 0);
+const articles = (await getArticles()).filter((a) => a.data.section === 'collaboration');
+
+// 브랜드 조합별로 묶는다 (3자 협업도 하나의 조합)
+const pairs = new Map<string, { ids: string[]; products: Product[] }>();
+for (const p of products) {
+  const ids = [...new Set(productBrandIds(p))].sort();
+  const key = pairKey(ids);
+  const entry = pairs.get(key) ?? { ids, products: [] };
+  entry.products.push(p);
+  pairs.set(key, entry);
+}
+
+const time = (p: Product) => p.data.release?.date?.getTime() ?? Number.MAX_SAFE_INTEGER;
+const groups = await Promise.all(
+  [...pairs.entries()].map(async ([key, { ids, products: list }]) => {
+    const brands = await getEntries(ids.map((id) => ({ collection: 'brands' as const, id })));
+    const sorted = list.sort((a, b) => time(b) - time(a));
+    const years = sorted
+      .map((p) => p.data.release?.date?.getUTCFullYear())
+      .filter((y): y is number => !!y);
+    const stories = articles.filter((a) =>
+      ids.every((id) => a.data.brands.some((b) => b.id === id)),
+    );
+    return {
+      key,
+      brands,
+      products: sorted,
+      stories,
+      first: years.length ? Math.min(...years) : undefined,
+      last: years.length ? Math.max(...years) : undefined,
+      latest: time(sorted[0]!),
+    };
+  }),
+);
+// 최근 출시가 있는 조합부터
+groups.sort(
+  (a, b) =>
+    (b.latest === Number.MAX_SAFE_INTEGER ? 0 : b.latest) -
+    (a.latest === Number.MAX_SAFE_INTEGER ? 0 : a.latest),
+);
+---
+
+<BaseLayout
+  title="Collabs"
+  description="브랜드 협업 타임라인 — 브랜드 조합별로 협업 제품과 해설을 모은다."
+>
+  <PageHead
+    kicker="Timeline"
+    title="Collabs"
+    lead="협업 제품을 브랜드 조합별로 묶었습니다. 제품에 협업 브랜드가 등록되면 이 페이지가 자동으로 갱신됩니다."
+  />
+
+  <div class="wrap mt-10 space-y-16">
+    {groups.length === 0 && <Empty message="기록된 협업이 없습니다." />}
+    {groups.map((g) => (
+      <section id={g.key} class="scroll-mt-4" aria-labelledby={`pair-${g.key}`}>
+        <div class="rule flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pt-2">
+          <h2 id={`pair-${g.key}`} class="display text-4xl sm:text-6xl">
+            {g.brands.map((b, i) => (
+              <>
+                {i > 0 && <span class="text-signal"> × </span>}
+                <a href={brandHref(b.id)} class="hover:text-signal">
+                  {b.data.name}
+                </a>
+              </>
+            ))}
+          </h2>
+          <p class="meta text-muted">
+            {g.products.length} products
+            {g.first && ` · ${g.first === g.last ? g.first : `${g.first}–${g.last}`}`}
+          </p>
+        </div>
+        <ul class="mt-2">
+          {g.products.map((p) => (
+            <ReleaseRow product={p} />
+          ))}
+        </ul>
+        {g.stories.length > 0 && (
+          <div class="mt-4">
+            <h3 class="meta font-bold">Stories</h3>
+            <ul class="mt-2 space-y-1">
+              {g.stories.map((a) => (
+                <li class="flex flex-wrap gap-x-3">
+                  <span class="meta text-muted">{formatDate(a.data.publishedAt)}</span>
+                  <a href={articleHref(a.id)} class="font-bold hover:text-signal">
+                    {a.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+</BaseLayout>

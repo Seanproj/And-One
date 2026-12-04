@@ -15,6 +15,7 @@ export const includeDrafts = import.meta.env.DEV || SHOW_DRAFTS;
 export async function getArticles(): Promise<Article[]> {
   const all = await getCollection('articles', (a) => includeDrafts || !a.data.draft);
   assertUniqueNumbers(all);
+  await assertNoDraftProducts(all);
   return all.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 }
 
@@ -25,6 +26,18 @@ export async function getProducts(): Promise<Product[]> {
 export async function getBrands(): Promise<Brand[]> {
   const all = await getCollection('brands');
   return all.sort((a, b) => a.data.name.localeCompare(b.data.name, 'en'));
+}
+
+/** 발행 글이 draft 제품을 참조하면 제품 페이지가 없어 링크가 깨진다 → 빌드 실패 */
+async function assertNoDraftProducts(articles: Article[]) {
+  const drafts = new Set((await getCollection('products', (p) => p.data.draft)).map((p) => p.id));
+  for (const a of articles) {
+    if (a.data.draft) continue;
+    const bad = a.data.products.filter((p) => drafts.has(p.id)).map((p) => p.id);
+    if (bad.length) {
+      throw new Error(`[and one] 발행 글 "${a.id}"이 draft 제품을 참조한다: ${bad.join(', ')}`);
+    }
+  }
 }
 
 function assertUniqueNumbers(articles: Article[]) {
@@ -74,6 +87,17 @@ export function releaseStatus(product: Product, now: Date = new Date()): Release
 
 export const articleHref = (id: string) => `/articles/${id}/`;
 export const brandHref = (id: string) => `/brands/${id}/`;
+export const productHref = (id: string) => `/products/${id}/`;
+
+/** 협업 페어 키: 브랜드 id를 정렬해 이어 붙인다 ('nike--stussy') */
+export function pairKey(ids: string[]): string {
+  return [...ids].sort().join('--');
+}
+
+/** 기사 → 이 제품을 다루는 기사 */
+export function articlesForProduct(articles: Article[], productId: string): Article[] {
+  return articles.filter((a) => a.data.products.some((p) => p.id === productId));
+}
 
 export function productBrandIds(p: Product): string[] {
   return [p.data.brand.id, ...p.data.collaborators.map((c) => c.id)];

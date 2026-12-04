@@ -12,6 +12,7 @@ import {
   getBrands,
   getProducts,
   productBrandIds,
+  productHref,
   releaseStatus,
   STATUS_LABEL,
   type Brand,
@@ -58,6 +59,7 @@ const events: Event[] = [
       year: p.data.release!.date!.getUTCFullYear(),
       date: p.data.release!.date!,
       text: p.data.name,
+      href: productHref(p.id),
       kind: 'release' as const,
     })),
   ...articles.map((a) => ({
@@ -79,7 +81,13 @@ const facts = [
 ---
 
 <BaseLayout title={`${b.name} (${b.nameKo})`} description={b.summary}>
-  <PageHead kicker="Brand" title={b.name} titleKo={b.nameKo} lead={b.summary} />
+  <div data-pagefind-body>
+    <div hidden aria-hidden="true">
+      <p data-pagefind-filter="type">BRAND</p>
+      <p>{b.aliases.join(' ')}</p>
+    </div>
+    <PageHead kicker="Brand" title={b.name} titleKo={b.nameKo} lead={b.summary} />
+  </div>
 
   <div class="wrap mt-10">
     <div class="grid-12 gap-y-10">
@@ -221,7 +229,11 @@ const facts = [
               const r = p.data.release;
               return (
                 <tr class="border-b border-hairline">
-                  <td class="px-2 py-2 font-bold">{p.data.name}</td>
+                  <td class="px-2 py-2 font-bold">
+                    <a href={productHref(p.id)} class="hover:text-signal">
+                      {p.data.name}
+                    </a>
+                  </td>
                   <td class="px-2 py-2 font-mono">{p.data.season ?? '—'}</td>
                   <td class="px-2 py-2 font-mono">
                     {r?.date ? formatDate(r.date) : (r?.window ?? '—')}

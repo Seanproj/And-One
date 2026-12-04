@@ -85,6 +85,15 @@ const jsonLd = {
 >
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(jsonLd)} />
   <article data-pagefind-body>
+    <!-- 검색용 메타: 섹션·브랜드 필터, 한글 브랜드명 (화면에는 보이지 않음) -->
+    <div hidden aria-hidden="true">
+      <p data-pagefind-filter="type">ARTICLE</p>
+      <p data-pagefind-filter="section">{section.label}</p>
+      {brands.map((b) => (
+        <p data-pagefind-filter="brand">{b.data.name}</p>
+      ))}
+      <p>{brands.map((b) => [b.data.nameKo, ...b.data.aliases].join(' ')).join(' ')}</p>
+    </div>
     <!-- TABLOID: 첫 화면 = 커버 + 제목 + dek -->
     <header class="wrap mt-6 sm:mt-10">
       <p class="meta flex flex-wrap gap-x-3 gap-y-1">

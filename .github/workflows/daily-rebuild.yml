@@ -1,0 +1,25 @@
+# 출시 상태(UPCOMING → RELEASED)와 헤더 날짜는 빌드 시점에 계산된다.
+# 하루 한 번 Cloudflare Pages 배포 훅을 호출해 다시 빌드한다. (docs/DEPLOY.md 5장)
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '5 15 * * *' # 매일 00:05 KST (15:05 UTC)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages deploy hook
+        env:
+          HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::CF_PAGES_DEPLOY_HOOK secret이 없어 건너뜁니다."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Deploy hook triggered."
