@@ -76,7 +76,7 @@ groups.sort(
           <h2 id={`pair-${g.key}`} class="display text-4xl sm:text-6xl">
             {g.brands.map((b, i) => (
               <>
-                {i > 0 && <span class="text-signal"> × </span>}
+                {i > 0 && <span class="text-muted"> × </span>}
                 <a href={brandHref(b.id)} class="hover:text-signal">
                   {b.data.name}
                 </a>

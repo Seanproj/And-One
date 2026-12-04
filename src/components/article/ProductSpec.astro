@@ -54,7 +54,7 @@ const rows: { label: string; value?: string }[] = [
       </div>
     )}
     <div class:list={[!p.image && 'sm:col-span-2']}>
-      <p class="meta flex flex-wrap gap-2">
+      <p class="meta flex flex-wrap gap-2" data-pagefind-ignore>
         <span
           class:list={[
             'px-1.5',
@@ -67,7 +67,7 @@ const rows: { label: string; value?: string }[] = [
         >
           {STATUS_LABEL[status]}
         </span>
-        {p.draft && <span class="border border-signal px-1.5 text-signal">DRAFT</span>}
+        {p.draft && <span class="bg-ink px-1.5 text-paper">DRAFT</span>}
       </p>
       {linkToPage && (
         <h3 class="headline-ko mt-3 text-2xl">

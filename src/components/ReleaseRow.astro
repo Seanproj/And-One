@@ -32,7 +32,7 @@ const price = r?.prices.find((x) => x.currency === 'KRW') ?? r?.prices[0];
   <div>
     <p class="meta text-muted">{brandLine}</p>
     <a href={productHref(product.id)} class="font-bold hover:text-signal">
-      {p.draft && <span class="meta mr-2 text-signal">DRAFT</span>}
+      {p.draft && <span class="meta mr-2 bg-ink px-1 text-paper">DRAFT</span>}
       {p.name}
     </a>
   </div>

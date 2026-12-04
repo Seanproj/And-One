@@ -91,7 +91,7 @@ const PAGE = 30;
             data-tags={a.data.tags.join('\u001f')}
           >
             <p class="meta col-span-2 text-muted">
-              {formatIndex(a.data.no)}
+              {a.data.draft ? 'DRAFT' : formatIndex(a.data.no)}
               <time class="block" datetime={isoDate(a.data.publishedAt)}>
                 {formatDate(a.data.publishedAt)}
               </time>
@@ -101,7 +101,6 @@ const PAGE = 30;
             </p>
             <div class="col-span-4 mt-1 sm:col-span-7 sm:mt-0">
               <a href={articleHref(a.id)} class="headline-ko text-lg hover:text-signal sm:text-xl">
-                {a.data.draft && <span class="meta mr-2 align-middle text-signal">DRAFT</span>}
                 {a.data.title}
               </a>
               <p class="meta mt-1 text-muted normal-case">

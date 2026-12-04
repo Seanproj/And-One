@@ -81,13 +81,13 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
   <body class="min-h-dvh">
     <a
       href="#main"
-      class="meta sr-only z-50 bg-signal px-3 py-2 text-paper focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      class="meta sr-only z-50 bg-ink px-3 py-2 text-paper focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
     >
       본문으로 건너뛰기
     </a>
     {SHOW_DRAFTS && (
-      <p class="meta bg-signal px-4 py-2 text-center text-paper normal-case">
-        PREVIEW — 공개 전 미리보기입니다. SAMPLE·DRAFT 글이 포함되어 있습니다.
+      <p class="meta bg-ink px-4 py-1.5 text-center text-paper normal-case">
+        PREVIEW · 공개 전 미리보기 (DRAFT 포함)
       </p>
     )}
     <Header variant={headerVariant} current={currentSection} />

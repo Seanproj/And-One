@@ -63,7 +63,7 @@ const today = todayInSeoul().replaceAll('-', '.');
     ) : (
       byMonth(upcoming).map(([month, list]) => (
         <div class="mt-6">
-          <h3 class="display text-2xl text-signal">{month}</h3>
+          <h3 class="display text-2xl">{month}</h3>
           <ul class="mt-1">
             {list.map((p) => (
               <ReleaseRow product={p} />
