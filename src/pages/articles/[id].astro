@@ -6,6 +6,7 @@ import { url } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Credit from '../../components/article/Credit.astro';
 import Figure from '../../components/article/Figure.astro';
+import Link from '../../components/article/Link.astro';
 import SourceList from '../../components/article/SourceList.astro';
 import ProductSpec from '../../components/article/ProductSpec.astro';
 import MeasurementTable from '../../components/article/MeasurementTable.astro';
@@ -58,6 +59,7 @@ const related = all
 
 // MDX에서 import 없이 쓸 수 있는 컴포넌트
 const components = {
+  a: Link,
   ProductSpec,
   MeasurementTable,
   Figure,
