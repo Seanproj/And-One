@@ -1,0 +1,30 @@
+# SAMPLE — 스키마 확인용 가짜 데이터. 실제 제품 정보가 아니다.
+draft: true
+brand: stussy
+model: SAMPLE Hoodie
+name: SAMPLE — Stüssy Hoodie
+category: apparel
+colorway: Black
+season: FW26
+release:
+  date: 2026-10-01
+  dateConfidence: confirmed
+  prices:
+    - { amount: 150, currency: USD, region: US }
+    - { amount: 199000, currency: KRW, region: KR }
+  retailers:
+    - { name: SAMPLE Retailer, region: GLOBAL }
+image:
+  src: ../../assets/placeholders/product.jpg
+  alt: SAMPLE 제품 이미지 자리
+  credit: 'Placeholder: and one'
+measurements:
+  sizeSystem: alpha
+  measuredBy: and-one
+  measuredAt: 2026-12-01
+  rows:
+    - { size: S, values: { length: 68, chest: 58, shoulder: 52, sleeve: 60, hem: 50 } }
+    - { size: M, values: { length: 70, chest: 61, shoulder: 54, sleeve: 61, hem: 53 } }
+    - { size: L, values: { length: 72, chest: 64, shoulder: 56, sleeve: 62, hem: 56 } }
+    - { size: XL, values: { length: 74, chest: 67, shoulder: 58, sleeve: 63, hem: 59 } }
+materials: [Cotton 100%]

@@ -1,0 +1,15 @@
+# 기본 정보는 운영자가 1차 출처로 한 번 더 확인한 뒤 sources를 채운다.
+name: Nike
+nameKo: 나이키
+aliases: [Blue Ribbon Sports]
+founded: 1964
+founder: Phil Knight, Bill Bowerman
+origin: Oregon, USA
+summary: >-
+  러닝화 수입 회사로 시작해 세계 최대 스포츠웨어 브랜드가 됐다. Air Max·Air Force 1·Dunk처럼
+  수십 년째 다시 나오는 모델이 스니커 문화의 기준점이 된다.
+website: https://www.nike.com
+instagram: nike
+timeline:
+  - year: 1971
+    event: Blue Ribbon Sports에서 Nike 브랜드로 전환

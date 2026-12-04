@@ -7,8 +7,7 @@
   - Astro 7.4 · 템플릿 다운로드가 막혀 기존 파일을 건드리지 않고 수동 구성
 - [x] Tailwind, MDX, sitemap, RSS 연결 · `pnpm check` 스크립트 · Prettier
   - Tailwind v4(`@tailwindcss/vite`), build = `astro build && pagefind --site dist`
-- [ ] git init, GitHub 비공개 저장소
-  - git·GitHub 저장소 연결 완료. **저장소가 현재 공개(public) 상태** → 운영자가 Settings에서 비공개로 전환 필요
+- [x] git init, GitHub 비공개 저장소 (2026.12.04 비공개 전환 확인)
 
 ## Phase 1 — 디자인 시스템
 - [x] 디자인 2–3안 제안 → 선택
@@ -17,10 +16,12 @@
   - Footer의 About·Impressum·Datenschutz, 섹션 링크(`/sections/[slug]`)는 Phase 3에서 페이지 생성 전까지 404
 
 ## Phase 2 — 콘텐츠 모델 확정
-- [ ] `content.config.ts`: brands, products, articles (+ superRefine 검증)
-- [ ] 브랜드 6개 (Supreme, Palace, Stüssy, Nike, Adidas, Kapital)
-- [ ] 섹션별 SAMPLE 기사 1개, SAMPLE 제품 5개
-- [ ] `docs/MEASURE_GUIDE.md` 측정 기준 작성
+- [x] `content.config.ts`: brands, products, articles (+ superRefine 검증)
+  - 검토 결과·변경 필드: `docs/CONTENT_MODEL.md` 0장
+- [x] 브랜드 6개 (Supreme, Palace, Stüssy, Nike, Adidas, Kapital)
+  - 운영자 확인 필요: 창립 정보 1차 출처 확인 후 `sources` 채우기, KAPITAL website·instagram TODO
+- [x] 섹션별 SAMPLE 기사 1개, SAMPLE 제품 5개 (모두 `draft: true`)
+- [x] `docs/MEASURE_GUIDE.md` 측정 기준 작성 (부위별 사진은 운영자 TODO)
 
 ## Phase 3 — MVP 공개 ★
 - [ ] 홈, 섹션 목록, 기사 상세, 브랜드 페이지, About, Impressum, Datenschutz

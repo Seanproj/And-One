@@ -1,0 +1,9 @@
+# SAMPLE — 스키마 확인용 가짜 데이터. 실제 제품 정보가 아니다.
+draft: true
+brand: palace
+model: SAMPLE Cap
+name: SAMPLE — Palace 6-Panel Cap
+category: accessory
+release:
+  window: 2027 Spring
+  dateConfidence: rumored

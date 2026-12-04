@@ -1,0 +1,25 @@
+# SAMPLE — 스키마 확인용 가짜 데이터. 실제 제품 정보가 아니다.
+draft: true
+brand: kapital
+model: SAMPLE Denim
+name: SAMPLE — KAPITAL Wide Denim
+category: apparel
+colorway: Indigo
+season: FW26
+measurements:
+  sizeSystem: numeric
+  measuredBy: brand
+  rows:
+    - {
+        size: '1',
+        values: { waist: 39, rise: 31, thigh: 32, inseam: 76, legOpening: 24, length: 104 },
+      }
+    - {
+        size: '2',
+        values: { waist: 41, rise: 32, thigh: 33.5, inseam: 77, legOpening: 25, length: 106 },
+      }
+    - {
+        size: '3',
+        values: { waist: 43, rise: 33, thigh: 35, inseam: 78, legOpening: 26, length: 108 },
+      }
+materials: [Cotton 100%]
