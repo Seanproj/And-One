@@ -185,6 +185,7 @@
    - 각 제품 소재 등
 5. **Cloudflare Pages 연결** (`docs/DEPLOY.md`) → 정식 주소로 공개
 6. 공개할 글에 번호 부여 + `draft: false` (제가 함께 진행)
+7. **편집 admin 2명 설정** — `docs/ADMIN_GUIDE.md` A단계 (초대, 승인 규칙)
 
 ---
 
@@ -198,6 +199,7 @@
 | `ROADMAP.md` | 진행 단계와 체크리스트 |
 | `REVIEW_EXPERT_2026-12.md` | 전문가 관점 검토와 반영 현황 |
 | `PHOTO_GUIDE.md` | 사진 촬영 가이드 |
+| `ADMIN_GUIDE.md` | 편집 admin 2명 설정·사용법 (`/admin/`, 승인 후 반영) |
 | `MEASURE_GUIDE.md` | 실측 기준 |
 | `DEPLOY.md` | 배포·도메인·분석 설정 |
 | `intake/product-study.md` | PRODUCT STUDY 질문지 |

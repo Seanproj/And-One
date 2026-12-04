@@ -55,6 +55,12 @@
   - 운영자 확인 필요: 각 모델 YAML의 TODO (Samba 첫 출시 연도, 991 첫 출시 연도, 2000년 Huarache LE)
 - [ ] 신발 `fit` 데이터 — 직접 신어 본 제품부터 채우기 (운영자)
 
+## Phase 7 — 편집 admin (Sveltia CMS, `docs/ADMIN_GUIDE.md`)
+- [x] `/admin` Sveltia CMS 5.4.0 · 기사만 편집 · 삭제 대신 숨기기 · 저장=PR(editorial workflow)
+- [x] 본문 블록: 이미지·구분선·제품 스펙 카드·실측표·편집 메모
+- [ ] admin 2명 초대(Write) + main ruleset(Code Owners 승인 필수) (운영자)
+- [ ] (선택) GitHub 버튼 로그인용 OAuth Worker (운영자)
+
 ## 이후 검토
 - 뉴스레터, 영문판, 다크 모드
 - 긴 글의 소제목 목차 (리뷰 P3), 관리·인증 가이드 시리즈 (리뷰 P3)
