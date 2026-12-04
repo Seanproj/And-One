@@ -62,7 +62,8 @@ export async function nextArticleNumber(): Promise<number> {
 /* 출시 상태 — 저장하지 않고 빌드 날짜로 계산한다 (일일 재빌드 전제)      */
 /* ------------------------------------------------------------------ */
 
-export type ReleaseStatus = 'upcoming' | 'released' | 'tba';
+/** inline: 출시 이벤트가 없는 상시 판매(GR) 모델 — release 블록 자체가 없을 때 */
+export type ReleaseStatus = 'upcoming' | 'released' | 'tba' | 'inline';
 
 /** 독자 기준 시간대. 날짜 비교는 서울 날짜(YYYY-MM-DD) 문자열로 한다. */
 const TIME_ZONE = 'Asia/Seoul';
@@ -77,7 +78,8 @@ function isoDay(date: Date): string {
 }
 
 export function releaseStatus(product: Product, now: Date = new Date()): ReleaseStatus {
-  const date = product.data.release?.date;
+  if (!product.data.release) return 'inline';
+  const date = product.data.release.date;
   if (!date) return 'tba';
   return isoDay(date) > todayInSeoul(now) ? 'upcoming' : 'released';
 }
@@ -114,4 +116,5 @@ export const STATUS_LABEL: Record<ReleaseStatus, string> = {
   upcoming: 'UPCOMING',
   released: 'RELEASED',
   tba: 'TBA',
+  inline: 'IN LINE',
 };
