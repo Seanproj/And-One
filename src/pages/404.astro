@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404" noindex>
+  <div class="wrap mt-16">
+    <p class="meta text-signal">Error 404</p>
+    <h1 class="display mt-2 text-8xl sm:text-[12rem]">Not Found</h1>
+    <p class="headline-ko mt-4 text-2xl">찾는 페이지가 없습니다.</p>
+    <p class="mt-6 flex flex-wrap gap-6">
+      <a href="/" class="meta border-b-2 border-ink pb-0.5 font-bold hover:text-signal">
+        Home →
+      </a>
+      <a href="/brands/" class="meta border-b-2 border-ink pb-0.5 font-bold hover:text-signal">
+        Brands →
+      </a>
+    </p>
+  </div>
+</BaseLayout>

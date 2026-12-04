@@ -1,7 +1,7 @@
 # Measure Guide — and one 실측 기준
 
 PRODUCT STUDY의 가치는 **제품끼리 비교할 수 있다는 것**이다. 그러려면 모든 제품을 같은 방법으로 재야 한다.
-이 문서가 기준이고, 스키마의 `MEASURE_KEYS`(`src/content.config.ts`)와 1:1로 맞는다.
+이 문서가 기준이고, `MEASURE_KEYS`(`src/lib/measure.ts`)와 1:1로 맞는다.
 
 > TODO(운영자): 부위별로 직접 찍은 측정 사진 1장씩 추가 (`src/assets/measure-guide/<key>.jpg`)
 

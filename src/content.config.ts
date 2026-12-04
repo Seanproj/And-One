@@ -7,6 +7,7 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { SECTION_SLUGS } from './lib/sections';
+import { MEASURE_KEYS, type MeasureKey } from './lib/measure';
 
 /* ------------------------------------------------------------------ */
 /* 공통                                                                */
@@ -43,23 +44,6 @@ const source = z.object({
 
 export const CURRENCIES = ['KRW', 'USD', 'EUR', 'JPY', 'GBP'] as const;
 export const REGIONS = ['KR', 'EU', 'US', 'JP', 'UK', 'GLOBAL'] as const;
-
-/** 사이트 전체 공통 측정 부위 (docs/MEASURE_GUIDE.md). 단위 cm. */
-export const MEASURE_KEYS = [
-  // 상의
-  'length',
-  'chest',
-  'shoulder',
-  'sleeve',
-  'hem',
-  // 하의
-  'waist',
-  'rise',
-  'thigh',
-  'inseam',
-  'legOpening',
-] as const;
-export type MeasureKey = (typeof MEASURE_KEYS)[number];
 
 const measureValues = z
   .object(

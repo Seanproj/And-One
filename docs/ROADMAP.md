@@ -24,10 +24,13 @@
 - [x] `docs/MEASURE_GUIDE.md` 측정 기준 작성 (부위별 사진은 운영자 TODO)
 
 ## Phase 3 — MVP 공개 ★
-- [ ] 홈, 섹션 목록, 기사 상세, 브랜드 페이지, About, Impressum, Datenschutz
-- [ ] 기사 컴포넌트: Credit, SourceList, ProductSpec, MeasurementTable
+- [x] 홈, 섹션 목록, 기사 상세, 브랜드 페이지, About, Impressum, Datenschutz
+  - + `/brands` 목록, 404. Impressum 운영자 정보는 비워 둠(화면에 "작성 중" 표시), Datenschutz는 초안
+- [x] 기사 컴포넌트: Credit, SourceList, ProductSpec, MeasurementTable (+ Figure). MDX에서 import 없이 사용
 - [ ] Cloudflare Pages 배포, Cloudflare Web Analytics
+  - 코드 준비 완료(`_headers`, 환경 변수, 비콘). 대시보드 연결은 운영자 작업 → `docs/DEPLOY.md`
 - [ ] Google Search Console, Naver Search Advisor 등록
+  - 인증 메타 태그는 환경 변수로 준비 완료. 등록은 배포 후 운영자 작업
 - [ ] **실제 글 5편 발행 후 공개**
 
 ## Phase 4 — 아카이브

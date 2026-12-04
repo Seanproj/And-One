@@ -1,0 +1,8 @@
+---
+interface Props {
+  message?: string;
+}
+const { message = '아직 발행된 글이 없습니다.' } = Astro.props;
+---
+
+<p class="rule-thin meta py-10 text-center text-muted normal-case">{message}</p>

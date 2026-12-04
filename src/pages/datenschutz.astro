@@ -1,0 +1,99 @@
+---
+/**
+ * Datenschutzerklärung — ENTWURF.
+ * TODO(운영자): 내용이 실제 설정(호스팅·분석 도구)과 맞는지 확인하고, 생성기 또는 전문가 검토 후 DRAFT 표시를 끈다.
+ * 책임자(Verantwortlicher) 정보는 Impressum과 같은 값을 쓴다.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const DRAFT = true;
+const UPDATED = '2026.12.04';
+---
+
+<BaseLayout title="Datenschutz" description="Datenschutzerklärung von and one.">
+  <div class="wrap mt-10" lang="de">
+    <p class="meta text-signal">Legal</p>
+    <h1 class="display mt-2 text-6xl sm:text-8xl">Datenschutz</h1>
+    <p class="meta mt-3 text-muted">Stand: {UPDATED}</p>
+
+    {DRAFT && (
+      <p
+        class="meta mt-6 inline-block border-2 border-signal px-3 py-2 text-signal normal-case"
+        lang="ko"
+      >
+        초안 — 운영자 확인 전입니다.
+      </p>
+    )}
+
+    <div class="prose-ao mt-10 max-w-2xl">
+      <p lang="ko" class="border-l-2 border-ink pl-4 text-base">
+        한국어 요약: and one은 쿠키를 쓰지 않고, 회원가입·댓글·문의 양식이 없습니다.
+        호스팅(Cloudflare)이 접속 기록을 처리하고, 방문 통계는 쿠키 없이 개인을 식별하지 않는
+        Cloudflare Web Analytics로만 집계합니다. 폰트는 이 사이트에서 직접 제공하므로 외부 폰트
+        서버에 접속하지 않습니다.
+      </p>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        Verantwortlich für die Datenverarbeitung auf dieser Website ist die im{' '}
+        <a href="/impressum/">Impressum</a> genannte Person.
+      </p>
+
+      <h2>2. Überblick</h2>
+      <p>
+        and one ist ein nicht-kommerzielles Online-Magazin. Es gibt keine Benutzerkonten, keine
+        Kommentarfunktion, kein Kontaktformular und keinen Newsletter. Diese Website setzt keine
+        Cookies.
+      </p>
+
+      <h2>3. Hosting und Server-Logfiles</h2>
+      <p>
+        Diese Website wird bei Cloudflare Pages gehostet (Cloudflare, Inc., 101 Townsend St., San
+        Francisco, CA 94107, USA). Beim Aufruf der Website verarbeitet Cloudflare technisch
+        notwendige Daten, insbesondere die IP-Adresse, Datum und Uhrzeit des Zugriffs, die
+        aufgerufene Seite, den Referrer sowie Browser- und Betriebssysteminformationen. Die
+        Verarbeitung erfolgt, um die Website sicher und stabil auszuliefern (Art. 6 Abs. 1 lit. f
+        DSGVO).
+      </p>
+      <p>
+        Eine Übermittlung in die USA ist möglich. Cloudflare ist nach dem EU-US Data Privacy
+        Framework zertifiziert. Weitere Informationen:{' '}
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">
+          cloudflare.com/privacypolicy
+        </a>
+        .
+      </p>
+
+      <h2>4. Reichweitenmessung</h2>
+      <p>
+        Zur statistischen Auswertung der Besucherzahlen nutzen wir Cloudflare Web Analytics. Dabei
+        werden keine Cookies gesetzt, kein lokaler Speicher verwendet und keine Profile einzelner
+        Besucher erstellt. Erfasst werden aggregierte Daten wie Seitenaufrufe, Referrer, Land und
+        Gerätetyp. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung des Angebots
+        (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+
+      <h2>5. Schriftarten</h2>
+      <p>
+        Alle Schriftarten werden direkt von dieser Website ausgeliefert. Es findet keine Verbindung
+        zu Servern Dritter (z. B. Google Fonts) statt.
+      </p>
+
+      <h2>6. Externe Links</h2>
+      <p>
+        Artikel enthalten Links zu externen Websites (z. B. Marken, Händler, Instagram). Erst beim
+        Anklicken werden Daten an den jeweiligen Anbieter übertragen; dafür ist dieser
+        verantwortlich.
+      </p>
+
+      <h2>7. Ihre Rechte</h2>
+      <p>
+        Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art.
+        17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und
+        Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21).
+        Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).
+        Wenden Sie sich dazu an die im Impressum genannte Kontaktadresse.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+/**
+ * 실측표 (CATALOG). MDX: <MeasurementTable id="stussy-8-ball-hoodie-black" worn="L" />
+ * 측정 기준: docs/MEASURE_GUIDE.md
+ */
+import { getEntry } from 'astro:content';
+import { MEASURE_KEYS, MEASURE_LABELS as LABELS } from '../../lib/measure';
+import { formatDate } from '../../lib/format';
+
+interface Props {
+  id: string;
+  /** 착용 사이즈 하이라이트 (기사 study.sizeWorn과 같은 값) */
+  worn?: string;
+}
+
+const { id, worn } = Astro.props;
+const product = await getEntry('products', id);
+if (!product) throw new Error(`[and one] MeasurementTable: 제품 "${id}"이(가) 없다.`);
+const m = product.data.measurements;
+if (!m) throw new Error(`[and one] MeasurementTable: "${id}"에 measurements가 없다.`);
+
+// 표에 실제로 값이 있는 부위만, 정의된 순서대로
+const keys = MEASURE_KEYS.filter((k) => m.rows.some((r) => r.values[k] !== undefined));
+const fmt = (v?: number) => (v === undefined ? '—' : v.toFixed(1));
+---
+
+<figure class="not-prose my-10">
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[28rem] border-t-2 border-ink font-mono text-sm">
+      <caption class="caption-top pb-2 text-left">
+        <span class="meta font-bold">Measurements</span>
+        <span class="meta ml-2 text-muted">
+          cm · 단면 · {m.measuredBy === 'and-one' ? 'and one 직접 측정' : '브랜드 사이즈표'}
+          {m.measuredAt && ` · ${formatDate(m.measuredAt)}`}
+        </span>
+      </caption>
+      <thead>
+        <tr class="border-b border-ink">
+          <th scope="col" class="meta px-2 py-2 text-left">
+            Size
+          </th>
+          {keys.map((k) => (
+            <th scope="col" class="px-2 py-2 text-right">
+              <span class="meta block">{k}</span>
+              <span class="block font-sans text-xs font-normal text-muted">{LABELS[k]}</span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {m.rows.map((row) => {
+          const isWorn = worn !== undefined && row.size === worn;
+          return (
+            <tr class:list={['border-b border-hairline', isWorn && 'bg-ink text-paper']}>
+              <th scope="row" class="px-2 py-2 text-left font-bold">
+                {row.size}
+                {isWorn && <span class="ml-2 text-xs font-normal">← WORN</span>}
+              </th>
+              {keys.map((k) => (
+                <td class="px-2 py-2 text-right tabular-nums">{fmt(row.values[k])}</td>
+              ))}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="mt-2 text-xs text-muted">
+    측정 방법은{' '}
+    <a href="/about/#measure" class="underline underline-offset-2">
+      and one 측정 기준
+    </a>
+    을 따릅니다.
+  </figcaption>
+</figure>

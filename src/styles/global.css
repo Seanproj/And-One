@@ -55,27 +55,92 @@
   .grid-12 {
     @apply grid grid-cols-4 gap-x-4 sm:grid-cols-12 sm:gap-x-6;
   }
+}
 
-  /* 굵은 블랙 룰 (잡지 구분선) */
-  .rule {
-    @apply border-t-2 border-ink;
-  }
-  .rule-thin {
-    @apply border-t border-ink;
-  }
+/* 공통 유틸리티 — @utility로 정의해야 다른 곳에서 @apply·variant(hover: 등)를 쓸 수 있다 */
 
-  /* 모노 메타 라벨: NO. 0042 — 2026.12.04 */
-  .meta {
-    @apply font-mono text-xs tracking-[var(--tracking-label)] uppercase;
-  }
+/* 굵은 블랙 룰 (잡지 구분선) */
+@utility rule {
+  border-top: 2px solid var(--color-ink);
+}
+@utility rule-thin {
+  border-top: 1px solid var(--color-ink);
+}
 
-  /* 영문 디스플레이 헤드라인 */
-  .display {
-    @apply font-display leading-[0.92] tracking-tight uppercase;
-  }
+/* 모노 메타 라벨: NO. 0042 — 2026.12.04 */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
 
-  /* 한글 헤드라인 */
-  .headline-ko {
-    @apply font-sans leading-[1.15] font-black tracking-[-0.03em];
+/* 영문 디스플레이 헤드라인 */
+@utility display {
+  font-family: var(--font-display);
+  line-height: 0.92;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+/* 한글 헤드라인 */
+@utility headline-ko {
+  font-family: var(--font-sans);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+/* ------------------------------------------------------------------ */
+/* 기사 본문 (.prose-ao) — typography 플러그인 없이 직접 정의            */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .prose-ao {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+  .prose-ao > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-ao h2 {
+    @apply headline-ko mt-14 border-t-2 border-ink pt-3 text-2xl sm:text-3xl;
+  }
+  .prose-ao h3 {
+    @apply mt-10 text-xl font-extrabold tracking-[-0.02em];
+  }
+  .prose-ao a {
+    @apply underline decoration-1 underline-offset-2 hover:text-signal;
+  }
+  .prose-ao strong {
+    @apply font-bold;
+  }
+  .prose-ao ul {
+    @apply list-disc pl-5;
+  }
+  .prose-ao ol {
+    @apply list-decimal pl-5;
+  }
+  .prose-ao li + li {
+    margin-top: 0.4em;
+  }
+  .prose-ao blockquote {
+    @apply my-10 bg-ink px-6 py-5 text-xl leading-snug font-bold text-paper;
+  }
+  .prose-ao hr {
+    @apply my-12 border-t-2 border-ink;
+  }
+  .prose-ao code {
+    @apply font-mono text-[0.9em];
+  }
+  .prose-ao table {
+    @apply w-full border-t-2 border-ink text-sm;
+  }
+  .prose-ao th,
+  .prose-ao td {
+    @apply border-b border-hairline px-2 py-2 text-left;
+  }
+  .prose-ao th {
+    @apply meta;
   }
 }

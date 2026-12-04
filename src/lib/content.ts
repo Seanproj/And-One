@@ -63,3 +63,26 @@ export function releaseStatus(product: Product, now: Date = new Date()): Release
   if (!date) return 'tba';
   return isoDay(date) > todayInSeoul(now) ? 'upcoming' : 'released';
 }
+
+/* ------------------------------------------------------------------ */
+/* 링크·관계                                                           */
+/* ------------------------------------------------------------------ */
+
+export const articleHref = (id: string) => `/articles/${id}/`;
+export const brandHref = (id: string) => `/brands/${id}/`;
+
+export function productBrandIds(p: Product): string[] {
+  return [p.data.brand.id, ...p.data.collaborators.map((c) => c.id)];
+}
+
+export const CONFIDENCE_LABEL = {
+  confirmed: 'CONFIRMED',
+  expected: 'EXPECTED',
+  rumored: 'RUMORED',
+} as const;
+
+export const STATUS_LABEL: Record<ReleaseStatus, string> = {
+  upcoming: 'UPCOMING',
+  released: 'RELEASED',
+  tba: 'TBA',
+};

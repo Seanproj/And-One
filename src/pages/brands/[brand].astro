@@ -1,0 +1,238 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getEntries } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ArticleIndex from '../../components/ArticleIndex.astro';
+import Empty from '../../components/Empty.astro';
+import {
+  articleHref,
+  brandHref,
+  getArticles,
+  getBrands,
+  getProducts,
+  productBrandIds,
+  releaseStatus,
+  STATUS_LABEL,
+  type Brand,
+} from '../../lib/content';
+import { formatDate } from '../../lib/format';
+
+export const getStaticPaths = (async () => {
+  const brands = await getBrands();
+  return brands.map((brand) => ({ params: { brand: brand.id }, props: { brand } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const b = brand.data;
+
+const articles = (await getArticles()).filter((a) => a.data.brands.some((r) => r.id === brand.id));
+const products = (await getProducts())
+  .filter((p) => productBrandIds(p).includes(brand.id))
+  .sort((p, q) => (q.data.release?.date?.getTime() ?? 0) - (p.data.release?.date?.getTime() ?? 0));
+
+// 협업 상대 브랜드
+const partnerIds = [
+  ...new Set(products.flatMap((p) => productBrandIds(p)).filter((id) => id !== brand.id)),
+];
+const partners = await getEntries(partnerIds.map((id) => ({ collection: 'brands' as const, id })));
+
+// 연도별 타임라인: 수동 항목 + 제품 출시 + 기사 발행
+type Event = {
+  year: number;
+  date?: Date;
+  text: string;
+  href?: string;
+  kind: 'brand' | 'release' | 'article';
+};
+const events: Event[] = [
+  ...(b.founded ? [{ year: b.founded, text: `${b.name} 설립`, kind: 'brand' as const }] : []),
+  ...b.timeline.map((t) => ({ year: t.year, text: t.event, kind: 'brand' as const })),
+  ...products
+    .filter((p) => p.data.release?.date)
+    .map((p) => ({
+      year: p.data.release!.date!.getUTCFullYear(),
+      date: p.data.release!.date!,
+      text: p.data.name,
+      kind: 'release' as const,
+    })),
+  ...articles.map((a) => ({
+    year: a.data.publishedAt.getUTCFullYear(),
+    date: a.data.publishedAt,
+    text: a.data.title,
+    href: articleHref(a.id),
+    kind: 'article' as const,
+  })),
+];
+const years = [...new Set(events.map((e) => e.year))].sort((x, y) => y - x);
+const KIND_LABEL = { brand: 'BRAND', release: 'RELEASE', article: 'STORY' } as const;
+
+const facts = [
+  { label: 'Founded', value: b.founded?.toString() },
+  { label: 'Founder', value: b.founder },
+  { label: 'Origin', value: b.origin },
+].filter((f) => f.value);
+---
+
+<BaseLayout title={`${b.name} (${b.nameKo})`} description={b.summary}>
+  <PageHead kicker="Brand" title={b.name} titleKo={b.nameKo} lead={b.summary} />
+
+  <div class="wrap mt-10">
+    <div class="grid-12 gap-y-10">
+      <aside class="col-span-4 sm:col-span-4" aria-label="브랜드 정보">
+        <dl class="grid grid-cols-[6.5rem_minmax(0,1fr)] border-t-2 border-ink text-sm">
+          {facts.map((f) => (
+            <>
+              <dt class="meta border-b border-hairline py-2 text-muted">{f.label}</dt>
+              <dd class="border-b border-hairline py-2 font-mono">{f.value}</dd>
+            </>
+          ))}
+          {b.website && (
+            <>
+              <dt class="meta border-b border-hairline py-2 text-muted">Website</dt>
+              <dd class="border-b border-hairline py-2 font-mono">
+                <a
+                  href={b.website}
+                  rel="noopener"
+                  target="_blank"
+                  class="break-all underline underline-offset-2 hover:text-signal"
+                >
+                  {b.website.replace(/^https?:\/\/(www\.)?/, '')}
+                </a>
+              </dd>
+            </>
+          )}
+          {b.instagram && (
+            <>
+              <dt class="meta border-b border-hairline py-2 text-muted">Instagram</dt>
+              <dd class="border-b border-hairline py-2 font-mono">
+                <a
+                  href={`https://www.instagram.com/${b.instagram}/`}
+                  rel="noopener"
+                  target="_blank"
+                  class="underline underline-offset-2 hover:text-signal"
+                >
+                  @{b.instagram}
+                </a>
+              </dd>
+            </>
+          )}
+        </dl>
+
+        {partners.length > 0 && (
+          <div class="mt-8">
+            <h2 class="meta font-bold">Collaborations</h2>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {partners.map((p) => (
+                <li>
+                  <a
+                    href={brandHref(p.id)}
+                    class="meta inline-block border border-ink px-2 py-1 hover:bg-ink hover:text-paper"
+                  >
+                    × {p.data.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+
+      <section class="col-span-4 sm:col-span-8" aria-labelledby="timeline-title">
+        <h2 id="timeline-title" class="rule display pt-2 text-4xl">
+          Timeline
+        </h2>
+        {years.length === 0 ? (
+          <Empty message="아직 기록이 없습니다." />
+        ) : (
+          <ol class="mt-2">
+            {years.map((year) => (
+              <li class="rule-thin grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 py-3 sm:grid-cols-[6rem_minmax(0,1fr)]">
+                <span class="display text-3xl sm:text-4xl">{year}</span>
+                <ul class="space-y-2">
+                  {events
+                    .filter((e) => e.year === year)
+                    .sort((x, y) => (y.date?.getTime() ?? 0) - (x.date?.getTime() ?? 0))
+                    .map((e) => (
+                      <li class="flex flex-wrap items-baseline gap-x-3">
+                        <span
+                          class:list={[
+                            'meta w-16 shrink-0',
+                            e.kind === 'article' ? 'text-signal' : 'text-muted',
+                          ]}
+                        >
+                          {KIND_LABEL[e.kind]}
+                        </span>
+                        {e.date && <span class="meta text-muted">{formatDate(e.date)}</span>}
+                        {e.href ? (
+                          <a href={e.href} class="font-bold hover:text-signal">
+                            {e.text}
+                          </a>
+                        ) : (
+                          <span>{e.text}</span>
+                        )}
+                      </li>
+                    ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    </div>
+  </div>
+
+  <section class="wrap mt-16" aria-labelledby="stories-title">
+    <h2 id="stories-title" class="rule display pt-2 text-4xl">
+      Stories
+    </h2>
+    <div class="mt-2">{articles.length > 0 ? <ArticleIndex articles={articles} /> : <Empty />}</div>
+  </section>
+
+  {products.length > 0 && (
+    <section class="wrap mt-16" aria-labelledby="products-title">
+      <h2 id="products-title" class="rule display pt-2 text-4xl">
+        Products
+      </h2>
+      <div class="mt-2 overflow-x-auto">
+        <table class="w-full min-w-[36rem] text-sm">
+          <thead>
+            <tr class="border-b border-ink">
+              <th scope="col" class="meta px-2 py-2 text-left">
+                Product
+              </th>
+              <th scope="col" class="meta px-2 py-2 text-left">
+                Season
+              </th>
+              <th scope="col" class="meta px-2 py-2 text-left">
+                Release
+              </th>
+              <th scope="col" class="meta px-2 py-2 text-left">
+                Status
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {products.map((p) => {
+              const r = p.data.release;
+              return (
+                <tr class="border-b border-hairline">
+                  <td class="px-2 py-2 font-bold">{p.data.name}</td>
+                  <td class="px-2 py-2 font-mono">{p.data.season ?? '—'}</td>
+                  <td class="px-2 py-2 font-mono">
+                    {r?.date ? formatDate(r.date) : (r?.window ?? '—')}
+                  </td>
+                  <td class="meta px-2 py-2">{STATUS_LABEL[releaseStatus(p)]}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+</BaseLayout>

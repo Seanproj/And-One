@@ -1,0 +1,10 @@
+---
+/** 이미지 크레딧 한 줄. 'Photo: and one' / 'Image: adidas' */
+interface Props {
+  credit: string;
+  class?: string;
+}
+const { credit, class: className } = Astro.props;
+---
+
+<p class:list={['meta text-muted normal-case', className]}>{credit}</p>

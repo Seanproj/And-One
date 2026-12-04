@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { SECTIONS, sectionHref } from '../lib/sections';
+import { MEASURE_KEYS, MEASURE_LABELS } from '../lib/measure';
+import { SITE } from '../lib/site';
+
+const top = ['length', 'chest', 'shoulder', 'sleeve', 'hem'] as const;
+const bottom = ['waist', 'rise', 'thigh', 'inseam', 'legOpening', 'length'] as const;
+const HOW: Record<(typeof MEASURE_KEYS)[number], string> = {
+  length: '상의: 뒷목 중심 → 밑단 / 하의: 허리 위 → 밑단 (바깥 솔기)',
+  chest: '겨드랑이 아래 2.5cm 지점의 좌우 옆선 사이',
+  shoulder: '좌우 어깨 솔기 끝점 사이',
+  sleeve: '어깨 솔기 끝점 → 소매 끝',
+  hem: '밑단을 펴서 좌우 끝 사이',
+  waist: '허리 밴드 위쪽, 늘리지 않은 상태',
+  rise: '앞 가랑이 교차점 → 허리 위',
+  thigh: '가랑이 교차점 아래 2.5cm',
+  inseam: '가랑이 교차점 → 밑단 (안쪽 솔기)',
+  legOpening: '밑단 끝을 펴서 좌우 끝 사이',
+};
+---
+
+<BaseLayout title="About" description={SITE.description}>
+  <PageHead kicker="About" title="and one" lead={SITE.tagline} />
+
+  <div class="wrap mt-12">
+    <div class="grid-12 gap-y-12">
+      <div class="prose-ao col-span-4 sm:col-span-8 lg:col-span-7">
+        <p>
+          and one은 한 사람이 운영하는 한국어 스트릿 패션 매거진입니다. 의류와 스니커즈를 중심으로
+          브랜드, 컬렉션, 신제품, 스타일, 협업을 편집해서 소개하고, 시간이 지나도 다시 찾아볼 수
+          있는 기록으로 쌓습니다.
+        </p>
+        <p>
+          속보 경쟁은 하지 않습니다. 대신 세 가지를 약속합니다. 브랜드·제품·협업이 서로 연결된
+          <strong>아카이브</strong>, 같은 기준으로 직접 잰 <strong>실측 데이터</strong>, 그리고
+          발매처·원화 가격·사이즈처럼 <strong>한국에서 사는 사람에게 필요한 정보</strong>입니다.
+        </p>
+
+        <h2>편집 원칙</h2>
+        <ul>
+          <li>
+            모든 글에는 출처를 밝히고, 브랜드 공식 자료와 편집숍 상품 페이지 같은 1차 출처를
+            우선합니다.
+          </li>
+          <li>다른 매체의 기사를 옮기거나 번역하지 않습니다. 사실만 확인해 새로 씁니다.</li>
+          <li>
+            사진은 직접 촬영하거나, 이용 조건을 확인한 브랜드 공식 이미지를 크레딧과 함께 씁니다.
+          </li>
+          <li>
+            확인되지 않은 출시일·가격은 확정처럼 쓰지 않고 <code>EXPECTED</code> ·{' '}
+            <code>RUMORED</code>로 표시합니다.
+          </li>
+          <li>글은 지우지 않습니다. 정보가 바뀌면 고치고 갱신 날짜를 남깁니다.</li>
+          <li>and one은 어떤 브랜드와도 제휴하지 않으며, 광고나 판매 수익을 받지 않습니다.</li>
+        </ul>
+
+        <h2>섹션</h2>
+      </div>
+
+      <ol class="col-span-4 sm:col-span-12">
+        {SECTIONS.map((s) => (
+          <li class="rule-thin grid grid-cols-4 gap-x-4 py-4 sm:grid-cols-12 sm:gap-x-6">
+            <span class="display col-span-1 text-4xl text-signal sm:col-span-1">{s.no}</span>
+            <a
+              href={sectionHref(s.slug)}
+              class="display col-span-3 text-3xl hover:text-signal sm:col-span-4 sm:text-4xl"
+            >
+              {s.label}
+            </a>
+            <p class="col-span-4 mt-2 leading-relaxed sm:col-span-7 sm:mt-0">{s.role}</p>
+          </li>
+        ))}
+      </ol>
+
+      <section
+        id="measure"
+        class="col-span-4 scroll-mt-6 sm:col-span-12"
+        aria-labelledby="measure-title"
+      >
+        <h2 id="measure-title" class="rule display pt-2 text-4xl sm:text-5xl">
+          How we measure
+        </h2>
+        <p class="mt-4 max-w-2xl leading-relaxed">
+          PRODUCT STUDY의 실측은 모든 제품을 같은 방법으로 잽니다. 옷을 평평하게 펴서 당기지 않은
+          상태로, 앞판 한 장 기준 <strong>단면</strong>을 <strong>cm, 0.5cm 단위</strong>로
+          기록합니다. 직접 잰 값과 브랜드 사이즈표는 표에 따로 표시합니다. 신발은 실측 대신 사이즈
+          선택 팁과 발볼 정보를 적습니다.
+        </p>
+        <div class="mt-6 grid gap-8 sm:grid-cols-2">
+          {[
+            { title: 'Tops', keys: top },
+            { title: 'Bottoms', keys: bottom },
+          ].map((g) => (
+            <table class="w-full border-t-2 border-ink text-sm">
+              <caption class="meta caption-top pb-2 text-left font-bold">{g.title}</caption>
+              <tbody>
+                {g.keys.map((k) => (
+                  <tr class="border-b border-hairline">
+                    <th scope="row" class="w-28 py-2 pr-2 text-left align-top">
+                      <span class="meta block">{k}</span>
+                      <span class="text-xs font-normal text-muted">{MEASURE_LABELS[k]}</span>
+                    </th>
+                    <td class="py-2">{HOW[k]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
+        </div>
+      </section>
+
+      <section class="col-span-4 sm:col-span-12" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="rule meta pt-2 font-bold">
+          Contact
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          정정 요청, 이미지 권리 문의, 제보는{' '}
+          <a href="/impressum/" class="underline underline-offset-2">
+            Impressum
+          </a>
+          의 연락처로 보내 주세요.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

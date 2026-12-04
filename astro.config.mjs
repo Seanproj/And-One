@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -56,6 +56,26 @@ export default defineConfig({
       },
     },
   ],
+  env: {
+    // Cloudflare Pages 환경 변수로 넣는다 (docs/DEPLOY.md). 없으면 해당 태그를 출력하지 않는다.
+    schema: {
+      PUBLIC_CF_ANALYTICS_TOKEN: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
+      PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
+      PUBLIC_NAVER_SITE_VERIFICATION: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

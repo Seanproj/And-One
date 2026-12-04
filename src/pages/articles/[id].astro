@@ -1,0 +1,225 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { getEntries, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Credit from '../../components/article/Credit.astro';
+import Figure from '../../components/article/Figure.astro';
+import SourceList from '../../components/article/SourceList.astro';
+import ProductSpec from '../../components/article/ProductSpec.astro';
+import MeasurementTable from '../../components/article/MeasurementTable.astro';
+import ArticleIndex from '../../components/ArticleIndex.astro';
+import { brandHref, getArticles, type Article } from '../../lib/content';
+import { getSection, sectionHref } from '../../lib/sections';
+import { formatDate, formatIndex, isoDate } from '../../lib/format';
+
+export const getStaticPaths = (async () => {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { id: article.id },
+    props: { article, all: articles },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  article: Article;
+  all: Article[];
+}
+
+const { article, all } = Astro.props;
+const a = article.data;
+const section = getSection(a.section);
+const { Content } = await render(article);
+const brands = await getEntries(a.brands);
+const products = await getEntries(a.products);
+
+// 본문에서 <ProductSpec />로 이미 넣은 제품은 하단에 다시 싣지 않는다 (MeasurementTable만 쓴 제품은 스펙을 하단에 싣는다)
+const body = article.body ?? '';
+const productsInBody = new Set(
+  [...body.matchAll(/<ProductSpec\s+id=["']([^"']+)["']/g)].map((m) => m[1]),
+);
+const appendixProducts = products.filter((p) => !productsInBody.has(p.id));
+
+// 관련 글: 같은 브랜드 → 같은 섹션 순
+const brandIds = new Set(a.brands.map((b) => b.id));
+const related = all
+  .filter((x) => x.id !== article.id)
+  .map((x) => ({
+    x,
+    score:
+      x.data.brands.filter((b) => brandIds.has(b.id)).length * 2 +
+      (x.data.section === a.section ? 1 : 0),
+  }))
+  .filter((r) => r.score > 0)
+  .sort((p, q) => q.score - p.score)
+  .slice(0, 4)
+  .map((r) => r.x);
+
+// MDX에서 import 없이 쓸 수 있는 컴포넌트
+const components = {
+  ProductSpec,
+  MeasurementTable,
+  Figure,
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.title,
+  description: a.dek,
+  datePublished: isoDate(a.publishedAt),
+  dateModified: isoDate(a.updatedAt ?? a.publishedAt),
+  inLanguage: 'ko',
+  articleSection: section.label,
+  publisher: { '@type': 'Organization', name: 'and one' },
+};
+---
+
+<BaseLayout
+  title={a.title}
+  description={a.dek}
+  ogType="article"
+  ogImage={a.cover.src.src}
+  currentSection={a.section}
+  noindex={a.draft}
+>
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(jsonLd)} />
+  <article data-pagefind-body>
+    <!-- TABLOID: 첫 화면 = 커버 + 제목 + dek -->
+    <header class="wrap mt-6 sm:mt-10">
+      <p class="meta flex flex-wrap gap-x-3 gap-y-1">
+        {a.draft && <span class="bg-signal px-1.5 text-paper">DRAFT</span>}
+        <span>{formatIndex(a.no)}</span>
+        <a href={sectionHref(a.section)} class="text-signal hover:underline">
+          {section.no} {section.label}
+        </a>
+      </p>
+      {a.titleEn && <p class="display mt-4 text-5xl sm:text-7xl lg:text-8xl">{a.titleEn}</p>}
+      <h1 class="headline-ko mt-4 max-w-4xl text-3xl sm:text-5xl">{a.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{a.dek}</p>
+    </header>
+
+    <figure class="wrap mt-8">
+      <Image
+        src={a.cover.src}
+        alt={a.cover.alt}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1280px) 1200px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full"
+      />
+      <figcaption>
+        <Credit credit={a.cover.credit} class="mt-2" />
+      </figcaption>
+    </figure>
+
+    <div class="wrap mt-10">
+      <div class="grid-12 gap-y-8">
+        <!-- CATALOG: 메타 사이드바 -->
+        <aside class="col-span-4 sm:col-span-3" aria-label="기사 정보">
+          <dl class="grid grid-cols-[5.5rem_1fr] border-t-2 border-ink text-sm sm:grid-cols-1">
+            <dt class="meta border-b border-hairline py-2 text-muted sm:border-0 sm:pb-0">
+              Published
+            </dt>
+            <dd class="border-b border-hairline py-2 font-mono">
+              <time datetime={isoDate(a.publishedAt)}>{formatDate(a.publishedAt)}</time>
+            </dd>
+            {a.updatedAt && (
+              <>
+                <dt class="meta border-b border-hairline py-2 text-muted sm:border-0 sm:pb-0">
+                  Updated
+                </dt>
+                <dd class="border-b border-hairline py-2 font-mono">
+                  <time datetime={isoDate(a.updatedAt)}>{formatDate(a.updatedAt)}</time>
+                </dd>
+              </>
+            )}
+            {brands.length > 0 && (
+              <>
+                <dt class="meta border-b border-hairline py-2 text-muted sm:border-0 sm:pb-0">
+                  Brands
+                </dt>
+                <dd class="border-b border-hairline py-2">
+                  <ul class="flex flex-wrap gap-x-3 gap-y-1">
+                    {brands.map((b) => (
+                      <li>
+                        <a href={brandHref(b.id)} class="font-bold hover:text-signal">
+                          {b.data.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </>
+            )}
+            {a.tags.length > 0 && (
+              <>
+                <dt class="meta border-b border-hairline py-2 text-muted sm:border-0 sm:pb-0">
+                  Tags
+                </dt>
+                <dd class="meta border-b border-hairline py-2 normal-case">
+                  {a.tags.map((t) => `#${t}`).join(' ')}
+                </dd>
+              </>
+            )}
+          </dl>
+
+          {a.study && (
+            <div class="mt-6 bg-ink p-4 text-paper">
+              <p class="meta font-bold">Fit Notes</p>
+              {a.study.sizeWorn && (
+                <p class="meta mt-2">
+                  Size worn: <strong>{a.study.sizeWorn}</strong>
+                  {a.study.wearerHeightCm && ` · ${a.study.wearerHeightCm}cm`}
+                </p>
+              )}
+              <p class="mt-2 text-sm leading-relaxed">{a.study.fitNotes}</p>
+            </div>
+          )}
+        </aside>
+
+        <div class="col-span-4 sm:col-span-9 lg:col-span-7">
+          <div class="prose-ao">
+            <Content components={components} />
+          </div>
+
+          {a.study && (
+            <section class="mt-12 border-y-2 border-ink py-5" aria-labelledby="verdict-title">
+              <h2 id="verdict-title" class="meta font-bold text-signal">
+                Verdict
+              </h2>
+              <p class="headline-ko mt-2 text-2xl">{a.study.verdict}</p>
+            </section>
+          )}
+
+          {appendixProducts.length > 0 && (
+            <section class="mt-12" aria-labelledby="products-title">
+              <h2 id="products-title" class="meta font-bold">
+                Products in this story
+              </h2>
+              {appendixProducts.map((p) => (
+                <ProductSpec id={p.id} />
+              ))}
+            </section>
+          )}
+
+          <div class="mt-12">
+            <SourceList sources={a.sources} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="wrap mt-20" aria-labelledby="related-title">
+      <h2 id="related-title" class="rule display pt-2 text-3xl sm:text-4xl">
+        Related
+      </h2>
+      <div class="mt-2">
+        <ArticleIndex articles={related} />
+      </div>
+    </section>
+  )}
+</BaseLayout>

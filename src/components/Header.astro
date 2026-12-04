@@ -1,6 +1,6 @@
 ---
 import { SECTIONS, sectionHref, type SectionSlug } from '../lib/sections';
-import { formatDate } from '../lib/format';
+import { todayInSeoul } from '../lib/content';
 
 interface Props {
   /** 홈에서는 큰 마스트헤드, 그 외 페이지는 압축형 */
@@ -9,14 +9,16 @@ interface Props {
 }
 
 const { variant = 'compact', current } = Astro.props;
-const today = formatDate(new Date());
+// 빌드 날짜 (서울). 일일 재빌드로 갱신된다.
+const todayIso = todayInSeoul();
+const today = todayIso.replaceAll('-', '.');
 const isMasthead = variant === 'masthead';
 ---
 
 <header class="wrap pt-3">
   <div class="meta flex items-center justify-between gap-4 pb-2 text-muted">
     <span>Independent Street Archive</span>
-    <time datetime={new Date().toISOString().slice(0, 10)}>{today}</time>
+    <time datetime={todayIso}>{today}</time>
   </div>
 
   <div
