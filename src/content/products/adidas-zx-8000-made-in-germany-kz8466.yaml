@@ -1,0 +1,20 @@
+# 날짜·가격은 리테일러 발매 캘린더 기준. adidas 공식 확인 전이라 expected.
+draft: true
+brand: adidas
+model: ZX 8000 Made in Germany
+name: adidas ZX 8000 "Made in Germany"
+category: sneaker
+# TODO: 공식 컬러명 — 자료마다 'Grey Two' / 'Grey Two & Preloved Teal'로 다르다
+styleCode: KZ8466
+release:
+  date: 2026-12-04
+  dateConfidence: expected
+  prices:
+    - { amount: 230, currency: USD, region: US }
+  retailers:
+    - { name: adidas, url: https://www.adidas.com, region: GLOBAL }
+sources:
+  - name: Sneaker News — adidas ZX 8000 Made in Germany KZ8466
+    url: https://sneakernews.com/2026/11/10/adidas-zx-8000-made-in-germany-kz8466/
+  - name: Just Fresh Kicks — ZX 8000 Made In Germany Releases December 4 for $230
+    url: https://justfreshkicks.com/?p=247732

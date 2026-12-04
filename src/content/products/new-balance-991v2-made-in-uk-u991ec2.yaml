@@ -1,0 +1,20 @@
+# 'Fall 2026' 시즌 표기만 있고 정확한 날짜는 미확인 → window + expected.
+draft: true
+brand: new-balance
+model: 991v2 Made in UK
+name: New Balance 991v2 Made in UK "Elevated Neutrals / Turbulence"
+category: sneaker
+colorway: Elevated Neutrals / Turbulence
+styleCode: U991EC2
+release:
+  window: Fall 2026
+  dateConfidence: expected
+  prices:
+    - { amount: 270, currency: USD, region: US }
+  retailers:
+    - { name: New Balance, url: https://www.newbalance.com, region: GLOBAL }
+sources:
+  - name: Hypebeast — New Balance 991v2 Made in UK Elevated Neutrals/Turbulence
+    url: https://hypebeast.com/2026/9/new-balance-991v2-elevated-neutrals-turbulence-u991ec2-official-look-release-info
+  - name: New Balance — Made in UK 991v2
+    url: https://www.newbalance.com/pd/made-in-uk-991v2/U991V2_LI-FTW-802265.html
