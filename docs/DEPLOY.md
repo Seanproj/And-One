@@ -17,6 +17,7 @@
 5. `astro.config.mjs`의 `SITE`와 `public/robots.txt`의 Sitemap 주소를 실제 주소로 바꾼다.
 
 > 공개 전까지는 프로덕션 빌드에 draft(SAMPLE 포함)가 나오지 않으므로 홈이 비어 보이는 것이 정상이다.
+> draft까지 보고 싶으면 **Preview 환경**에만 환경 변수 `SHOW_DRAFTS` = `true`를 넣는다. 이 모드는 상단에 PREVIEW 띠를 표시하고 모든 페이지를 noindex로 만든다. Production 환경에는 넣지 않는다.
 > Preview 배포(브랜치별 URL)는 검색엔진 노출을 막기 위해 Cloudflare Access로 잠그거나 공유하지 않는다.
 
 ## 2. Cloudflare Web Analytics (쿠키 없음)

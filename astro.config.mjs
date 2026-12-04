@@ -59,6 +59,8 @@ export default defineConfig({
   env: {
     // Cloudflare Pages 환경 변수로 넣는다 (docs/DEPLOY.md). 없으면 해당 태그를 출력하지 않는다.
     schema: {
+      // true면 draft(SAMPLE 포함)를 빌드에 포함하고 사이트 전체를 noindex로 만든다. 미리보기 배포 전용.
+      SHOW_DRAFTS: envField.boolean({ context: 'server', access: 'public', default: false }),
       PUBLIC_CF_ANALYTICS_TOKEN: envField.string({
         context: 'client',
         access: 'public',

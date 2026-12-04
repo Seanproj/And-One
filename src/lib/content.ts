@@ -1,11 +1,15 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { SHOW_DRAFTS } from 'astro:env/server';
 
 export type Article = CollectionEntry<'articles'>;
 export type Product = CollectionEntry<'products'>;
 export type Brand = CollectionEntry<'brands'>;
 
-/** 개발 서버에서는 draft(SAMPLE 포함)도 보이고, 프로덕션 빌드에서는 숨긴다. */
-const includeDrafts = import.meta.env.DEV;
+/**
+ * 개발 서버에서는 draft(SAMPLE 포함)도 보이고, 프로덕션 빌드에서는 숨긴다.
+ * 미리보기 빌드(SHOW_DRAFTS=true)에서는 보이되 사이트 전체가 noindex가 된다.
+ */
+export const includeDrafts = import.meta.env.DEV || SHOW_DRAFTS;
 
 /** 발행된 기사, 최신순. 인덱스 번호(no) 중복이면 빌드를 멈춘다. */
 export async function getArticles(): Promise<Article[]> {
