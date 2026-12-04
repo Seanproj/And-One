@@ -1,0 +1,61 @@
+---
+/**
+ * Impressum (§ 5 DDG, § 18 Abs. 2 MStV)
+ * TODO(운영자): 아래 OPERATOR 값을 채운다. 문구는 생성기 또는 전문가 확인 권장 (docs/REVIEW.md B).
+ * 값이 비어 있는 동안에는 페이지에 "작성 중" 경고가 표시된다.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const OPERATOR = {
+  name: '', // Vor- und Nachname
+  street: '', // Straße und Hausnummer
+  city: '', // PLZ Ort
+  country: 'Deutschland',
+  email: '',
+};
+
+const incomplete = !OPERATOR.name || !OPERATOR.street || !OPERATOR.city || !OPERATOR.email;
+const field = (v: string) => v || '— (TODO)';
+---
+
+<BaseLayout title="Impressum" description="Impressum — Anbieterkennzeichnung von and one.">
+  <div class="wrap mt-10" lang="de">
+    <p class="meta text-signal">Legal</p>
+    <h1 class="display mt-2 text-6xl sm:text-8xl">Impressum</h1>
+
+    {incomplete && (
+      <p
+        class="meta mt-6 inline-block border-2 border-signal px-3 py-2 text-signal normal-case"
+        lang="ko"
+      >
+        작성 중 — 운영자 정보가 아직 입력되지 않았습니다.
+      </p>
+    )}
+
+    <div class="prose-ao mt-10 max-w-2xl">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        {field(OPERATOR.name)}
+        <br />
+        {field(OPERATOR.street)}
+        <br />
+        {field(OPERATOR.city)}
+        <br />
+        {OPERATOR.country}
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail:{' '}
+        {OPERATOR.email ? <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a> : field('')}
+      </p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>
+        {field(OPERATOR.name)}
+        <br />
+        Anschrift wie oben
+      </p>
+    </div>
+  </div>
+</BaseLayout>

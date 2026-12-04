@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { brandHref, getArticles, getBrands, getProducts, productBrandIds } from '../../lib/content';
+
+const [brands, articles, products] = await Promise.all([getBrands(), getArticles(), getProducts()]);
+const rows = brands.map((b) => ({
+  brand: b,
+  articleCount: articles.filter((a) => a.data.brands.some((r) => r.id === b.id)).length,
+  productCount: products.filter((p) => productBrandIds(p).includes(b.id)).length,
+}));
+---
+
+<BaseLayout title="Brands" description="and one 아카이브에 기록된 브랜드 목록.">
+  <PageHead kicker="Index" title="Brands" lead="아카이브에 기록된 브랜드. 이름순." />
+
+  <section class="wrap mt-8" aria-label="브랜드 목록">
+    <ol class="border-b border-ink">
+      {rows.map(({ brand, articleCount, productCount }) => (
+        <li class="rule-thin">
+          <a
+            href={brandHref(brand.id)}
+            class="group grid grid-cols-4 items-baseline gap-x-4 py-4 sm:grid-cols-12 sm:gap-x-6"
+          >
+            <span class="display col-span-3 text-4xl group-hover:text-signal sm:col-span-5 sm:text-5xl">
+              {brand.data.name}
+            </span>
+            <span class="meta col-span-1 text-right text-muted sm:order-last sm:col-span-2">
+              {brand.data.founded ?? ''}
+            </span>
+            <span class="col-span-4 text-base font-bold sm:col-span-2">{brand.data.nameKo}</span>
+            <span class="meta col-span-4 text-muted sm:col-span-3">
+              {articleCount} articles · {productCount} products
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</BaseLayout>

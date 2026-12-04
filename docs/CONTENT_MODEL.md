@@ -10,55 +10,80 @@ brands ──< products >── articles
   └──────────────< articles.brands
 ```
 
+> **확정 (Phase 2, 2026.12.04)** — 실제 스키마는 `src/content.config.ts`. 이 문서와 다르면 코드가 기준이고, 바꿀 때 둘 다 고친다.
+
+## 0. Phase 2 검토 — 기사 3개를 가정해 본 결과
+
+| 가정한 기사 | 발견 | 조치 |
+|---|---|---|
+| BRAND FILE: Stüssy | 브랜드 페이지 "연도별 타임라인"의 원천이 없음 | `brands.timeline[]` 추가 (제품·기사 날짜와 자동 병합) |
+| 〃 | 한글 브랜드명 필드가 없어 필터·검색에서 "스투시"로 못 찾음 (5장 메모와 충돌) | `nameKo`, `aliases[]` 추가 |
+| 〃 | 브랜드 기본 정보에도 출처가 필요 (Archive 원칙) | `brands.sources[]` 추가 |
+| PRODUCT STUDY: 후디 실측 | 한국 정가가 USD 환산과 다른 경우가 많은데 가격이 1개뿐 | `retailPrice` → `release.prices[]` (통화·지역별) |
+| 〃 | 직접 잰 날짜가 없어 시즌 간 비교 시 신뢰도 판단 불가 | `measurements.measuredAt` 추가 |
+| 〃 | KAPITAL 1·2·3 같은 브랜드 고유 사이즈를 표현 못 함 | `sizeSystem`에 `numeric` 추가 |
+| THE LATEST 주간 다이제스트 | "2027 봄 예정"처럼 날짜 없는 루머를 표시할 곳이 없음 | `release.window` 추가. 날짜·window 모두 없으면 `rumored`만 허용 |
+| 〃 | SAMPLE 제품이 출시 캘린더에 섞일 위험 | `products.draft` 추가 (프로덕션 빌드에서 제외) |
+| 공통 | `NO. 0042` 인덱스 번호를 날짜순으로 계산하면, 과거 날짜 글을 추가할 때 번호가 밀려 영구성이 깨짐 | `articles.no` 명시 필드. 발행(`draft: false`) 시 필수, 중복 시 빌드 실패 |
+| 공통 (과한 필드) | 다이제스트는 브랜드가 많거나 없을 수 있음 | `brands`는 THE LATEST만 0개 허용 |
+
 ## 1. brands — `src/content/brands/*.yaml`
 ```ts
 {
   name: string,              // 'Stüssy'
+  nameKo: string,            // '스투시'
+  aliases: string[],         // ['Stussy', 'STÜSSY']
   founded?: number,
   founder?: string,
   origin?: string,           // 'Laguna Beach, CA'
-  summary: string,           // 2–3문장
-  website?: string,
-  instagram?: string,
+  summary: string,           // 2–3문장, 직접 쓴 문장
+  website?: url,
+  instagram?: string,        // '@' 없이 핸들
+  timeline: { year: number, event: string }[],
+  sources: { name, url }[],
 }
-// id = 파일명 = slug ('stussy')
+// id = 파일명 = slug ('stussy'). 규칙에 안 맞는 파일명은 빌드 실패.
 ```
 
 ## 2. products — `src/content/products/*.yaml`
-출시 캘린더, 협업 타임라인, 실측 비교의 원천 데이터.
+출시 캘린더, 협업 타임라인, 실측 비교의 원천 데이터. id = 파일명 (`brand-model-colorway`).
 ```ts
 {
   brand: reference('brands'),
-  collaborators?: reference('brands')[],   // 협업이면 채운다 → 협업 타임라인 자동 생성
+  collaborators: reference('brands')[],    // 협업이면 채운다 → 협업 타임라인 자동 생성
   model: string,                           // 'Samba OG'
   name: string,                            // 표시명 'adidas Samba OG "Cloud White"'
   category: 'sneaker' | 'apparel' | 'accessory',
   colorway?: string,
   styleCode?: string,
-  season?: string,                         // 'FW26'
+  season?: string,                         // 'FW26' 형식 검증 (SS|FW|HO|SP|SU|FA + 2자리)
   release?: {
     date?: date,
+    window?: string,                       // 날짜가 불확실할 때 '2027 Spring'
     dateConfidence: 'confirmed' | 'expected' | 'rumored',
-    retailPrice?: { amount: number, currency: 'KRW'|'USD'|'EUR'|'JPY'|'GBP' },
-    retailers?: { name: string, url?: string, region?: 'KR'|'EU'|'US'|'JP'|'GLOBAL' }[],
+    prices: { amount, currency: 'KRW'|'USD'|'EUR'|'JPY'|'GBP', region?: 'KR'|'EU'|'US'|'JP'|'UK'|'GLOBAL' }[],
+    retailers: { name, url?, region? }[],
   },
-  image?: { src: image(), alt: string, credit: string },
-  measurements?: {                          // PRODUCT STUDY용. 단위 cm
-    sizeSystem: 'alpha' | 'US' | 'EU' | 'JP' | 'KR',
-    rows: { size: string, values: Partial<Record<MeasureKey, number>> }[],
-    measuredBy: 'and-one' | 'brand',        // 직접 측정 여부 표시
+  image?: { src: image(), alt, credit },
+  measurements?: {                          // PRODUCT STUDY용. 단위 cm. 신발은 금지
+    sizeSystem: 'alpha' | 'numeric' | 'US' | 'EU' | 'JP' | 'KR',
+    measuredBy: 'and-one' | 'brand',
+    measuredAt?: date,
+    rows: { size: string, values: { [MeasureKey]?: number } }[],   // 정의되지 않은 key는 빌드 실패
   },
-  materials?: string[],
+  materials: string[],
+  draft: boolean,                           // SAMPLE·미확정 엔트리
+  sources: { name, url }[],
 }
 ```
 
-**출시 상태는 저장하지 않고 계산한다.** `release.date` 와 빌드 날짜를 비교해 upcoming / released 를 정한다. 이를 위해 하루 1회 자동 재빌드(Cloudflare Pages deploy hook + GitHub Actions cron)를 둔다.
+**출시 상태는 저장하지 않고 계산한다.** `releaseStatus()` (`src/lib/content.ts`)가 `release.date`와 빌드 날짜(서울 기준)를 비교해 `upcoming` / `released` / `tba`를 정한다. 이를 위해 하루 1회 자동 재빌드(Cloudflare Pages deploy hook + GitHub Actions cron)를 둔다 (Phase 4).
 
 ### MeasureKey (사이트 전체 공통 측정 기준)
-`docs/MEASURE_GUIDE.md`에 부위별 측정 방법을 사진과 함께 정의한다.
+측정 방법은 `docs/MEASURE_GUIDE.md`.
 - 상의: `length`(총장), `chest`(가슴단면), `shoulder`(어깨), `sleeve`(소매), `hem`(밑단단면)
 - 하의: `waist`(허리단면), `rise`(밑위), `thigh`(허벅지단면), `inseam`(인심), `legOpening`(밑단단면), `length`(총장)
-- 신발: 실측 대신 `fitNotes`(정사이즈/반업/반다운, 발볼)
+- 신발: 실측 대신 기사 `study.fitNotes`(정사이즈/반업/반다운, 발볼)
 
 ## 3. articles — `src/content/articles/*.mdx`
 ```ts
@@ -67,25 +92,32 @@ brands ──< products >── articles
   titleEn?: string,
   dek: string,
   section: 'brand-file'|'sneaker-culture'|'street-style'|'collaboration'|'product-study'|'the-latest',
+  no?: number,                               // NO. 0042. 발행 시 필수, 한 번 정하면 바꾸지 않음
   brands: reference('brands')[],
-  products?: reference('products')[],      // 본문에서 다루는 제품
+  products: reference('products')[],
   tags: string[],
   publishedAt: date,
   updatedAt?: date,
   cover: { src: image(), alt: string, credit: string },
-  featured?: boolean,
-  draft?: boolean,
-  sources: { name: string, url: string }[],   // min(1)
-  study?: {                                    // section === 'product-study' 일 때
+  featured: boolean,
+  draft: boolean,
+  sources: { name: string, url: string }[],  // min(1)
+  study?: {                                   // product-study 전용
     sizeWorn?: string,
-    wearerHeightCm?: number,                   // 선택. 운영자가 원할 때만
+    wearerHeightCm?: number,                  // 선택. 운영자가 원할 때만
     fitNotes: string,
     verdict: string,
   },
 }
 ```
-- `section`별 필수 필드는 zod `superRefine`으로 검증한다 (예: product-study는 `products` 1개 이상 + `study` 필수).
-- 파일명: `YYYY-MM-DD-slug.mdx`, URL: `/articles/slug`
+`superRefine` 검증 규칙:
+- 발행 글(`draft: false`)은 `no` 필수. `no` 중복은 `getArticles()`에서 빌드 실패
+- `updatedAt` ≥ `publishedAt`
+- THE LATEST 외 섹션은 `brands` 1개 이상, COLLABORATION은 2개 이상
+- PRODUCT STUDY는 `products` 1개 이상 + `study` 필수. 다른 섹션에서 `study` 금지
+
+파일명: `YYYY-MM-DD-slug.mdx` → id/URL은 날짜를 뗀 `slug` (`/articles/slug`). 형식이 틀리면 빌드 실패.
+draft는 `pnpm dev`에서만 보이고 프로덕션 빌드(RSS 포함)에서는 빠진다.
 
 ## 4. 파생 페이지 (데이터에서 자동 생성)
 | 페이지 | 원천 |

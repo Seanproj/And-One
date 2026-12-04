@@ -1,0 +1,71 @@
+---
+import { SECTIONS, sectionHref } from '../lib/sections';
+import { SITE } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 bg-ink text-paper">
+  <div class="wrap py-10 sm:py-14">
+    <p class="headline-ko text-6xl leading-none lowercase sm:text-8xl">and one</p>
+    <p class="mt-3 max-w-md text-sm text-paper/80">{SITE.tagline}</p>
+
+    <div class="grid-12 mt-10 gap-y-8 border-t border-paper/40 pt-6">
+      <nav aria-label="섹션 (푸터)" class="col-span-4 sm:col-span-6">
+        <h2 class="meta mb-3 text-paper/70">Sections</h2>
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-2">
+          {SECTIONS.map((s) => (
+            <li>
+              <a href={sectionHref(s.slug)} class="meta hover:underline">
+                <span class="text-paper/60">{s.no}</span> {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="사이트 정보" class="col-span-4 sm:col-span-3">
+        <h2 class="meta mb-3 text-paper/70">Info</h2>
+        <ul class="space-y-2">
+          <li>
+            <a href="/about/" class="meta hover:underline">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="/brands/" class="meta hover:underline">
+              Brands
+            </a>
+          </li>
+          <li>
+            <a href="/impressum/" class="meta hover:underline" lang="de">
+              Impressum
+            </a>
+          </li>
+          <li>
+            <a href="/datenschutz/" class="meta hover:underline" lang="de">
+              Datenschutz
+            </a>
+          </li>
+          <li>
+            <a href="/rss.xml" class="meta hover:underline">
+              RSS
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="col-span-4 sm:col-span-3">
+        <h2 class="meta mb-3 text-paper/70">Credits</h2>
+        <p class="text-xs leading-relaxed text-paper/80">
+          이미지 크레딧과 출처는 각 기사에 표기합니다. 별도 표기가 없는 사진은 and one이 직접
+          촬영했습니다.
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-10 font-mono text-xs tracking-[var(--tracking-label)] text-paper/60">
+      © {year} and one — NOT AFFILIATED WITH ANY BRAND.
+    </p>
+  </div>
+</footer>

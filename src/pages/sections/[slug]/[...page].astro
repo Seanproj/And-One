@@ -1,0 +1,63 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import ArticleIndex from '../../../components/ArticleIndex.astro';
+import Empty from '../../../components/Empty.astro';
+import { getArticles, type Article } from '../../../lib/content';
+import { SECTIONS, type Section } from '../../../lib/sections';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const articles = await getArticles();
+  return SECTIONS.flatMap((section) =>
+    paginate(
+      articles.filter((a) => a.data.section === section.slug),
+      { params: { slug: section.slug }, props: { section }, pageSize: 20 },
+    ),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  section: Section;
+  page: Page<Article>;
+}
+
+const { section, page } = Astro.props;
+const title = page.currentPage > 1 ? `${section.label} — ${page.currentPage}` : section.label;
+---
+
+<BaseLayout title={title} description={section.role} currentSection={section.slug}>
+  <PageHead kicker={`Section ${section.no}`} title={section.label} lead={section.role}>
+    <p class="meta mt-6 text-muted">{page.total} articles</p>
+  </PageHead>
+
+  <section class="wrap mt-8" aria-label={`${section.label} 기사 목록`}>
+    {page.data.length > 0 ? (
+      <ArticleIndex articles={page.data} showSection={false} showDek headingLevel="h2" />
+    ) : (
+      <Empty />
+    )}
+
+    {page.lastPage > 1 && (
+      <nav aria-label="페이지" class="rule meta mt-10 flex items-center justify-between pt-3">
+        {page.url.prev ? (
+          <a href={page.url.prev} class="font-bold hover:text-signal">
+            ← Newer
+          </a>
+        ) : (
+          <span />
+        )}
+        <span class="text-muted">
+          {page.currentPage} / {page.lastPage}
+        </span>
+        {page.url.next ? (
+          <a href={page.url.next} class="font-bold hover:text-signal">
+            Older →
+          </a>
+        ) : (
+          <span />
+        )}
+      </nav>
+    )}
+  </section>
+</BaseLayout>

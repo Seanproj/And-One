@@ -1,0 +1,48 @@
+---
+/** 카탈로그식 기사 목록: NO. · 날짜 · 제목/dek · 섹션 */
+import { articleHref, type Article } from '../lib/content';
+import { getSection } from '../lib/sections';
+import { formatDate, formatIndex, isoDate } from '../lib/format';
+
+interface Props {
+  articles: Article[];
+  /** 섹션 페이지처럼 섹션 라벨이 중복일 때 숨긴다 */
+  showSection?: boolean;
+  showDek?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { articles, showSection = true, showDek = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<ol>
+  {articles.map((a) => {
+    const section = getSection(a.data.section);
+    return (
+      <li class="rule-thin grid grid-cols-4 gap-x-4 py-4 sm:grid-cols-12 sm:gap-x-6">
+        <p class="meta col-span-2 text-muted sm:col-span-2">
+          <span class="block">{formatIndex(a.data.no)}</span>
+          <time class="block" datetime={isoDate(a.data.publishedAt)}>
+            {formatDate(a.data.publishedAt)}
+          </time>
+        </p>
+        {showSection && (
+          <p class="meta col-span-2 text-right text-signal sm:order-last sm:col-span-3 sm:text-left">
+            {section.no} {section.label}
+          </p>
+        )}
+        <div
+          class:list={['col-span-4 mt-2 sm:mt-0', showSection ? 'sm:col-span-7' : 'sm:col-span-10']}
+        >
+          <Heading class="headline-ko text-xl sm:text-2xl">
+            <a href={articleHref(a.id)} class="hover:text-signal">
+              {a.data.draft && <span class="meta mr-2 align-middle text-signal">DRAFT</span>}
+              {a.data.title}
+            </a>
+          </Heading>
+          {showDek && <p class="mt-2 text-sm leading-relaxed text-muted">{a.data.dek}</p>}
+        </div>
+      </li>
+    );
+  })}
+</ol>

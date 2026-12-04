@@ -1,3 +1,146 @@
 @import 'tailwindcss';
 
-/* 디자인 토큰은 Phase 1에서 확정한다 (docs/DESIGN.md). */
+/*
+ * and one design tokens — "TABLOID × CATALOG"
+ * 홈·기사 첫 화면 = TABLOID (큰 헤드라인, 굵은 룰)
+ * 제품·실측·아카이브 = CATALOG (스펙 시트, 모노 메타)
+ *
+ * 대비 (WCAG, paper 배경 기준)
+ *   ink    18.9:1  본문
+ *   muted   6.4:1  보조 텍스트
+ *   signal  4.75:1 텍스트 사용 가능 (AA)
+ *   signal on ink 3.99:1 → 큰 글자(24px+ 또는 bold 19px+)·장식에만
+ */
+@theme inline {
+  --color-ink: #0a0a0a;
+  --color-paper: #fafaf7;
+  --color-signal: #e10600;
+  --color-muted: #5c5c57;
+  --color-hairline: #d6d6cf;
+
+  --font-display: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
+  --font-sans: var(--font-pretendard), 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --tracking-label: 0.08em;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss06';
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    @apply bg-signal text-paper;
+  }
+
+  img {
+    border-radius: 0;
+  }
+}
+
+@layer components {
+  /* 페이지 공통 폭 + 12컬럼 그리드 */
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10;
+  }
+  .grid-12 {
+    @apply grid grid-cols-4 gap-x-4 sm:grid-cols-12 sm:gap-x-6;
+  }
+}
+
+/* 공통 유틸리티 — @utility로 정의해야 다른 곳에서 @apply·variant(hover: 등)를 쓸 수 있다 */
+
+/* 굵은 블랙 룰 (잡지 구분선) */
+@utility rule {
+  border-top: 2px solid var(--color-ink);
+}
+@utility rule-thin {
+  border-top: 1px solid var(--color-ink);
+}
+
+/* 모노 메타 라벨: NO. 0042 — 2026.12.04 */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* 영문 디스플레이 헤드라인 */
+@utility display {
+  font-family: var(--font-display);
+  line-height: 0.92;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+/* 한글 헤드라인 */
+@utility headline-ko {
+  font-family: var(--font-sans);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+/* ------------------------------------------------------------------ */
+/* 기사 본문 (.prose-ao) — typography 플러그인 없이 직접 정의            */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .prose-ao {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+  .prose-ao > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-ao h2 {
+    @apply headline-ko mt-14 border-t-2 border-ink pt-3 text-2xl sm:text-3xl;
+  }
+  .prose-ao h3 {
+    @apply mt-10 text-xl font-extrabold tracking-[-0.02em];
+  }
+  .prose-ao a {
+    @apply underline decoration-1 underline-offset-2 hover:text-signal;
+  }
+  .prose-ao strong {
+    @apply font-bold;
+  }
+  .prose-ao ul {
+    @apply list-disc pl-5;
+  }
+  .prose-ao ol {
+    @apply list-decimal pl-5;
+  }
+  .prose-ao li + li {
+    margin-top: 0.4em;
+  }
+  .prose-ao blockquote {
+    @apply my-10 bg-ink px-6 py-5 text-xl leading-snug font-bold text-paper;
+  }
+  .prose-ao hr {
+    @apply my-12 border-t-2 border-ink;
+  }
+  .prose-ao code {
+    @apply font-mono text-[0.9em];
+  }
+  .prose-ao table {
+    @apply w-full border-t-2 border-ink text-sm;
+  }
+  .prose-ao th,
+  .prose-ao td {
+    @apply border-b border-hairline px-2 py-2 text-left;
+  }
+  .prose-ao th {
+    @apply meta;
+  }
+}

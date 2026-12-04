@@ -1,0 +1,88 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Article = CollectionEntry<'articles'>;
+export type Product = CollectionEntry<'products'>;
+export type Brand = CollectionEntry<'brands'>;
+
+/** 개발 서버에서는 draft(SAMPLE 포함)도 보이고, 프로덕션 빌드에서는 숨긴다. */
+const includeDrafts = import.meta.env.DEV;
+
+/** 발행된 기사, 최신순. 인덱스 번호(no) 중복이면 빌드를 멈춘다. */
+export async function getArticles(): Promise<Article[]> {
+  const all = await getCollection('articles', (a) => includeDrafts || !a.data.draft);
+  assertUniqueNumbers(all);
+  return all.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+}
+
+export async function getProducts(): Promise<Product[]> {
+  return getCollection('products', (p) => includeDrafts || !p.data.draft);
+}
+
+export async function getBrands(): Promise<Brand[]> {
+  const all = await getCollection('brands');
+  return all.sort((a, b) => a.data.name.localeCompare(b.data.name, 'en'));
+}
+
+function assertUniqueNumbers(articles: Article[]) {
+  const seen = new Map<number, string>();
+  for (const a of articles) {
+    const no = a.data.no;
+    if (no === undefined) continue;
+    const prev = seen.get(no);
+    if (prev) throw new Error(`[and one] 인덱스 번호 NO. ${no} 중복: ${prev}, ${a.id}`);
+    seen.set(no, a.id);
+  }
+}
+
+/** 다음 발행 글에 붙일 번호 */
+export async function nextArticleNumber(): Promise<number> {
+  const all = await getCollection('articles');
+  return Math.max(0, ...all.map((a) => a.data.no ?? 0)) + 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* 출시 상태 — 저장하지 않고 빌드 날짜로 계산한다 (일일 재빌드 전제)      */
+/* ------------------------------------------------------------------ */
+
+export type ReleaseStatus = 'upcoming' | 'released' | 'tba';
+
+/** 독자 기준 시간대. 날짜 비교는 서울 날짜(YYYY-MM-DD) 문자열로 한다. */
+const TIME_ZONE = 'Asia/Seoul';
+
+export function todayInSeoul(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(now);
+}
+
+/** YAML의 2027-02-01 은 UTC 자정 Date가 되므로 UTC 기준으로 날짜만 꺼낸다. */
+function isoDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+export function releaseStatus(product: Product, now: Date = new Date()): ReleaseStatus {
+  const date = product.data.release?.date;
+  if (!date) return 'tba';
+  return isoDay(date) > todayInSeoul(now) ? 'upcoming' : 'released';
+}
+
+/* ------------------------------------------------------------------ */
+/* 링크·관계                                                           */
+/* ------------------------------------------------------------------ */
+
+export const articleHref = (id: string) => `/articles/${id}/`;
+export const brandHref = (id: string) => `/brands/${id}/`;
+
+export function productBrandIds(p: Product): string[] {
+  return [p.data.brand.id, ...p.data.collaborators.map((c) => c.id)];
+}
+
+export const CONFIDENCE_LABEL = {
+  confirmed: 'CONFIRMED',
+  expected: 'EXPECTED',
+  rumored: 'RUMORED',
+} as const;
+
+export const STATUS_LABEL: Record<ReleaseStatus, string> = {
+  upcoming: 'UPCOMING',
+  released: 'RELEASED',
+  tba: 'TBA',
+};

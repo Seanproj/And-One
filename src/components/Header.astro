@@ -1,0 +1,64 @@
+---
+import { SECTIONS, sectionHref, type SectionSlug } from '../lib/sections';
+import { todayInSeoul } from '../lib/content';
+
+interface Props {
+  /** 홈에서는 큰 마스트헤드, 그 외 페이지는 압축형 */
+  variant?: 'masthead' | 'compact';
+  current?: SectionSlug;
+}
+
+const { variant = 'compact', current } = Astro.props;
+// 빌드 날짜 (서울). 일일 재빌드로 갱신된다.
+const todayIso = todayInSeoul();
+const today = todayIso.replaceAll('-', '.');
+const isMasthead = variant === 'masthead';
+---
+
+<header class="wrap pt-3">
+  <div class="meta flex items-center justify-between gap-4 pb-2 text-muted">
+    <span>Independent Street Archive</span>
+    <time datetime={todayIso}>{today}</time>
+  </div>
+
+  <div
+    class:list={['rule flex items-end justify-between gap-4', isMasthead ? 'py-4 sm:py-6' : 'py-3']}
+  >
+    <a
+      href="/"
+      class:list={[
+        'headline-ko leading-none lowercase hover:text-signal',
+        isMasthead ? 'text-[19vw] sm:text-[11rem] lg:text-[13rem]' : 'text-4xl sm:text-5xl',
+      ]}
+      aria-label="and one 홈"
+    >
+      and one
+    </a>
+    {!isMasthead && (
+      <span class="meta hidden pb-1 text-muted sm:block">Street × Magazine × Archive</span>
+    )}
+  </div>
+
+  <nav aria-label="섹션" class="rule-thin border-b-2 border-ink">
+    <ul class="-mx-4 flex overflow-x-auto px-4 sm:mx-0 sm:px-0 [scrollbar-width:none]">
+      {SECTIONS.map((s) => {
+        const active = s.slug === current;
+        return (
+          <li class="shrink-0 border-r border-ink last:border-r-0">
+            <a
+              href={sectionHref(s.slug)}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'meta flex items-baseline gap-2 px-3 py-2.5 whitespace-nowrap hover:bg-ink hover:text-paper',
+                active && 'bg-ink text-paper',
+              ]}
+            >
+              <span class:list={[active ? 'text-paper' : 'text-signal']}>{s.no}</span>
+              <span class="font-bold">{s.label}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>

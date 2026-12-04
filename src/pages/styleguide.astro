@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, formatIndex } from '../lib/format';
+
+const colors = [
+  { name: 'ink', hex: '#0A0A0A', cls: 'bg-ink', note: '본문 · 룰' },
+  { name: 'paper', hex: '#FAFAF7', cls: 'bg-paper', note: '배경' },
+  { name: 'signal', hex: '#E10600', cls: 'bg-signal', note: '포인트 · 4.75:1' },
+  { name: 'muted', hex: '#5C5C57', cls: 'bg-muted', note: '보조 텍스트 · 6.4:1' },
+  { name: 'hairline', hex: '#D6D6CF', cls: 'bg-hairline', note: '표 내부 선' },
+];
+
+const sizes = ['S', 'M', 'L', 'XL'];
+---
+
+<BaseLayout title="Style Guide" noindex>
+  <div class="wrap mt-10 space-y-16">
+    <section>
+      <p class="meta text-muted">Phase 1 — Design System</p>
+      <h1 class="display mt-2 text-7xl sm:text-9xl">Tabloid × Catalog</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed">
+        홈과 기사 첫 화면은 타블로이드처럼 크게, 제품·실측·아카이브는 카탈로그처럼 정확하게.
+      </p>
+    </section>
+
+    <section aria-labelledby="sg-color">
+      <h2 id="sg-color" class="rule meta pt-2 font-bold">
+        Color
+      </h2>
+      <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-5">
+        {colors.map((c) => (
+          <li>
+            <div class:list={['aspect-square border border-ink', c.cls]} />
+            <p class="meta mt-2 font-bold">{c.name}</p>
+            <p class="meta text-muted">{c.hex}</p>
+            <p class="mt-1 text-xs">{c.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="sg-type" class="space-y-6">
+      <h2 id="sg-type" class="rule meta pt-2 font-bold">
+        Type
+      </h2>
+      <div>
+        <p class="meta text-muted">Display — Anton</p>
+        <p class="display text-6xl sm:text-8xl">Brand File 01</p>
+      </div>
+      <div>
+        <p class="meta text-muted">Headline — Pretendard 900</p>
+        <p class="headline-ko text-4xl sm:text-5xl">다시 찾게 되는 기록, 스트릿의 아카이브</p>
+      </div>
+      <div class="max-w-2xl">
+        <p class="meta text-muted">Body — Pretendard 400 / 17px / 1.75</p>
+        <p class="text-[17px] leading-[1.75]">
+          본문은 한국어로 쓰고 브랜드·제품명은 원어로 표기한다. 예를 들어 Stüssy, Nike Air Max 1 '86
+          OG처럼 쓴다. 긴 문단에서도 읽기 편하도록 줄 간격을 넉넉하게 두고, 한 줄은 40자 안팎으로
+          유지한다.
+        </p>
+      </div>
+      <div>
+        <p class="meta text-muted">Meta — JetBrains Mono</p>
+        <p class="meta">
+          {formatIndex(42)} — {formatDate(new Date('2026-12-04'))} — 05 PRODUCT STUDY
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-spec">
+      <h2 id="sg-spec" class="rule meta pt-2 font-bold">
+        Catalog — Spec Sheet (Sample)
+      </h2>
+      <dl class="mt-4 grid max-w-xl grid-cols-[8rem_1fr] border-t-2 border-ink text-sm">
+        {[
+          ['Brand', 'TODO'],
+          ['Model', 'TODO'],
+          ['Style Code', 'TODO'],
+          ['Release', 'TODO — expected'],
+          ['Retail', 'TODO'],
+          ['Retailers', 'TODO'],
+        ].map(([k, v]) => (
+          <>
+            <dt class="meta border-b border-hairline py-2 text-muted">{k}</dt>
+            <dd class="border-b border-hairline py-2 font-mono">{v}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="sg-measure">
+      <h2 id="sg-measure" class="rule meta pt-2 font-bold">
+        Catalog — Measurement Table (Sample)
+      </h2>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[28rem] border-t-2 border-ink font-mono text-sm">
+          <caption class="meta mb-2 text-left text-muted caption-top">
+            단위 cm · 단면 기준 · 값은 예시
+          </caption>
+          <thead>
+            <tr class="border-b border-ink">
+              <th scope="col" class="meta px-2 py-2 text-left">
+                Size
+              </th>
+              <th scope="col" class="meta px-2 py-2 text-right">
+                Length
+              </th>
+              <th scope="col" class="meta px-2 py-2 text-right">
+                Chest
+              </th>
+              <th scope="col" class="meta px-2 py-2 text-right">
+                Shoulder
+              </th>
+              <th scope="col" class="meta px-2 py-2 text-right">
+                Sleeve
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {sizes.map((s) => (
+              <tr class:list={['border-b border-hairline', s === 'L' && 'bg-ink text-paper']}>
+                <th scope="row" class="px-2 py-2 text-left font-bold">
+                  {s}
+                  {s === 'L' && <span class="ml-2 text-xs font-normal">← WORN</span>}
+                </th>
+                <td class="px-2 py-2 text-right">00.0</td>
+                <td class="px-2 py-2 text-right">00.0</td>
+                <td class="px-2 py-2 text-right">00.0</td>
+                <td class="px-2 py-2 text-right">00.0</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-ui">
+      <h2 id="sg-ui" class="rule meta pt-2 font-bold">
+        UI Labels
+      </h2>
+      <div class="mt-4 flex flex-wrap items-center gap-4">
+        <a href="#" class="meta border-b-2 border-ink pb-0.5 font-bold hover:text-signal">
+          Read →
+        </a>
+        <span class="meta bg-signal px-1.5 text-paper">Upcoming</span>
+        <span class="meta bg-ink px-1.5 text-paper">Released</span>
+        <span class="meta border border-ink px-1.5">Rumored</span>
+        <span class="meta border border-ink px-1.5">Archive</span>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

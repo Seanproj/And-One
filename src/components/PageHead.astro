@@ -1,0 +1,18 @@
+---
+/** 목록 페이지 상단: 큰 디스플레이 제목 + 설명 */
+interface Props {
+  kicker?: string;
+  title: string;
+  titleKo?: string;
+  lead?: string;
+}
+const { kicker, title, titleKo, lead } = Astro.props;
+---
+
+<header class="wrap mt-8 sm:mt-12">
+  {kicker && <p class="meta text-signal">{kicker}</p>}
+  <h1 class="display mt-2 text-6xl break-words sm:text-8xl lg:text-9xl">{title}</h1>
+  {titleKo && <p class="headline-ko mt-3 text-2xl sm:text-3xl">{titleKo}</p>}
+  {lead && <p class="mt-4 max-w-2xl text-lg leading-relaxed">{lead}</p>}
+  <slot />
+</header>

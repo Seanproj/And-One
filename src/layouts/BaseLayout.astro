@@ -1,0 +1,100 @@
+---
+import { Font } from 'astro:assets';
+import {
+  PUBLIC_CF_ANALYTICS_TOKEN,
+  PUBLIC_GOOGLE_SITE_VERIFICATION,
+  PUBLIC_NAVER_SITE_VERIFICATION,
+} from 'astro:env/client';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../lib/site';
+import type { SectionSlug } from '../lib/sections';
+
+interface Props {
+  /** 페이지 제목. 생략하면 사이트 이름만 */
+  title?: string;
+  description?: string;
+  /** OG 이미지 절대/루트 경로 (Phase 5에서 자동 생성) */
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  headerVariant?: 'masthead' | 'compact';
+  currentSection?: SectionSlug;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  ogImage,
+  ogType = 'website',
+  headerVariant = 'compact',
+  currentSection,
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+// sitemap·Cloudflare Pages와 같은 형태(끝 슬래시)로 맞춘다
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site);
+const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {PUBLIC_GOOGLE_SITE_VERIFICATION && (
+      <meta name="google-site-verification" content={PUBLIC_GOOGLE_SITE_VERIFICATION} />
+    )}
+    {PUBLIC_NAVER_SITE_VERIFICATION && (
+      <meta name="naver-site-verification" content={PUBLIC_NAVER_SITE_VERIFICATION} />
+    )}
+    <slot name="head" />
+
+    <Font cssVariable="--font-pretendard" />
+    <Font cssVariable="--font-anton" />
+    <Font cssVariable="--font-jetbrains-mono" />
+  </head>
+  <body class="min-h-dvh">
+    <a
+      href="#main"
+      class="meta sr-only z-50 bg-signal px-3 py-2 text-paper focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      본문으로 건너뛰기
+    </a>
+    <Header variant={headerVariant} current={currentSection} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    {PUBLIC_CF_ANALYTICS_TOKEN && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: PUBLIC_CF_ANALYTICS_TOKEN })}
+      />
+    )}
+  </body>
+</html>

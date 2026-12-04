@@ -1,20 +1,107 @@
 ---
-import '../styles/global.css';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleIndex from '../components/ArticleIndex.astro';
+import Credit from '../components/article/Credit.astro';
+import Empty from '../components/Empty.astro';
+import { articleHref, getArticles } from '../lib/content';
+import { SECTIONS, getSection, sectionHref } from '../lib/sections';
+import { formatDate, formatIndex, isoDate } from '../lib/format';
+
+const articles = await getArticles();
+// 커버 스토리: featured 중 최신, 없으면 가장 최근 글
+const cover = articles.find((a) => a.data.featured) ?? articles[0];
+const rest = articles.filter((a) => a !== cover);
+const latest = rest.slice(0, 6);
+const rails = SECTIONS.map((s) => ({
+  section: s,
+  items: rest.filter((a) => a.data.section === s.slug).slice(0, 3),
+})).filter((r) => r.items.length > 0);
 ---
 
-<html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="and one" href="/rss.xml" />
-    <title>and one</title>
-  </head>
-  <body class="bg-white text-black">
-    <main class="p-6">
-      <h1 class="text-4xl font-black">and one</h1>
-      <p class="mt-2">뉴스는 빠르게 지나가고, and one은 남는다.</p>
-      <p class="mt-6 font-mono text-sm">PHASE 0 — SETUP</p>
-    </main>
-  </body>
-</html>
+<BaseLayout headerVariant="masthead">
+  {cover ? (
+    <section class="wrap mt-6" aria-labelledby="cover-title">
+      <div class="grid-12 gap-y-6">
+        <a
+          href={articleHref(cover.id)}
+          class="col-span-4 block sm:col-span-7"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <Image
+            src={cover.data.cover.src}
+            alt=""
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 640px) 58vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[4/5] w-full object-cover sm:aspect-[4/3]"
+          />
+        </a>
+        <div class="col-span-4 flex flex-col sm:col-span-5">
+          <p class="meta flex flex-wrap gap-x-3">
+            {cover.data.draft && <span class="bg-signal px-1.5 text-paper">DRAFT</span>}
+            <span>{formatIndex(cover.data.no)}</span>
+            <a href={sectionHref(cover.data.section)} class="text-muted hover:text-signal">
+              {getSection(cover.data.section).no} {getSection(cover.data.section).label}
+            </a>
+          </p>
+          {cover.data.titleEn && (
+            <p class="display mt-4 text-5xl sm:text-6xl lg:text-7xl">{cover.data.titleEn}</p>
+          )}
+          <h1 id="cover-title" class="headline-ko mt-4 text-3xl sm:text-4xl">
+            <a href={articleHref(cover.id)} class="hover:text-signal">
+              {cover.data.title}
+            </a>
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-muted">{cover.data.dek}</p>
+          <p class="meta mt-4 text-muted">
+            <time datetime={isoDate(cover.data.publishedAt)}>
+              {formatDate(cover.data.publishedAt)}
+            </time>
+          </p>
+          <a
+            href={articleHref(cover.id)}
+            class="meta mt-6 self-start border-b-2 border-ink pb-0.5 font-bold hover:text-signal"
+          >
+            Read →
+          </a>
+          <Credit credit={cover.data.cover.credit} class="mt-auto pt-6" />
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="wrap mt-10">
+      <h1 class="sr-only">and one</h1>
+      <Empty message="첫 기사를 준비하고 있습니다." />
+    </section>
+  )}
+
+  {latest.length > 0 && (
+    <section class="wrap mt-16" aria-labelledby="latest-title">
+      <h2 id="latest-title" class="rule display pt-2 text-4xl sm:text-5xl">
+        Latest
+      </h2>
+      <div class="mt-2">
+        <ArticleIndex articles={latest} />
+      </div>
+    </section>
+  )}
+
+  {rails.map(({ section, items }) => (
+    <section class="wrap mt-16" aria-labelledby={`rail-${section.slug}`}>
+      <div class="rule flex items-baseline justify-between gap-4 pt-2">
+        <h2 id={`rail-${section.slug}`} class="display text-3xl sm:text-4xl">
+          <span class="text-signal">{section.no}</span> {section.label}
+        </h2>
+        <a href={sectionHref(section.slug)} class="meta shrink-0 font-bold hover:text-signal">
+          All →
+        </a>
+      </div>
+      <div class="mt-2">
+        <ArticleIndex articles={items} showSection={false} />
+      </div>
+    </section>
+  ))}
+</BaseLayout>

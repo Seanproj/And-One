@@ -1,0 +1,147 @@
+---
+/**
+ * 제품 스펙 시트 (CATALOG). MDX: <ProductSpec id="adidas-samba-og-cloud-white" />
+ */
+import { getEntry, getEntries } from 'astro:content';
+import { Image } from 'astro:assets';
+import Credit from './Credit.astro';
+import { brandHref, CONFIDENCE_LABEL, releaseStatus, STATUS_LABEL } from '../../lib/content';
+import { formatDate, formatPrice, isoDate } from '../../lib/format';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const product = await getEntry('products', id);
+if (!product) throw new Error(`[and one] ProductSpec: 제품 "${id}"이(가) 없다.`);
+
+const p = product.data;
+const brand = await getEntry(p.brand);
+const collaborators = await getEntries(p.collaborators);
+const status = releaseStatus(product);
+const release = p.release;
+
+const rows: { label: string; value?: string }[] = [
+  { label: 'Model', value: p.model },
+  { label: 'Colorway', value: p.colorway },
+  { label: 'Style Code', value: p.styleCode },
+  { label: 'Season', value: p.season },
+  { label: 'Materials', value: p.materials.length ? p.materials.join(', ') : undefined },
+];
+---
+
+<section class="not-prose my-10 border-t-2 border-ink" aria-label={`제품 정보: ${p.name}`}>
+  <div class="grid gap-6 pt-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+    {p.image && (
+      <div>
+        <Image
+          src={p.image.src}
+          alt={p.image.alt}
+          widths={[400, 800]}
+          sizes="(min-width: 640px) 40vw, 100vw"
+          class="w-full"
+        />
+        <Credit credit={p.image.credit} class="mt-1" />
+      </div>
+    )}
+    <div class:list={[!p.image && 'sm:col-span-2']}>
+      <p class="meta flex flex-wrap gap-2">
+        <span
+          class:list={[
+            'px-1.5',
+            status === 'upcoming'
+              ? 'bg-signal text-paper'
+              : status === 'released'
+                ? 'bg-ink text-paper'
+                : 'border border-ink',
+          ]}
+        >
+          {STATUS_LABEL[status]}
+        </span>
+        {p.draft && <span class="border border-signal px-1.5 text-signal">DRAFT</span>}
+      </p>
+      <h3 class="headline-ko mt-3 text-2xl">{p.name}</h3>
+      <p class="meta mt-1">
+        <a href={brandHref(brand.id)} class="hover:text-signal">
+          {brand.data.name}
+        </a>
+        {collaborators.map((c) => (
+          <>
+            {' × '}
+            <a href={brandHref(c.id)} class="hover:text-signal">
+              {c.data.name}
+            </a>
+          </>
+        ))}
+      </p>
+
+      <dl class="mt-4 grid grid-cols-[7.5rem_minmax(0,1fr)] border-t border-ink text-sm">
+        {rows
+          .filter((r) => r.value)
+          .map((r) => (
+            <>
+              <dt class="meta border-b border-hairline py-2 text-muted">{r.label}</dt>
+              <dd class="border-b border-hairline py-2 font-mono">{r.value}</dd>
+            </>
+          ))}
+        {release && (
+          <>
+            <dt class="meta border-b border-hairline py-2 text-muted">Release</dt>
+            <dd class="border-b border-hairline py-2 font-mono">
+              {release.date ? (
+                <time datetime={isoDate(release.date)}>{formatDate(release.date)}</time>
+              ) : (
+                (release.window ?? 'TBA')
+              )}
+              <span class="ml-2 text-xs text-muted">
+                {CONFIDENCE_LABEL[release.dateConfidence]}
+              </span>
+            </dd>
+          </>
+        )}
+        {release && release.prices.length > 0 && (
+          <>
+            <dt class="meta border-b border-hairline py-2 text-muted">Retail</dt>
+            <dd class="border-b border-hairline py-2 font-mono">
+              <ul>
+                {release.prices.map((price) => (
+                  <li>
+                    {formatPrice(price.amount, price.currency)}
+                    {price.region && <span class="ml-2 text-xs text-muted">{price.region}</span>}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        )}
+        {release && release.retailers.length > 0 && (
+          <>
+            <dt class="meta border-b border-hairline py-2 text-muted">Retailers</dt>
+            <dd class="border-b border-hairline py-2">
+              <ul>
+                {release.retailers.map((r) => (
+                  <li>
+                    {r.url ? (
+                      <a
+                        href={r.url}
+                        rel="noopener"
+                        target="_blank"
+                        class="underline underline-offset-2 hover:text-signal"
+                      >
+                        {r.name}
+                      </a>
+                    ) : (
+                      r.name
+                    )}
+                    {r.region && <span class="meta ml-2 text-muted">{r.region}</span>}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        )}
+      </dl>
+    </div>
+  </div>
+</section>
