@@ -46,3 +46,17 @@
 
 ## 6. CI
 `.github/workflows/ci.yml`이 PR과 `main` 푸시마다 `pnpm check` + `pnpm build` + 미리보기 빌드(draft 포함)를 돌린다. 실패하면 머지하지 않는다.
+
+## 7. GitHub Pages 미리보기 (https://seanproj.github.io/And-One/)
+
+실제 공개(Cloudflare Pages) 전까지 링크로 보여주는 미리보기. `.github/workflows/pages.yml`이 main 푸시마다, 그리고 매일 00:05 KST에 배포한다.
+
+- SAMPLE(draft)을 포함하고 전 페이지 `noindex` (`SHOW_DRAFTS=true`).
+- 하위 경로 배포라 `SITE_URL`·`BASE_PATH`로 빌드한다. 내부 링크는 반드시 `src/lib/url.ts`의 `url()`을 거친다 (`href="/archive/"` 직접 쓰기 금지).
+
+최초 1회 (운영자):
+1. GitHub Pages는 무료 플랜에서 **공개 저장소만** 지원. 저장소를 Public으로 바꾸거나 GitHub Pro 이상이 필요.
+2. 저장소 Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+3. Actions 탭에서 "Deploy to GitHub Pages" 실행 (또는 main에 푸시).
+
+Cloudflare Pages로 정식 공개하면 이 워크플로는 끄거나 지운다 (같은 글이 두 주소에 생기지 않게).

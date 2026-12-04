@@ -1,0 +1,17 @@
+# SAMPLE — 스키마 확인용 가짜 데이터. 실제 제품 정보가 아니다. (실측 비교 페이지 확인용)
+draft: true
+brand: supreme
+model: SAMPLE Crewneck
+name: SAMPLE — Supreme Crewneck
+category: apparel
+colorway: Heather Grey
+season: FW26
+measurements:
+  sizeSystem: alpha
+  measuredBy: brand
+  rows:
+    - { size: S, values: { length: 66, chest: 55, shoulder: 49, sleeve: 62, hem: 47 } }
+    - { size: M, values: { length: 69, chest: 58, shoulder: 51, sleeve: 63, hem: 50 } }
+    - { size: L, values: { length: 72, chest: 61, shoulder: 53, sleeve: 64, hem: 53 } }
+    - { size: XL, values: { length: 75, chest: 64, shoulder: 55, sleeve: 65, hem: 56 } }
+materials: [TODO]

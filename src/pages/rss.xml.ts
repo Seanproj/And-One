@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getArticles } from '../lib/content';
+import { articleHref, getArticles } from '../lib/content';
 import { SECTIONS } from '../lib/sections';
 import { SITE } from '../lib/site';
 
@@ -9,13 +9,13 @@ export async function GET(context: APIContext) {
   return rss({
     title: SITE.name,
     description: SITE.tagline,
-    site: context.site ?? 'https://and-one.pages.dev',
+    site: new URL(import.meta.env.BASE_URL, context.site ?? 'https://and-one.pages.dev').href,
     customData: '<language>ko</language>',
     items: articles.map((a) => ({
       title: a.data.title,
       description: a.data.dek,
       pubDate: a.data.publishedAt,
-      link: `/articles/${a.id}/`,
+      link: articleHref(a.id),
       categories: [
         SECTIONS.find((s) => s.slug === a.data.section)?.label ?? a.data.section,
         ...a.data.tags,

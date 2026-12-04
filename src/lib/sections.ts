@@ -1,3 +1,4 @@
+import { url } from './url';
 /** 사이트 섹션 정의 (docs/BRIEF.md 4장). 내비·라벨·스키마가 모두 이 목록을 쓴다. */
 export const SECTIONS = [
   {
@@ -44,7 +45,7 @@ export type SectionSlug = Section['slug'];
 export const SECTION_SLUGS = SECTIONS.map((s) => s.slug) as [SectionSlug, ...SectionSlug[]];
 
 export function sectionHref(slug: SectionSlug): string {
-  return `/sections/${slug}/`;
+  return url(`/sections/${slug}/`);
 }
 
 export function getSection(slug: SectionSlug): Section {

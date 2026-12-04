@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 ---
@@ -15,7 +16,7 @@ import PageHead from '../components/PageHead.astro';
     <noscript>
       <p class="rule-thin mt-4 py-6">
         검색에는 JavaScript가 필요합니다.{' '}
-        <a href="/archive/" class="underline">
+        <a href={url('/archive/')} class="underline">
           아카이브
         </a>
         에서 필터로 찾아보세요.
@@ -23,24 +24,26 @@ import PageHead from '../components/PageHead.astro';
     </noscript>
     <p id="search-fallback" class="rule-thin mt-4 py-6 text-muted" hidden>
       검색 색인이 없습니다 (개발 서버에서는 <code>pnpm build && pnpm preview</code>로 확인).
-      <a href="/archive/" class="underline">
+      <a href={url('/archive/')} class="underline">
         아카이브
       </a>
       에서 필터로 찾아보세요.
     </p>
   </section>
 
-  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" slot="head" />
+  <link rel="stylesheet" href={url('/pagefind/pagefind-ui.css')} slot="head" />
 </BaseLayout>
 
-<script is:inline>
-  // Pagefind UI는 빌드 후 생성되는 /pagefind/ 에서 불러온다 (검색 페이지에서만 로드)
+<script is:inline define:vars={{ base: url('/') }}>
+  // Pagefind UI는 빌드 후 생성되는 {base}pagefind/ 에서 불러온다 (검색 페이지에서만 로드)
   const s = document.createElement('script');
-  s.src = '/pagefind/pagefind-ui.js';
+  s.src = `${base}pagefind/pagefind-ui.js`;
   s.onload = () => {
     // eslint-disable-next-line no-undef
     new PagefindUI({
       element: '#search',
+      baseUrl: base,
+      bundlePath: `${base}pagefind/`,
       showSubResults: true,
       showImages: false,
       resetStyles: false,
