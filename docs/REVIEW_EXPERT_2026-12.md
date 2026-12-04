@@ -4,6 +4,8 @@
 검토한 페이지: 홈, 기사(Stüssy·W49), 제품(Samba OG), RELEASES, ARCHIVE, BRANDS, 브랜드(Stüssy), COLLABS, SEARCH.
 우선순위: **P1** 공개 전 / **P2** 공개 직후 / **P3** 여유 있을 때.
 
+> 반영 현황: 1–9 모두 반영 (2026.12.04). 진행 기록은 `docs/ROADMAP.md` Phase 6. 지역별 발매는 지역뿐 아니라 판매처별 순차 발매도 담도록 `release.regions[]` 대신 `release.drops[]`로 이름을 정했다.
+
 ---
 
 ## 1. 그래픽 디자인
