@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { Font } from 'astro:assets';
 import {
   PUBLIC_CF_ANALYTICS_TOKEN,
@@ -61,9 +62,9 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
 
     <meta name="theme-color" content="#0a0a0a" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={url('/rss.xml')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
     {PUBLIC_GOOGLE_SITE_VERIFICATION && (
       <meta name="google-site-verification" content={PUBLIC_GOOGLE_SITE_VERIFICATION} />

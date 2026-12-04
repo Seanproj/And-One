@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 /**
  * Datenschutzerklärung — ENTWURF.
  * TODO(운영자): 내용이 실제 설정(호스팅·분석 도구)과 맞는지 확인하고, 생성기 또는 전문가 검토 후 DRAFT 표시를 끈다.
@@ -36,7 +37,7 @@ const UPDATED = '2026.12.04';
       <h2>1. Verantwortlicher</h2>
       <p>
         Verantwortlich für die Datenverarbeitung auf dieser Website ist die im{' '}
-        <a href="/impressum/">Impressum</a> genannte Person.
+        <a href={url('/impressum/')}>Impressum</a> genannte Person.
       </p>
 
       <h2>2. Überblick</h2>

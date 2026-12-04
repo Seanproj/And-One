@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { SECTIONS, sectionHref } from '../lib/sections';
 import { SITE } from '../lib/site';
 
@@ -28,42 +29,42 @@ const year = new Date().getFullYear();
         <h2 class="meta mb-3 text-paper/70">Info</h2>
         <ul class="space-y-2">
           <li>
-            <a href="/about/" class="meta hover:underline">
+            <a href={url('/about/')} class="meta hover:underline">
               About
             </a>
           </li>
           <li>
-            <a href="/archive/" class="meta hover:underline">
+            <a href={url('/archive/')} class="meta hover:underline">
               Archive
             </a>
           </li>
           <li>
-            <a href="/releases/" class="meta hover:underline">
+            <a href={url('/releases/')} class="meta hover:underline">
               Releases
             </a>
           </li>
           <li>
-            <a href="/collabs/" class="meta hover:underline">
+            <a href={url('/collabs/')} class="meta hover:underline">
               Collabs
             </a>
           </li>
           <li>
-            <a href="/brands/" class="meta hover:underline">
+            <a href={url('/brands/')} class="meta hover:underline">
               Brands
             </a>
           </li>
           <li>
-            <a href="/impressum/" class="meta hover:underline" lang="de">
+            <a href={url('/impressum/')} class="meta hover:underline" lang="de">
               Impressum
             </a>
           </li>
           <li>
-            <a href="/datenschutz/" class="meta hover:underline" lang="de">
+            <a href={url('/datenschutz/')} class="meta hover:underline" lang="de">
               Datenschutz
             </a>
           </li>
           <li>
-            <a href="/rss.xml" class="meta hover:underline">
+            <a href={url('/rss.xml')} class="meta hover:underline">
               RSS
             </a>
           </li>

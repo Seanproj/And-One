@@ -1,3 +1,4 @@
+import { url } from './url';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { SHOW_DRAFTS } from 'astro:env/server';
 
@@ -85,9 +86,9 @@ export function releaseStatus(product: Product, now: Date = new Date()): Release
 /* 링크·관계                                                           */
 /* ------------------------------------------------------------------ */
 
-export const articleHref = (id: string) => `/articles/${id}/`;
-export const brandHref = (id: string) => `/brands/${id}/`;
-export const productHref = (id: string) => `/products/${id}/`;
+export const articleHref = (id: string) => url(`/articles/${id}/`);
+export const brandHref = (id: string) => url(`/brands/${id}/`);
+export const productHref = (id: string) => url(`/products/${id}/`);
 
 /** 협업 페어 키: 브랜드 id를 정렬해 이어 붙인다 ('nike--stussy') */
 export function pairKey(ids: string[]): string {

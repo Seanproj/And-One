@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 /**
  * 실측표 (CATALOG). MDX: <MeasurementTable id="stussy-8-ball-hoodie-black" worn="L" />
  * 측정 기준: docs/MEASURE_GUIDE.md
@@ -67,7 +68,7 @@ const fmt = (v?: number) => (v === undefined ? '—' : v.toFixed(1));
   </div>
   <figcaption class="mt-2 text-xs text-muted">
     측정 방법은{' '}
-    <a href="/about/#measure" class="underline underline-offset-2">
+    <a href={url('/about/#measure')} class="underline underline-offset-2">
       and one 측정 기준
     </a>
     을 따릅니다.

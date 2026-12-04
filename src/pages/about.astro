@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import { SECTIONS, sectionHref } from '../lib/sections';
@@ -117,7 +118,7 @@ const HOW: Record<(typeof MEASURE_KEYS)[number], string> = {
         </h2>
         <p class="mt-3 leading-relaxed">
           정정 요청, 이미지 권리 문의, 제보는{' '}
-          <a href="/impressum/" class="underline underline-offset-2">
+          <a href={url('/impressum/')} class="underline underline-offset-2">
             Impressum
           </a>
           의 연락처로 보내 주세요.

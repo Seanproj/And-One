@@ -1,0 +1,51 @@
+# main 푸시마다 GitHub Pages(https://seanproj.github.io/And-One/)로 미리보기 배포.
+# 실제 글이 쌓이기 전까지는 SAMPLE(draft)을 포함하고 사이트 전체를 noindex로 둔다 (SHOW_DRAFTS).
+# 저장소 Settings → Pages → Source를 "GitHub Actions"로 한 번 설정해야 동작한다.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 매일 00:05 KST — 헤더 날짜·출시 상태(UPCOMING/RELEASED)를 갱신
+    - cron: '5 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          SITE_URL: https://seanproj.github.io
+          BASE_PATH: /And-One
+          SHOW_DRAFTS: 'true'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
