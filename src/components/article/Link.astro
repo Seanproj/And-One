@@ -1,0 +1,22 @@
+---
+/**
+ * MDX 본문의 링크 [텍스트](/path/). 사이트 내부 경로(/로 시작)에 base를 붙이고,
+ * 외부 링크는 새 탭 + noopener.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { url } from '../../lib/url';
+
+type Props = HTMLAttributes<'a'>;
+const { href, ...rest } = Astro.props;
+const raw = typeof href === 'string' ? href : href?.toString();
+const internal = raw?.startsWith('/') && !raw.startsWith('//');
+const external = raw ? /^https?:\/\//.test(raw) : false;
+---
+
+<a
+  href={internal ? url(raw!) : raw}
+  {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+  {...rest}
+>
+  <slot />
+</a>
