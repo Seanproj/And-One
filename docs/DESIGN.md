@@ -3,7 +3,16 @@
 ## 키워드
 Street × Magazine × Archive → **"인쇄물 같은 웹"**. 신문·진(zine)·카탈로그의 문법.
 
-## 기본값 (Phase 1에서 2–3안 비교 후 확정)
+## 확정 (Phase 1, 2026.12.04) — "TABLOID × CATALOG"
+- **TABLOID**: 홈·기사 첫 화면. 큰 영문 디스플레이 + 한글 900 헤드라인, 2px 블랙 룰, 넓은 커버.
+- **CATALOG**: 제품·실측·아카이브. 스펙 시트(`dl`), 실측표(착용 사이즈 반전 하이라이트), 모노 메타.
+- 컬러 토큰 (`src/styles/global.css`): ink `#0A0A0A` · paper `#FAFAF7` · signal `#E10600` · muted `#5C5C57` · hairline `#D6D6CF`
+  - signal은 paper 위 4.75:1(AA 통과). ink 위에서는 3.99:1이므로 큰 글자·장식에만.
+- 폰트: Anton(영문 디스플레이) · Pretendard Variable(한글, 유니코드 범위 분할) · JetBrains Mono(메타). 모두 OFL, npm 패키지에서 빌드 시 자체 호스팅 → 외부 폰트 서버 요청 없음.
+- 워드마크: 항상 소문자 `and one`, Pretendard 900. AND1과 혼동되지 않도록 대문자·이탤릭·Anton 워드마크는 쓰지 않는다. (이름 최종 확정은 운영자 결정 대기)
+- 토큰 확인용 페이지: `/styleguide` (noindex, sitemap 제외)
+
+## 기본값 (Phase 1 이전 초안)
 - 컬러: 흑(#0A0A0A) / 백(#FAFAF7, 약간 종이색) + 포인트 1색 (후보: 시그널 레드, 형광 그린, 인터내셔널 오렌지)
 - 타이포
   - 영문 디스플레이: 압축 그로테스크 (후보: Anton, Archivo Black, Bebas Neue — 무료 웹폰트)

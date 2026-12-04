@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -11,7 +11,51 @@ export default defineConfig({
   site: SITE,
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/styleguide'),
+    }),
+  ],
+  // 폰트는 npm 패키지에서 읽어 자체 호스팅한다.
+  // 빌드가 외부 네트워크에 의존하지 않고, 방문자 브라우저도 외부 폰트 서버에 요청하지 않는다 (Datenschutz).
+  fonts: [
+    {
+      // 영문 디스플레이 (헤드라인, 섹션명). OFL.
+      provider: fontProviders.npm({ remote: false }),
+      name: 'Anton',
+      cssVariable: '--font-anton',
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['Impact', 'Arial Narrow', 'sans-serif'],
+      options: { package: '@fontsource/anton' },
+    },
+    {
+      // 메타·번호·날짜·스타일코드. OFL.
+      provider: fontProviders.npm({ remote: false }),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-jetbrains-mono',
+      weights: [400, 700],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['ui-monospace', 'monospace'],
+      options: { package: '@fontsource/jetbrains-mono' },
+    },
+    {
+      // 한글 제목·본문. 가변 폰트 + 유니코드 범위 분할(필요한 글자 파일만 로드). OFL.
+      provider: fontProviders.npm({ remote: false }),
+      name: 'Pretendard Variable',
+      cssVariable: '--font-pretendard',
+      weights: ['45 920'],
+      styles: ['normal'],
+      fallbacks: ['Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'],
+      options: {
+        package: 'pretendard',
+        file: 'dist/web/variable/pretendardvariable-dynamic-subset.css',
+      },
+    },
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

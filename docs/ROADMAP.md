@@ -11,8 +11,10 @@
   - git·GitHub 저장소 연결 완료. **저장소가 현재 공개(public) 상태** → 운영자가 Settings에서 비공개로 전환 필요
 
 ## Phase 1 — 디자인 시스템
-- [ ] 디자인 2–3안 제안 → 선택
-- [ ] 폰트·컬러 토큰, BaseLayout, Header(01–06 내비), Footer(Impressum·Datenschutz 링크)
+- [x] 디자인 2–3안 제안 → 선택
+  - **A+B 결합안 "TABLOID × CATALOG"** 채택 (2026.12.04). 시안 확인: `/styleguide` (noindex)
+- [x] 폰트·컬러 토큰, BaseLayout, Header(01–06 내비), Footer(Impressum·Datenschutz 링크)
+  - Footer의 About·Impressum·Datenschutz, 섹션 링크(`/sections/[slug]`)는 Phase 3에서 페이지 생성 전까지 404
 
 ## Phase 2 — 콘텐츠 모델 확정
 - [ ] `content.config.ts`: brands, products, articles (+ superRefine 검증)

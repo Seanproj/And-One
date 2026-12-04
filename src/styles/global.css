@@ -1,3 +1,81 @@
 @import 'tailwindcss';
 
-/* 디자인 토큰은 Phase 1에서 확정한다 (docs/DESIGN.md). */
+/*
+ * and one design tokens — "TABLOID × CATALOG"
+ * 홈·기사 첫 화면 = TABLOID (큰 헤드라인, 굵은 룰)
+ * 제품·실측·아카이브 = CATALOG (스펙 시트, 모노 메타)
+ *
+ * 대비 (WCAG, paper 배경 기준)
+ *   ink    18.9:1  본문
+ *   muted   6.4:1  보조 텍스트
+ *   signal  4.75:1 텍스트 사용 가능 (AA)
+ *   signal on ink 3.99:1 → 큰 글자(24px+ 또는 bold 19px+)·장식에만
+ */
+@theme inline {
+  --color-ink: #0a0a0a;
+  --color-paper: #fafaf7;
+  --color-signal: #e10600;
+  --color-muted: #5c5c57;
+  --color-hairline: #d6d6cf;
+
+  --font-display: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
+  --font-sans: var(--font-pretendard), 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --tracking-label: 0.08em;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss06';
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    @apply bg-signal text-paper;
+  }
+
+  img {
+    border-radius: 0;
+  }
+}
+
+@layer components {
+  /* 페이지 공통 폭 + 12컬럼 그리드 */
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10;
+  }
+  .grid-12 {
+    @apply grid grid-cols-4 gap-x-4 sm:grid-cols-12 sm:gap-x-6;
+  }
+
+  /* 굵은 블랙 룰 (잡지 구분선) */
+  .rule {
+    @apply border-t-2 border-ink;
+  }
+  .rule-thin {
+    @apply border-t border-ink;
+  }
+
+  /* 모노 메타 라벨: NO. 0042 — 2026.12.04 */
+  .meta {
+    @apply font-mono text-xs tracking-[var(--tracking-label)] uppercase;
+  }
+
+  /* 영문 디스플레이 헤드라인 */
+  .display {
+    @apply font-display leading-[0.92] tracking-tight uppercase;
+  }
+
+  /* 한글 헤드라인 */
+  .headline-ko {
+    @apply font-sans leading-[1.15] font-black tracking-[-0.03em];
+  }
+}

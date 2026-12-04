@@ -1,20 +1,79 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SECTIONS, sectionHref } from '../lib/sections';
+import { formatIndex } from '../lib/format';
+
+// Phase 3에서 articles 컬렉션으로 교체한다. 지금은 레이아웃 확인용 SAMPLE.
+const latest = SECTIONS.slice(0, 4).map((s, i) => ({
+  no: formatIndex(i + 2),
+  section: s,
+  title: '기사 제목이 두 줄까지 들어가는 자리입니다',
+}));
 ---
 
-<html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="and one" href="/rss.xml" />
-    <title>and one</title>
-  </head>
-  <body class="bg-white text-black">
-    <main class="p-6">
-      <h1 class="text-4xl font-black">and one</h1>
-      <p class="mt-2">뉴스는 빠르게 지나가고, and one은 남는다.</p>
-      <p class="mt-6 font-mono text-sm">PHASE 0 — SETUP</p>
-    </main>
-  </body>
-</html>
+<BaseLayout headerVariant="masthead">
+  <!-- COVER STORY (TABLOID) -->
+  <section class="wrap mt-6" aria-labelledby="cover-title">
+    <div class="grid-12 gap-y-6">
+      <div
+        class="col-span-4 flex aspect-[4/5] items-center justify-center bg-ink sm:col-span-7 sm:aspect-[4/3]"
+        role="img"
+        aria-label="커버 이미지 자리 (SAMPLE)"
+      >
+        <span class="meta text-paper/60">Cover Image — Sample</span>
+      </div>
+
+      <div class="col-span-4 flex flex-col sm:col-span-5">
+        <p class="meta flex flex-wrap gap-x-3">
+          <span class="bg-signal px-1.5 text-paper">SAMPLE</span>
+          <span>{formatIndex(1)}</span>
+          <span class="text-muted">05 PRODUCT STUDY</span>
+        </p>
+        <h1 id="cover-title" class="display mt-4 text-6xl sm:text-7xl lg:text-8xl">
+          Cover
+          <br />
+          Story
+        </h1>
+        <p class="headline-ko mt-4 text-2xl sm:text-3xl">
+          커버 스토리의 한국어 제목이 들어가는 자리
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-muted">
+          dek — 기사를 한두 문장으로 요약하는 자리입니다. 인스타그램에서 들어온 독자가 첫 화면에서
+          무엇을 읽게 될지 알 수 있어야 합니다.
+        </p>
+        <a
+          href="#"
+          class="meta mt-6 self-start border-b-2 border-ink pb-0.5 font-bold hover:text-signal"
+        >
+          Read →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST INDEX (CATALOG) -->
+  <section class="wrap mt-16" aria-labelledby="latest-title">
+    <div class="rule flex items-baseline justify-between pt-2">
+      <h2 id="latest-title" class="display text-4xl sm:text-5xl">
+        Latest
+      </h2>
+      <span class="meta text-muted">Sample</span>
+    </div>
+    <ol class="mt-2">
+      {latest.map((item) => (
+        <li class="rule-thin grid grid-cols-4 gap-x-4 py-4 sm:grid-cols-12 sm:gap-x-6">
+          <span class="meta col-span-2 text-muted sm:col-span-2">{item.no}</span>
+          <a
+            href={sectionHref(item.section.slug)}
+            class="meta col-span-2 text-right text-signal sm:order-last sm:col-span-3 sm:text-left"
+          >
+            {item.section.no} {item.section.label}
+          </a>
+          <p class="headline-ko col-span-4 mt-2 text-xl sm:col-span-7 sm:mt-0 sm:text-2xl">
+            {item.title}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+</BaseLayout>
