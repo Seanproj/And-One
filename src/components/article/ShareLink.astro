@@ -1,0 +1,52 @@
+---
+/**
+ * 링크 복사 / 공유 — 인스타그램에서 들어온 독자가 다시 공유하는 흐름용.
+ * JS가 없으면 버튼을 숨긴다(주소창 복사로 충분). 휴대폰은 시스템 공유 시트, 그 외는 클립보드.
+ */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<div class="ao-share mt-12 flex flex-wrap gap-2" data-title={title} hidden data-pagefind-ignore>
+  <button
+    type="button"
+    data-share
+    class="meta min-h-11 border-2 border-ink px-4 font-bold hover:bg-ink hover:text-paper"
+    hidden
+  >
+    Share
+  </button>
+  <button
+    type="button"
+    data-copy
+    class="meta min-h-11 border-2 border-ink px-4 font-bold hover:bg-ink hover:text-paper"
+  >
+    Copy link
+  </button>
+  <p role="status" class="meta flex min-h-11 items-center text-muted" data-status></p>
+</div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.ao-share')) {
+    const link = location.href.split('#')[0]!;
+    const status = box.querySelector<HTMLElement>('[data-status]')!;
+    const share = box.querySelector<HTMLButtonElement>('[data-share]')!;
+    box.hidden = false;
+    if (typeof navigator.share === 'function') {
+      share.hidden = false;
+      share.addEventListener('click', () => {
+        navigator.share({ title: box.dataset.title, url: link }).catch(() => {});
+      });
+    }
+    box.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+        status.textContent = '링크를 복사했습니다';
+      } catch {
+        status.textContent = link;
+      }
+    });
+  }
+</script>
