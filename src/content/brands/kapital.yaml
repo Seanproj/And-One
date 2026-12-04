@@ -3,9 +3,16 @@
 name: KAPITAL
 nameKo: 캐피탈
 aliases: [Kapital]
-founded: 1985
+# TODO: 설립 연도 — 자료마다 1984(전신 Capital Ltd.) / 1985로 갈린다. 공식 확인 후 기입
 founder: Toshikiyo Hirata
 origin: Kojima, Okayama, Japan
 summary: >-
   일본 데님의 본고장 오카야마 고지마에서 시작한 브랜드. 사시코·보로 같은 수작업 기법과 패치워크로
   빈티지와 공예 사이의 독특한 옷을 만든다.
+# TODO: website(공식 사이트)·instagram(@kapitalglobal로 보도됨) 공식 확인 후 기입
+timeline:
+  - year: 2002
+    event: 창업자의 아들 Kiro Hirata 합류, 이후 KAPITAL 디자인을 이끈다
+sources:
+  - name: nss magazine — The incredible history of KAPITAL Japan
+    url: https://www.nssmag.com/en/fashion/22859/kapital-japan-history
