@@ -1,0 +1,20 @@
+# 날짜·가격은 발매 전 보도 기준 (12.12 다수, 12.19 표기 일부). Nike 공식 확인 전이라 expected.
+draft: true
+brand: nike
+model: Air Jordan 11 Retro
+name: Air Jordan 11 Retro "Space Jam"
+category: sneaker
+colorway: Space Jam
+styleCode: CT8012-900
+release:
+  date: 2026-12-12
+  dateConfidence: expected
+  prices:
+    - { amount: 235, currency: USD, region: US }
+  retailers:
+    - { name: Nike SNKRS, url: https://www.nike.com/launch, region: GLOBAL }
+sources:
+  - name: Complex — Air Jordan Release Dates December 2026
+    url: https://www.complex.com/sneakers/a/victor-deng/air-jordan-release-dates-december-2026-space-jam-jordan-11
+  - name: Sole Retriever — Air Jordan 11 Retro Space Jam official images
+    url: https://www.soleretriever.com/news/articles/air-jordan-11-retro-space-jam-official-images
