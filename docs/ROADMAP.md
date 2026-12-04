@@ -34,10 +34,11 @@
 - [ ] **실제 글 5편 발행 후 공개**
 
 ## Phase 4 — 아카이브
-- [ ] `/products/[id]`, `/releases` (날짜 기반 자동 상태 + 일일 재빌드 cron)
-- [ ] `/collabs` 브랜드 페어 타임라인
-- [ ] `/archive` 필터 (연도·섹션·브랜드·태그)
-- [ ] Pagefind 검색
+- [x] `/products/[id]`, `/releases` (날짜 기반 자동 상태 + 일일 재빌드 cron)
+  - cron 워크플로 준비 완료. 동작하려면 Cloudflare 배포 훅을 GitHub secret `CF_PAGES_DEPLOY_HOOK`에 등록 (`docs/DEPLOY.md` 5장)
+- [x] `/collabs` 브랜드 페어 타임라인
+- [x] `/archive` 필터 (연도·섹션·브랜드·태그) — URL로 공유 가능, JS 없으면 전체 목록
+- [x] Pagefind 검색 (`/search`) — 기사·제품·브랜드, 한글 브랜드명으로도 검색
 
 ## Phase 5 — 유통 자동화
 - [ ] 기사별 OG 이미지 자동 생성

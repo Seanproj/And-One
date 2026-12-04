@@ -5,14 +5,22 @@
 import { getEntry, getEntries } from 'astro:content';
 import { Image } from 'astro:assets';
 import Credit from './Credit.astro';
-import { brandHref, CONFIDENCE_LABEL, releaseStatus, STATUS_LABEL } from '../../lib/content';
+import {
+  brandHref,
+  CONFIDENCE_LABEL,
+  productHref,
+  releaseStatus,
+  STATUS_LABEL,
+} from '../../lib/content';
 import { formatDate, formatPrice, isoDate } from '../../lib/format';
 
 interface Props {
   id: string;
+  /** 제품명을 제품 페이지로 링크 (제품 페이지 자신에서는 false) */
+  linkToPage?: boolean;
 }
 
-const { id } = Astro.props;
+const { id, linkToPage = true } = Astro.props;
 const product = await getEntry('products', id);
 if (!product) throw new Error(`[and one] ProductSpec: 제품 "${id}"이(가) 없다.`);
 
@@ -61,7 +69,13 @@ const rows: { label: string; value?: string }[] = [
         </span>
         {p.draft && <span class="border border-signal px-1.5 text-signal">DRAFT</span>}
       </p>
-      <h3 class="headline-ko mt-3 text-2xl">{p.name}</h3>
+      {linkToPage && (
+        <h3 class="headline-ko mt-3 text-2xl">
+          <a href={productHref(product.id)} class="hover:text-signal">
+            {p.name} <span aria-hidden="true">→</span>
+          </a>
+        </h3>
+      )}
       <p class="meta mt-1">
         <a href={brandHref(brand.id)} class="hover:text-signal">
           {brand.data.name}

@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import ReleaseRow from '../components/ReleaseRow.astro';
+import Empty from '../components/Empty.astro';
+import { getProducts, releaseStatus, todayInSeoul, type Product } from '../lib/content';
+
+const products = (await getProducts()).filter((p) => p.data.release);
+const time = (p: Product) => p.data.release?.date?.getTime() ?? 0;
+
+const upcoming = products
+  .filter((p) => releaseStatus(p) === 'upcoming')
+  .sort((a, b) => time(a) - time(b));
+const tba = products.filter((p) => releaseStatus(p) === 'tba');
+const released = products
+  .filter((p) => releaseStatus(p) === 'released')
+  .sort((a, b) => time(b) - time(a));
+
+/** 월별 묶음 '2027.02' */
+function byMonth(list: Product[]) {
+  const groups = new Map<string, Product[]>();
+  for (const p of list) {
+    const d = p.data.release!.date!;
+    const key = `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  return [...groups.entries()];
+}
+
+const today = todayInSeoul().replaceAll('-', '.');
+---
+
+<BaseLayout
+  title="Releases"
+  description="출시 캘린더 — 다가오는 출시와 지난 출시를 날짜순으로 기록한다."
+>
+  <PageHead
+    kicker="Calendar"
+    title="Releases"
+    lead="출시일은 날짜가 지나면 자동으로 RELEASED로 바뀝니다. 확정되지 않은 일정은 EXPECTED · RUMORED로 표시합니다."
+  >
+    <p class="meta mt-6 text-muted">As of {today} (KST)</p>
+  </PageHead>
+
+  <nav aria-label="출시 구분" class="wrap meta mt-8 flex flex-wrap gap-2">
+    <a href="#upcoming" class="border border-ink px-2 py-1 hover:bg-ink hover:text-paper">
+      Upcoming {upcoming.length}
+    </a>
+    <a href="#tba" class="border border-ink px-2 py-1 hover:bg-ink hover:text-paper">
+      TBA {tba.length}
+    </a>
+    <a href="#released" class="border border-ink px-2 py-1 hover:bg-ink hover:text-paper">
+      Released {released.length}
+    </a>
+  </nav>
+
+  <section id="upcoming" class="wrap mt-12 scroll-mt-4" aria-labelledby="upcoming-title">
+    <h2 id="upcoming-title" class="rule display pt-2 text-4xl sm:text-5xl">
+      Upcoming
+    </h2>
+    {upcoming.length === 0 ? (
+      <Empty message="예정된 출시가 없습니다." />
+    ) : (
+      byMonth(upcoming).map(([month, list]) => (
+        <div class="mt-6">
+          <h3 class="display text-2xl text-signal">{month}</h3>
+          <ul class="mt-1">
+            {list.map((p) => (
+              <ReleaseRow product={p} />
+            ))}
+          </ul>
+        </div>
+      ))
+    )}
+  </section>
+
+  {tba.length > 0 && (
+    <section id="tba" class="wrap mt-16 scroll-mt-4" aria-labelledby="tba-title">
+      <h2 id="tba-title" class="rule display pt-2 text-4xl sm:text-5xl">
+        TBA
+      </h2>
+      <p class="mt-2 text-sm text-muted">날짜가 정해지지 않은 출시. 시기는 추정입니다.</p>
+      <ul class="mt-2">
+        {tba.map((p) => (
+          <ReleaseRow product={p} />
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section id="released" class="wrap mt-16 scroll-mt-4" aria-labelledby="released-title">
+    <h2 id="released-title" class="rule display pt-2 text-4xl sm:text-5xl">
+      Released
+    </h2>
+    {released.length === 0 ? (
+      <Empty message="기록된 출시가 없습니다." />
+    ) : (
+      byMonth(released).map(([month, list]) => (
+        <div class="mt-6">
+          <h3 class="display text-2xl">{month}</h3>
+          <ul class="mt-1">
+            {list.map((p) => (
+              <ReleaseRow product={p} />
+            ))}
+          </ul>
+        </div>
+      ))
+    )}
+  </section>
+</BaseLayout>

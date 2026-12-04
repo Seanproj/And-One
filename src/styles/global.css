@@ -144,3 +144,28 @@
     @apply meta;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Pagefind 검색 UI — 사이트 토큰에 맞춘다                              */
+/* ------------------------------------------------------------------ */
+.ao-search {
+  --pagefind-ui-scale: 1;
+  --pagefind-ui-primary: var(--color-ink);
+  --pagefind-ui-text: var(--color-ink);
+  --pagefind-ui-background: var(--color-paper);
+  --pagefind-ui-border: var(--color-ink);
+  --pagefind-ui-tag: var(--color-hairline);
+  --pagefind-ui-border-width: 2px;
+  --pagefind-ui-border-radius: 0;
+  --pagefind-ui-font: var(--font-sans);
+}
+.ao-search .pagefind-ui__result-link {
+  font-weight: 800;
+}
+.ao-search .pagefind-ui__result-link:hover {
+  color: var(--color-signal);
+}
+.ao-search mark {
+  background: var(--color-signal);
+  color: var(--color-paper);
+}

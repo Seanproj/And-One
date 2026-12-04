@@ -17,6 +17,7 @@
 5. `astro.config.mjs`의 `SITE`와 `public/robots.txt`의 Sitemap 주소를 실제 주소로 바꾼다.
 
 > 공개 전까지는 프로덕션 빌드에 draft(SAMPLE 포함)가 나오지 않으므로 홈이 비어 보이는 것이 정상이다.
+> draft까지 보고 싶으면 **Preview 환경**에만 환경 변수 `SHOW_DRAFTS` = `true`를 넣는다. 이 모드는 상단에 PREVIEW 띠를 표시하고 모든 페이지를 noindex로 만든다. Production 환경에는 넣지 않는다.
 > Preview 배포(브랜치별 URL)는 검색엔진 노출을 막기 위해 Cloudflare Access로 잠그거나 공유하지 않는다.
 
 ## 2. Cloudflare Web Analytics (쿠키 없음)
@@ -35,3 +36,13 @@
 - [ ] 브랜드 6개 기본 정보 1차 출처 확인 + `sources`
 - [ ] `SITE` 주소 / robots.txt 갱신
 - [ ] 모바일에서 기사 1편 끝까지 읽어 보기 (인스타 유입 경로)
+
+## 5. 일일 재빌드 (출시 상태 자동 갱신)
+출시 상태(UPCOMING → RELEASED)는 빌드 날짜로 계산되므로 하루 한 번 다시 빌드해야 한다.
+1. Cloudflare Pages 프로젝트 → Settings → Builds & deployments → **Deploy hooks** → 훅 추가 (브랜치 `main`) → URL 복사
+2. GitHub 저장소 → Settings → Secrets and variables → Actions → **New repository secret**
+   - Name: `CF_PAGES_DEPLOY_HOOK` / Value: 복사한 URL
+3. `.github/workflows/daily-rebuild.yml`이 매일 00:05 KST에 훅을 호출한다. Actions 탭에서 *Run workflow*로 수동 실행해 확인한다.
+
+## 6. CI
+`.github/workflows/ci.yml`이 PR과 `main` 푸시마다 `pnpm check` + `pnpm build` + 미리보기 빌드(draft 포함)를 돌린다. 실패하면 머지하지 않는다.
