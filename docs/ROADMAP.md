@@ -1,0 +1,42 @@
+# Roadmap
+
+원칙: **빨리 공개하고, 실제 글을 쓰면서 기능을 늘린다.** 배포는 마지막 단계가 아니라 MVP 단계에 한다.
+
+## Phase 0 — 세팅
+- [x] Astro 프로젝트 생성 (비어 있지 않은 폴더이므로 임시 폴더에서 만든 뒤 옮기거나 CLI 옵션 사용)
+  - Astro 7.4 · 템플릿 다운로드가 막혀 기존 파일을 건드리지 않고 수동 구성
+- [x] Tailwind, MDX, sitemap, RSS 연결 · `pnpm check` 스크립트 · Prettier
+  - Tailwind v4(`@tailwindcss/vite`), build = `astro build && pagefind --site dist`
+- [ ] git init, GitHub 비공개 저장소
+  - git·GitHub 저장소 연결 완료. **저장소가 현재 공개(public) 상태** → 운영자가 Settings에서 비공개로 전환 필요
+
+## Phase 1 — 디자인 시스템
+- [ ] 디자인 2–3안 제안 → 선택
+- [ ] 폰트·컬러 토큰, BaseLayout, Header(01–06 내비), Footer(Impressum·Datenschutz 링크)
+
+## Phase 2 — 콘텐츠 모델 확정
+- [ ] `content.config.ts`: brands, products, articles (+ superRefine 검증)
+- [ ] 브랜드 6개 (Supreme, Palace, Stüssy, Nike, Adidas, Kapital)
+- [ ] 섹션별 SAMPLE 기사 1개, SAMPLE 제품 5개
+- [ ] `docs/MEASURE_GUIDE.md` 측정 기준 작성
+
+## Phase 3 — MVP 공개 ★
+- [ ] 홈, 섹션 목록, 기사 상세, 브랜드 페이지, About, Impressum, Datenschutz
+- [ ] 기사 컴포넌트: Credit, SourceList, ProductSpec, MeasurementTable
+- [ ] Cloudflare Pages 배포, Cloudflare Web Analytics
+- [ ] Google Search Console, Naver Search Advisor 등록
+- [ ] **실제 글 5편 발행 후 공개**
+
+## Phase 4 — 아카이브
+- [ ] `/products/[id]`, `/releases` (날짜 기반 자동 상태 + 일일 재빌드 cron)
+- [ ] `/collabs` 브랜드 페어 타임라인
+- [ ] `/archive` 필터 (연도·섹션·브랜드·태그)
+- [ ] Pagefind 검색
+
+## Phase 5 — 유통 자동화
+- [ ] 기사별 OG 이미지 자동 생성
+- [ ] 인스타그램 4:5 카드 이미지 자동 생성 (`/ig/[slug]` 페이지 → 캡처 스크립트)
+- [ ] 실측 비교 페이지 (같은 카테고리 제품끼리)
+
+## 이후 검토
+- 뉴스레터, 영문판, 다크 모드, 모델 계보(models) 컬렉션
