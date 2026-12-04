@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { getEntry } from 'astro:content';
+import { getEntry, getEntries } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductSpec from '../../components/article/ProductSpec.astro';
 import MeasurementTable from '../../components/article/MeasurementTable.astro';
@@ -34,11 +34,15 @@ interface Props {
 const { product, all } = Astro.props;
 const p = product.data;
 const brand = await getEntry(p.brand);
+const collaborators = await getEntries(p.collaborators);
+const subtitle = p.nickname ? `"${p.nickname}"` : (p.colorway ?? p.name);
 const stories = articlesForProduct(await getArticles(), product.id);
 // 연결된 PRODUCT STUDY의 착용 사이즈를 실측표 하이라이트로 쓴다
 const worn = stories.find((a) => a.data.study?.sizeWorn)?.data.study?.sizeWorn;
 const more = all.filter((x) => x.id !== product.id && x.data.brand.id === p.brand.id).slice(0, 6);
-const description = [p.name, p.colorway, p.season].filter(Boolean).join(' · ');
+const description = [p.name, p.nickname, p.colorway, p.styleCode, p.season]
+  .filter(Boolean)
+  .join(' · ');
 ---
 
 <BaseLayout title={p.name} description={description} ogImage={p.image?.src.src} noindex={p.draft}>
@@ -50,20 +54,37 @@ const description = [p.name, p.colorway, p.season].filter(Boolean).join(' · ');
     <header class="wrap mt-8 sm:mt-12">
       <p class="meta flex flex-wrap gap-x-3">
         <span class="text-muted">Product</span>
-        <a href={brandHref(brand.id)} class="hover:text-signal">
-          {brand.data.name}
-        </a>
+        <span>
+          <a href={brandHref(brand.id)} class="hover:text-signal">
+            {brand.data.name}
+          </a>
+          {collaborators.map((c) => (
+            <>
+              <span class="text-muted"> × </span>
+              <a href={brandHref(c.id)} class="hover:text-signal">
+                {c.data.name}
+              </a>
+            </>
+          ))}
+        </span>
         <span class="text-muted">{p.category}</span>
       </p>
-      <h1 class="headline-ko mt-3 max-w-4xl text-3xl sm:text-5xl">{p.name}</h1>
+      {/* CATALOG: 모델명 Anton 대형 + 컬러웨이(통칭) 부제. h1 전체가 제품 이름이 된다 */}
+      <h1 class="mt-3 max-w-5xl">
+        <span lang="en" class="display block text-5xl sm:text-7xl">
+          {p.model}
+        </span>
+        <span class="headline-ko mt-2 block text-2xl sm:text-3xl">{subtitle}</span>
+      </h1>
+      {p.nickname && p.colorway && <p class="meta mt-2 text-muted">{p.colorway}</p>}
       <span hidden aria-hidden="true">
-        {brand.data.nameKo} {brand.data.aliases.join(' ')}
+        {p.name} {brand.data.nameKo} {brand.data.aliases.join(' ')}
       </span>
     </header>
 
     <div class="wrap">
       <div class="max-w-4xl">
-        <ProductSpec id={product.id} linkToPage={false} />
+        <ProductSpec id={product.id} linkToPage={false} placeholder />
         {p.measurements && <MeasurementTable id={product.id} worn={worn} />}
         {p.sources.length > 0 && <SourceList sources={p.sources} />}
       </div>
