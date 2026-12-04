@@ -1,0 +1,24 @@
+# 2021 재발매판. SKU·컬러웨이: Nike 공식 런치 페이지. 발매일·가격: Nike 확인 내용을 전한 보도(아래 sources).
+# 운영자 재확인 전까지 draft.
+draft: true
+brand: nike
+collaborators: [stussy]
+model: Air Huarache LE
+name: Nike × Stüssy Air Huarache LE "Desert Oak"
+category: sneaker
+colorway: Desert Oak
+styleCode: DD1381-200
+release:
+  # 2021.02.12 Stüssy 매장·Dover Street Market·stussy.com 선발매 → 02.18 SNKRS·일부 리테일러
+  date: 2021-02-18
+  dateConfidence: confirmed
+  prices:
+    - { amount: 120, currency: USD, region: US }
+  retailers:
+    - { name: Stüssy (Chapter stores · stussy.com), url: https://www.stussy.com, region: GLOBAL }
+    - { name: Nike SNKRS, url: https://www.nike.com/launch, region: GLOBAL }
+sources:
+  - name: Nike SNKRS (SG) — Air Huarache Stüssy "Desert Oak"
+    url: https://www.nike.com/sg/launch/t/air-huarache-st%C3%BCssy-desert-oak
+  - name: Complex — Stüssy x Nike Air Huarache 2021 release date (Nike 확인 업데이트)
+    url: https://www.complex.com/sneakers/2021/02/stussy-nike-air-huarache-2021-release-date
