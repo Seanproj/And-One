@@ -1,0 +1,17 @@
+# 출처: Dr. Martens Airwair Japan 보도자료(PR TIMES, 2026.11.25). 운영자 재확인 후 보강.
+name: Dr. Martens
+nameKo: 닥터마틴
+aliases: [Dr Martens, DMs, Docs]
+# TODO: 브랜드 설립 연도 — 보도자료는 1460 부츠 출시(1960)만 언급. 공식 연혁 확인 후 기입
+origin: United Kingdom
+summary: >-
+  노란 웰트 스티치와 홈이 파인 밑창으로 알아보는 영국 부츠 브랜드. 노동자의 작업화로 시작해
+  펑크·스킨헤드·그런지 같은 음악과 서브컬처의 신발이 됐다.
+# 일본 공식 사이트 (보도자료 기재). TODO: 글로벌 사이트·인스타그램 핸들 확인 후 교체 여부 결정
+website: https://jp.drmartens.com/
+timeline:
+  - year: 1960
+    event: 첫 부츠 1460 출시 (4월 1일, 영국)
+sources:
+  - name: Dr. Martens Airwair Japan — NEIGHBORHOOD x Dr. Martens (PR TIMES, 2026.11.25)
+    url: https://prtimes.jp/main/html/rd/p/000000110.000088489.html
