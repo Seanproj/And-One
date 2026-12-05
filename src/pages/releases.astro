@@ -13,9 +13,6 @@ const upcoming = products
   .filter((p) => releaseStatus(p) === 'upcoming')
   .sort((a, b) => time(a) - time(b));
 const tba = products.filter((p) => releaseStatus(p) === 'tba');
-const released = products
-  .filter((p) => releaseStatus(p) === 'released')
-  .sort((a, b) => time(b) - time(a));
 
 /** 월별 묶음 '2027.02' */
 function byMonth(list: Product[]) {
@@ -35,14 +32,11 @@ const icsUrl = new URL(icsHref, Astro.site);
 const webcal = `webcal://${icsUrl.host}${icsUrl.pathname}`;
 ---
 
-<BaseLayout
-  title="Releases"
-  description="출시 캘린더 — 다가오는 출시와 지난 출시를 날짜순으로 기록한다."
->
+<BaseLayout title="Releases" description="발매 예정 — 곧 나오는 신발을 날짜순으로 모은다.">
   <PageHead
     kicker="Calendar"
     title="Releases"
-    lead="출시일은 날짜가 지나면 자동으로 RELEASED로 바뀝니다. 확정되지 않은 일정은 EXPECTED · RUMORED로 표시합니다."
+    lead="곧 나오는 신발. 발매일이 지나면 이 목록에서 빠지고 제품 페이지에 기록으로 남습니다. 확정되지 않은 일정은 EXPECTED · RUMORED로 표시합니다."
   >
     <p class="meta mt-6 text-muted">As of {today} (KST)</p>
     <p class="mt-4 flex flex-wrap gap-2">
@@ -71,9 +65,6 @@ const webcal = `webcal://${icsUrl.host}${icsUrl.pathname}`;
     </a>
     <a href="#tba" class="border border-ink px-2 py-1 hover:bg-ink hover:text-paper">
       TBA {tba.length}
-    </a>
-    <a href="#released" class="border border-ink px-2 py-1 hover:bg-ink hover:text-paper">
-      Released {released.length}
     </a>
   </nav>
 
@@ -110,24 +101,4 @@ const webcal = `webcal://${icsUrl.host}${icsUrl.pathname}`;
       </ul>
     </section>
   )}
-
-  <section id="released" class="wrap mt-16 scroll-mt-4" aria-labelledby="released-title">
-    <h2 id="released-title" class="rule display pt-2 text-4xl sm:text-5xl">
-      Released
-    </h2>
-    {released.length === 0 ? (
-      <Empty message="기록된 출시가 없습니다." />
-    ) : (
-      byMonth(released).map(([month, list]) => (
-        <div class="mt-6">
-          <h3 class="display text-2xl">{month}</h3>
-          <ul class="mt-1">
-            {list.map((p) => (
-              <ReleaseRow product={p} />
-            ))}
-          </ul>
-        </div>
-      ))
-    )}
-  </section>
 </BaseLayout>
