@@ -1,0 +1,11 @@
+# 기본 정보는 운영자가 1차 출처(공식 사이트)로 확인한 뒤 채운다.
+name: NEIGHBORHOOD
+nameKo: 네이버후드
+aliases: [Neighborhood, NBHD]
+# TODO: founded·founder·origin·website·instagram — 공식 출처 확인 후 기입
+summary: >-
+  일본 스트릿웨어 브랜드. 모터사이클·밀리터리·워크웨어에서 가져온 거친 질감의 옷으로 알려져 있고,
+  여러 브랜드와 꾸준히 협업해 왔다.
+sources:
+  - name: Dr. Martens Airwair Japan — NEIGHBORHOOD x Dr. Martens (PR TIMES, 2026.11.25)
+    url: https://prtimes.jp/main/html/rd/p/000000110.000088489.html

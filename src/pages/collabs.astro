@@ -14,6 +14,12 @@ const upcoming = collabs
   .filter((p) => releaseStatus(p) === 'upcoming')
   .sort((a, b) => time(a) - time(b));
 const tba = collabs.filter((p) => releaseStatus(p) === 'tba');
+// 발매 후 30일까지는 '최근 발매'로 남겨 둔다
+const RECENT_DAYS = 30;
+const cutoff = Date.now() - RECENT_DAYS * 24 * 60 * 60 * 1000;
+const recent = collabs
+  .filter((p) => releaseStatus(p) === 'released' && time(p) >= cutoff)
+  .sort((a, b) => time(b) - time(a));
 const today = todayInSeoul().replaceAll('-', '.');
 ---
 
@@ -21,7 +27,7 @@ const today = todayInSeoul().replaceAll('-', '.');
   <PageHead
     kicker="Upcoming"
     title="Collabs"
-    lead="두 브랜드 이상이 함께 만든, 곧 나오는 신발. 발매일이 지나면 이 목록에서 빠지고 제품 페이지에 기록으로 남습니다."
+    lead="두 브랜드 이상이 함께 만든, 곧 나오는 신발. 발매 후 30일까지는 JUST DROPPED에 남고, 그 뒤에는 제품 페이지에 기록으로 남습니다."
   >
     <p class="meta mt-6 text-muted">As of {today} (KST)</p>
   </PageHead>
@@ -40,6 +46,20 @@ const today = todayInSeoul().replaceAll('-', '.');
       </ul>
     )}
   </section>
+
+  {recent.length > 0 && (
+    <section class="wrap mt-16" aria-labelledby="collab-recent">
+      <h2 id="collab-recent" class="rule display pt-2 text-4xl sm:text-5xl">
+        Just Dropped
+      </h2>
+      <p class="mt-2 text-sm text-muted">최근 {RECENT_DAYS}일 안에 발매된 협업.</p>
+      <ul class="mt-2">
+        {recent.map((p) => (
+          <ReleaseRow product={p} />
+        ))}
+      </ul>
+    </section>
+  )}
 
   {tba.length > 0 && (
     <section class="wrap mt-16" aria-labelledby="collab-tba">

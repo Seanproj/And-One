@@ -1,0 +1,26 @@
+# 출처: Dr. Martens Airwair Japan 보도자료(PR TIMES, 2026.11.25) — 브랜드 측 1차 자료.
+# 운영자 재확인 전까지 draft.
+draft: true
+brand: dr-martens
+collaborators: [neighborhood]
+model: Lowell
+name: NEIGHBORHOOD × Dr. Martens Lowell
+category: sneaker
+# TODO: 공식 컬러명·스타일 코드 — 보도자료에 없음. 공식 스토어 상품 페이지 확인 후 기입
+materials:
+  - 스웨이드 갑피 (바스켓 패턴 엠보싱)
+  - BEN 아웃솔
+release:
+  date: 2026-11-27
+  dateConfidence: confirmed
+  prices:
+    - { amount: 35200, currency: JPY, region: JP } # 세금 포함
+  retailers:
+    - { name: Dr. Martens Showroom TYO, region: JP }
+    - { name: Dr. Martens 일본 공식 온라인 스토어, url: https://jp.drmartens.com/, region: JP }
+    - { name: NEIGHBORHOOD 일본 매장, region: JP }
+    - { name: NEIGHBORHOOD ONLINE STORE, region: JP }
+  # TODO: 한국 발매 여부 — 보도자료는 일본 판매처만 기재. 국내 공식 채널 확인 후 KR drop 추가
+sources:
+  - name: Dr. Martens Airwair Japan — NEIGHBORHOOD x Dr. Martens (PR TIMES, 2026.11.25)
+    url: https://prtimes.jp/main/html/rd/p/000000110.000088489.html
