@@ -16,7 +16,7 @@
 1. **Archive** — 모든 콘텐츠는 영구 URL, 구조화된 데이터(브랜드·제품·날짜)를 가진다. 글은 지워지지 않고 `updatedAt`으로 갱신된다.
 2. **Magazine** — 레이아웃은 잡지처럼. 블로그 카드 나열 금지.
 3. **Street** — 과감한 타이포, 흑백 대비, 브랜드 문화 맥락.
-4. **소규모 운영 가능성** — 운영자 1명 + 편집 admin 2명. 기능이 글 쓰는 시간을 늘리면 만들지 않는다. 글 하나 발행이 15분 이내 작업(초안 제외)이어야 한다.
+4. **소규모 운영 가능성** — 운영자(Owner, GitHub `sean1027lee-hub`) 1명 + 콘텐츠 에디터 2명. 코드 수정·리뷰·머지·커밋 승인은 **운영자만** 한다. 에디터는 `/admin`에서 기사만 쓴다. 기능이 글 쓰는 시간을 늘리면 만들지 않는다. 글 하나 발행이 15분 이내 작업(초안 제외)이어야 한다.
 
 ## 스택
 Astro(최신 안정판) · TypeScript strict · MDX · Content Collections(`src/content.config.ts`, `glob()` 로더, `astro/zod`) · Tailwind · Pagefind · @astrojs/rss · @astrojs/sitemap · pnpm · Cloudflare Pages(정적).
