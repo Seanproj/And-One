@@ -6,7 +6,7 @@ collaborators: [neighborhood]
 model: Lowell
 name: NEIGHBORHOOD × Dr. Martens Lowell
 category: sneaker
-# TODO: 공식 컬러명·스타일 코드 — 보도자료에 없음. 공식 스토어 상품 페이지 확인 후 기입
+# 사진상 블랙·베이지 2색. TODO: 공식 컬러명(색별 엔트리 분리 여부)·스타일 코드 — 공식 스토어 상품 페이지 확인 후 기입
 materials:
   - 스웨이드 어퍼 (바스켓 패턴 엠보싱, 발등 우븐 패턴)
   - BEN 아웃솔
