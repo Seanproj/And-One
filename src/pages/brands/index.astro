@@ -1,40 +1,79 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
-import { brandHref, getArticles, getBrands, getProducts, productBrandIds } from '../../lib/content';
+import Empty from '../../components/Empty.astro';
+import { brandHref, getArticles, getBrands } from '../../lib/content';
 
-const [brands, articles, products] = await Promise.all([getBrands(), getArticles(), getProducts()]);
-const rows = brands.map((b) => ({
-  brand: b,
-  articleCount: articles.filter((a) => a.data.brands.some((r) => r.id === b.id)).length,
-  productCount: products.filter((p) => productBrandIds(p).includes(b.id)).length,
-}));
+// 글에 한 번이라도 등장한 브랜드만, 첫 글자(A–Z)로 묶는다
+const [brands, articles] = await Promise.all([getBrands(), getArticles()]);
+const rows = brands
+  .map((b) => ({
+    brand: b,
+    count: articles.filter((a) => a.data.brands.some((r) => r.id === b.id)).length,
+  }))
+  .filter((r) => r.count > 0)
+  .sort((a, b) =>
+    a.brand.data.name.localeCompare(b.brand.data.name, 'en', { sensitivity: 'base' }),
+  );
+
+const letterOf = (name: string) => {
+  const c = name.normalize('NFD').replace(/\p{M}/gu, '').charAt(0).toUpperCase();
+  return /[A-Z]/.test(c) ? c : '#';
+};
+const groups = new Map<string, typeof rows>();
+for (const r of rows) {
+  const k = letterOf(r.brand.data.name);
+  groups.set(k, [...(groups.get(k) ?? []), r]);
+}
+const letters = [...groups.keys()];
 ---
 
-<BaseLayout title="Brands" description="and one 아카이브에 기록된 브랜드 목록.">
-  <PageHead kicker="Index" title="Brands" lead="아카이브에 기록된 브랜드. 이름순." />
+<BaseLayout title="Brands" description="and one 글에 등장한 브랜드를 알파벳순으로 모은다.">
+  <PageHead kicker="Index" title="Brands" lead="글에 등장한 브랜드. A–Z순." />
 
-  <section class="wrap mt-8" aria-label="브랜드 목록">
-    <ol class="border-b border-ink">
-      {rows.map(({ brand, articleCount, productCount }) => (
-        <li class="rule-thin">
-          <a
-            href={brandHref(brand.id)}
-            class="group grid grid-cols-4 items-baseline gap-x-4 py-4 sm:grid-cols-12 sm:gap-x-6"
-          >
-            <span class="display col-span-3 text-4xl group-hover:text-signal sm:col-span-5 sm:text-5xl">
-              {brand.data.name}
-            </span>
-            <span class="meta col-span-1 text-right text-muted sm:order-last sm:col-span-2">
-              {brand.data.founded ?? ''}
-            </span>
-            <span class="col-span-4 text-base font-bold sm:col-span-2">{brand.data.nameKo}</span>
-            <span class="meta col-span-4 text-muted sm:col-span-3">
-              {articleCount} articles · {productCount} products
-            </span>
-          </a>
-        </li>
+  {letters.length > 1 && (
+    <nav aria-label="첫 글자" class="wrap meta mt-8 flex flex-wrap gap-2">
+      {letters.map((l) => (
+        <a
+          href={`#letter-${l}`}
+          class="flex min-h-11 min-w-11 items-center justify-center border border-ink font-bold hover:bg-ink hover:text-paper"
+        >
+          {l}
+        </a>
       ))}
-    </ol>
-  </section>
+    </nav>
+  )}
+
+  <div class="wrap mt-8 space-y-10">
+    {rows.length === 0 && <Empty message="아직 글에 등장한 브랜드가 없습니다." />}
+    {[...groups.entries()].map(([letter, list]) => (
+      <section id={`letter-${letter}`} class="scroll-mt-4" aria-labelledby={`h-${letter}`}>
+        <h2 id={`h-${letter}`} class="rule display pt-2 text-5xl">
+          {letter}
+        </h2>
+        <ol class="border-b border-ink">
+          {list.map(({ brand, count }) => (
+            <li class="rule-thin first:border-t-0">
+              <a
+                href={brandHref(brand.id)}
+                class="group flex items-baseline justify-between gap-4 py-3"
+              >
+                <span>
+                  <span class="display text-3xl group-hover:text-signal sm:text-4xl">
+                    {brand.data.name}
+                  </span>
+                  {brand.data.nameKo && (
+                    <span class="ml-3 text-base font-bold">{brand.data.nameKo}</span>
+                  )}
+                </span>
+                <span class="meta shrink-0 text-muted">
+                  {count} {count === 1 ? 'article' : 'articles'}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
 </BaseLayout>
