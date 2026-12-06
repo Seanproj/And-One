@@ -1,0 +1,58 @@
+---
+/** 메인 UPCOMING DROPS 가로 줄의 카드: 사진(없으면 모델명) · 날짜 · 제품 · 가격 */
+import { Image } from 'astro:assets';
+import { getEntry, getEntries } from 'astro:content';
+import { CONFIDENCE_LABEL, productHref, type Product } from '../../lib/content';
+import { formatPrice, isoDate } from '../../lib/format';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const p = product.data;
+const r = p.release!;
+const brand = await getEntry(p.brand);
+const collaborators = await getEntries(p.collaborators);
+const brandLine = [brand.data.name, ...collaborators.map((c) => c.data.name)].join(' × ');
+const price = r.prices.find((x) => x.currency === 'KRW') ?? r.prices[0];
+const day = r.date
+  ? `${String(r.date.getUTCMonth() + 1).padStart(2, '0')}.${String(r.date.getUTCDate()).padStart(2, '0')}`
+  : (r.window ?? 'TBA');
+---
+
+<li class="w-44 shrink-0 snap-start sm:w-52">
+  <a href={productHref(product.id)} class="group block">
+    {p.image ? (
+      <Image
+        src={p.image.src}
+        alt={p.image.alt}
+        widths={[240, 420]}
+        sizes="13rem"
+        class="aspect-square w-full bg-hairline object-cover"
+      />
+    ) : (
+      <div
+        class="flex aspect-square w-full items-center justify-center bg-ink p-3 text-center text-paper"
+        aria-hidden="true"
+      >
+        <span class="display text-2xl leading-none break-words">{p.model}</span>
+      </div>
+    )}
+    <p class="mt-3">
+      {r.date ? (
+        <time class="display block text-3xl leading-none" datetime={isoDate(r.date)}>
+          {day}
+        </time>
+      ) : (
+        <span class="display block text-3xl leading-none">{day}</span>
+      )}
+      <span class="meta mt-1 block text-muted">{CONFIDENCE_LABEL[r.dateConfidence]}</span>
+    </p>
+    <p class="meta mt-1 truncate text-muted">{brandLine}</p>
+    <p class="mt-1 line-clamp-2 text-sm font-bold group-hover:text-signal">
+      {p.draft && <span class="meta mr-1 bg-ink px-1 text-paper">DRAFT</span>}
+      {p.name}
+    </p>
+    {price && <p class="mt-1 font-mono text-xs">{formatPrice(price.amount, price.currency)}</p>}
+  </a>
+</li>

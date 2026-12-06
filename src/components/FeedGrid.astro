@@ -1,0 +1,23 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import Empty from './Empty.astro';
+import type { Article, Topic } from '../lib/content';
+
+interface Props {
+  articles: Article[];
+  topics: Map<string, Topic>;
+}
+const { articles, topics } = Astro.props;
+---
+
+{articles.length === 0 ? (
+  <Empty message="아직 글이 없습니다." />
+) : (
+  <ol class="mt-8 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    {articles.map((a) => (
+      <li>
+        <ArticleCard article={a} topic={topics.get(a.id)!} />
+      </li>
+    ))}
+  </ol>
+)}

@@ -1,0 +1,36 @@
+---
+/** 피드 카드: 사진 · 토픽 · 제목 · 요약 · 날짜 */
+import { Image } from 'astro:assets';
+import { articleHref, TOPICS, type Article, type Topic } from '../lib/content';
+import { formatDate, isoDate } from '../lib/format';
+
+interface Props {
+  article: Article;
+  topic: Topic;
+}
+const { article: a, topic } = Astro.props;
+const topicLabel = TOPICS.find((t) => t.slug === topic)!.label;
+---
+
+<article class="flex flex-col">
+  <a href={articleHref(a.id)} tabindex="-1" aria-hidden="true" class="block overflow-hidden">
+    <Image
+      src={a.data.cover.src}
+      alt=""
+      widths={[400, 640, 800]}
+      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 47vw, 100vw"
+      class="aspect-[4/3] w-full object-cover"
+    />
+  </a>
+  <h3 class="headline-ko mt-3 text-xl sm:text-2xl">
+    <a href={articleHref(a.id)} class="hover:text-signal">
+      {a.data.title}
+    </a>
+  </h3>
+  <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{a.data.dek}</p>
+  <p class="meta mt-3 flex flex-wrap items-center gap-x-3 text-muted">
+    {a.data.draft && <span class="bg-ink px-1.5 text-paper">DRAFT</span>}
+    <span class="font-bold text-ink">{topicLabel}</span>
+    <time datetime={isoDate(a.data.publishedAt)}>{formatDate(a.data.publishedAt)}</time>
+  </p>
+</article>

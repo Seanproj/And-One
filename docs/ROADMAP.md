@@ -61,6 +61,14 @@
 - [ ] admin 2명 초대(Write) + main ruleset(Code Owners 승인 필수) (운영자)
 - [ ] (선택) GitHub 버튼 로그인용 OAuth Worker (운영자)
 
+## Phase 8 — 리디자인 (2026.12.06, 신발 우선 B안)
+- [x] 메뉴 SNEAKERS · STREETWEAR · RELEASES · COLLABS · BRANDS + 검색 아이콘
+- [x] 메인: 대표 글 → UPCOMING DROPS 가로 줄 → ALL/SNEAKERS/STREETWEAR 피드
+- [x] 토픽 자동 분류(신발 제품 연결 또는 SNEAKER CULTURE → SNEAKERS)
+- [x] BRANDS: 검색, FEATURED 글자 타일, A–Z
+- [x] 흰 바탕 + 가는 선
+- [ ] 제품 사진(`products.image`) 채우기 — DROPS 카드가 사진으로 바뀐다 (운영자)
+
 ## 이후 검토
 - 뉴스레터, 영문판, 다크 모드
 - 긴 글의 소제목 목차 (리뷰 P3), 관리·인증 가이드 시리즈 (리뷰 P3)

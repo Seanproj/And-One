@@ -26,10 +26,55 @@ for (const r of rows) {
   groups.set(k, [...(groups.get(k) ?? []), r]);
 }
 const letters = [...groups.keys()];
+// 주요 브랜드: 글이 많은 순 8개 (로고 대신 글자 타일)
+const featured = [...rows].sort((a, b) => b.count - a.count).slice(0, 8);
+const searchText = (r: (typeof rows)[number]) =>
+  [r.brand.data.name, r.brand.data.nameKo, ...r.brand.data.aliases].join(' ').toLowerCase();
 ---
 
 <BaseLayout title="Brands" description="and one 글에 등장한 브랜드를 알파벳순으로 모은다.">
   <PageHead kicker="Index" title="Brands" lead="글에 등장한 브랜드. A–Z순." />
+
+  <div class="wrap mt-8">
+    <label for="brand-search" class="meta font-bold">
+      Search
+    </label>
+    <input
+      id="brand-search"
+      type="search"
+      placeholder="브랜드 이름 (영문·한글)"
+      autocomplete="off"
+      class="mt-2 block min-h-11 w-full border border-ink bg-paper px-3 text-base"
+    />
+    <p id="brand-search-empty" class="mt-3 text-sm text-muted" hidden>
+      찾는 브랜드가 없습니다.
+    </p>
+  </div>
+
+  {featured.length > 0 && (
+    <section class="wrap mt-10" aria-labelledby="featured-brands">
+      <h2 id="featured-brands" class="meta font-bold">
+        Featured
+      </h2>
+      <ul class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {featured.map(({ brand, count }) => (
+          <li>
+            <a
+              href={brandHref(brand.id)}
+              class="flex min-h-20 flex-col justify-between gap-2 border border-ink p-3 hover:bg-ink hover:text-paper"
+            >
+              <span class="display text-xl leading-none break-words sm:text-2xl">
+                {brand.data.name}
+              </span>
+              <span class="meta">
+                {brand.data.nameKo} · {count}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   {letters.length > 1 && (
     <nav aria-label="첫 글자" class="wrap meta mt-8 flex flex-wrap gap-2">
@@ -47,27 +92,30 @@ const letters = [...groups.keys()];
   <div class="wrap mt-8 space-y-10">
     {rows.length === 0 && <Empty message="아직 글에 등장한 브랜드가 없습니다." />}
     {[...groups.entries()].map(([letter, list]) => (
-      <section id={`letter-${letter}`} class="scroll-mt-4" aria-labelledby={`h-${letter}`}>
+      <section
+        id={`letter-${letter}`}
+        class="scroll-mt-4"
+        data-brand-group
+        aria-labelledby={`h-${letter}`}
+      >
         <h2 id={`h-${letter}`} class="rule display pt-2 text-5xl">
           {letter}
         </h2>
-        <ol class="border-b border-ink">
-          {list.map(({ brand, count }) => (
-            <li class="rule-thin first:border-t-0">
+        <ol class="border-b border-hairline">
+          {list.map((r) => (
+            <li class="rule-thin first:border-t-0" data-brand-search={searchText(r)}>
               <a
-                href={brandHref(brand.id)}
+                href={brandHref(r.brand.id)}
                 class="group flex items-baseline justify-between gap-4 py-3"
               >
                 <span>
                   <span class="display text-3xl group-hover:text-signal sm:text-4xl">
-                    {brand.data.name}
+                    {r.brand.data.name}
                   </span>
-                  {brand.data.nameKo && (
-                    <span class="ml-3 text-base font-bold">{brand.data.nameKo}</span>
-                  )}
+                  <span class="ml-3 text-base font-bold">{r.brand.data.nameKo}</span>
                 </span>
                 <span class="meta shrink-0 text-muted">
-                  {count} {count === 1 ? 'article' : 'articles'}
+                  {r.count} {r.count === 1 ? 'article' : 'articles'}
                 </span>
               </a>
             </li>
@@ -76,4 +124,25 @@ const letters = [...groups.keys()];
       </section>
     ))}
   </div>
+
+  <script>
+    // 브랜드 검색: 이름·한글명·다른 표기로 목록을 거른다 (페이지 안에서만 동작)
+    const input = document.querySelector<HTMLInputElement>('#brand-search');
+    const empty = document.querySelector<HTMLElement>('#brand-search-empty');
+    input?.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>('[data-brand-group]').forEach((group) => {
+        let groupShown = 0;
+        group.querySelectorAll<HTMLElement>('[data-brand-search]').forEach((li) => {
+          const hit = !q || (li.dataset.brandSearch ?? '').includes(q);
+          li.hidden = !hit;
+          if (hit) groupShown++;
+        });
+        group.hidden = groupShown === 0;
+        shown += groupShown;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  </script>
 </BaseLayout>
