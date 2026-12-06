@@ -9,6 +9,7 @@ import {
   type Product,
 } from '../lib/content';
 import { formatDate, formatPrice, isoDate } from '../lib/format';
+import DDay from './DDay.astro';
 
 interface Props {
   product: Product;
@@ -28,6 +29,7 @@ const price = r?.prices.find((x) => x.currency === 'KRW') ?? r?.prices[0];
   <p class="meta">
     {r?.date ? <time datetime={isoDate(r.date)}>{formatDate(r.date)}</time> : (r?.window ?? 'TBA')}
     {r && <span class="block text-muted">{CONFIDENCE_LABEL[r.dateConfidence]}</span>}
+    {status === 'upcoming' && r?.date && <DDay date={r.date} class="mt-1" />}
   </p>
   <div>
     <p class="meta text-muted">{brandLine}</p>

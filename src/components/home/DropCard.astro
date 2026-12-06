@@ -2,7 +2,8 @@
 /** 메인 UPCOMING DROPS 가로 줄의 카드: 사진(없으면 모델명) · 날짜 · 제품 · 가격 */
 import { Image } from 'astro:assets';
 import { getEntry, getEntries } from 'astro:content';
-import { CONFIDENCE_LABEL, productHref, type Product } from '../../lib/content';
+import DDay from '../DDay.astro';
+import { CONFIDENCE_LABEL, koreaInfo, productHref, type Product } from '../../lib/content';
 import { formatPrice, isoDate } from '../../lib/format';
 
 interface Props {
@@ -15,13 +16,18 @@ const brand = await getEntry(p.brand);
 const collaborators = await getEntries(p.collaborators);
 const brandLine = [brand.data.name, ...collaborators.map((c) => c.data.name)].join(' × ');
 const price = r.prices.find((x) => x.currency === 'KRW') ?? r.prices[0];
+const kr = koreaInfo(product);
 const day = r.date
   ? `${String(r.date.getUTCMonth() + 1).padStart(2, '0')}.${String(r.date.getUTCDate()).padStart(2, '0')}`
   : (r.window ?? 'TBA');
 ---
 
 <li class="w-44 shrink-0 snap-start sm:w-52">
-  <a href={productHref(product.id)} class="group block">
+  <a href={productHref(product.id)} class="group relative block">
+    <span class="absolute top-2 left-2 z-10 flex gap-1">
+      {r.date && <DDay date={r.date} />}
+      {kr && <span class="meta bg-paper px-1.5 py-0.5 font-bold text-ink">KR</span>}
+    </span>
     {p.image ? (
       <Image
         src={p.image.src}
