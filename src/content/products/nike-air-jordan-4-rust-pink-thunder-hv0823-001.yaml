@@ -1,0 +1,21 @@
+# 여성용. 날짜: 2026.10.31 → 12.19로 바뀐 보도(최신 보도 다수가 12.19). 가격 $215/$220 엇갈림 — 다수인 $215.
+# TODO: Nike SNKRS 공식 페이지로 날짜·가격·국내 발매 확인 후 confirmed로.
+draft: true
+brand: nike
+model: Air Jordan 4 Retro (W)
+name: Women's Air Jordan 4 "Rust Pink Thunder"
+category: sneaker
+nickname: Pink Thunder
+styleCode: HV0823-001
+release:
+  date: 2026-12-19
+  dateConfidence: expected
+  prices:
+    - { amount: 215, currency: USD, region: US }
+  retailers:
+    - { name: Nike SNKRS, url: https://www.nike.com/launch, region: GLOBAL }
+sources:
+  - name: 'Men''s Journal — Air Jordan 4 "Pink Thunder" release date'
+    url: https://www.mensjournal.com/style/air-jordan-4-pink-thunder-release-date-price-and-details
+  - name: Sneaker News — Air Jordan 4 "Rust Pink Thunder" HV0823-001
+    url: https://sneakernews.com/2026/02/11/air-jordan-4-rust-pink-thunder-hv0823-001/
