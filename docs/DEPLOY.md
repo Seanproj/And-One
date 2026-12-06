@@ -3,6 +3,13 @@
 저장소는 **비공개 그대로** 둔다. Cloudflare Pages는 비공개 GitHub 저장소를 연결해 빌드할 수 있고, 방문자에게는 빌드 결과(`dist`)만 공개된다.
 
 ## 1. 프로젝트 연결 (최초 1회)
+
+> **2026.12.06 — Workers 프로젝트로 만든 경우.** Cloudflare 대시보드에서 Pages 대신 Workers(Workers Builds) 프로젝트로 연결되면
+> 배포 명령이 `npx wrangler deploy`가 된다. 저장소의 `wrangler.jsonc`가 `dist`를 정적 파일로만 올리게 한다.
+> 이 파일이 없으면 wrangler가 Astro를 SSR(@astrojs/cloudflare)로 자동 변환하다가 빌드가 실패한다.
+> - Build command `pnpm build` · Deploy command `npx wrangler deploy` · Worker 이름 `and-one`
+> - 주소는 `and-one.<계정>.workers.dev` 형태. 확인 후 `astro.config.mjs`의 `SITE`를 바꾼다.
+
 1. Cloudflare 대시보드 → **Workers & Pages** → Create → **Pages** → *Connect to Git*
 2. GitHub 연결 시 이 저장소(`And-One`)에만 접근 권한을 준다.
 3. 빌드 설정
