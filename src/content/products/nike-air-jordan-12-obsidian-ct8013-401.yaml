@@ -1,0 +1,23 @@
+# 리테일러 이미지 기반 보도(2차). Jordan Brand 공식 발표 전.
+# TODO: Nike SNKRS 공식 페이지로 날짜·가격 확인 후 confirmed로.
+draft: true
+brand: nike
+model: Air Jordan 12 Retro
+name: Air Jordan 12 "Obsidian"
+category: sneaker
+nickname: Obsidian
+styleCode: CT8013-401
+release:
+  date: 2027-01-23
+  dateConfidence: expected
+  prices:
+    - { amount: 215, currency: USD, region: US }
+    - { amount: 215, currency: EUR, region: EU }
+    - { amount: 195, currency: GBP, region: UK }
+  retailers:
+    - { name: Nike SNKRS, url: https://www.nike.com/launch, region: GLOBAL }
+sources:
+  - name: Sneaker News — Air Jordan 12 "Obsidian" 2027
+    url: https://sneakernews.com/2026/08/07/air-jordan-12-obsidian-2027/
+  - name: 'Athlon Sports — Air Jordan 12 "Obsidian" CT8013-401'
+    url: https://athlonsports.com/kicks/air-jordan-12-obsidian-ct8013-401-2027-release

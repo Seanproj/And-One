@@ -1,0 +1,19 @@
+# 날짜 보도가 11.30~12.31로 엇갈리고 일부는 이미 판매 중이라고 함. 가격 $110는 다수 일치, adidas 공식 미발표.
+# TODO: adidas 공식 페이지로 날짜·가격 확인.
+draft: true
+brand: adidas
+model: Superstar
+name: Marvel × adidas Superstar "Doctor Doom"
+category: sneaker
+nickname: Doctor Doom
+styleCode: LA8469
+release:
+  window: '2026.12'
+  dateConfidence: rumored
+  prices:
+    - { amount: 110, currency: USD, region: US }
+sources:
+  - name: 'Sneaker News — Marvel × adidas Superstar "Avengers: Doomsday"'
+    url: https://sneakernews.com/2026/09/30/marvel-adidas-superstar-avengers-doomsday/
+  - name: 'Nice Kicks — Marvel × adidas Superstar "Doctor Doom" LA8469'
+    url: https://www.nicekicks.com/marvel-adidas-superstar-doctor-doom-la8469/
