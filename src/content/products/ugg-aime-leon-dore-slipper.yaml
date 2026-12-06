@@ -1,0 +1,21 @@
+# 출처: WWD 보도(브랜드 발표 인용). 운영자 재확인 전까지 draft.
+draft: true
+brand: ugg
+collaborators: [aime-leon-dore]
+model: ALD Slipper
+name: UGG × Aimé Leon Dore Slipper
+category: sneaker
+# 컬러: Dark Coffee Bean, Goldenrod. TODO: 컬러별 엔트리 분리 여부·스타일 코드
+materials:
+  - 풀그레인 레더, 겉으로 드러난 스티치
+release:
+  date: 2026-11-12
+  dateConfidence: confirmed
+  prices:
+    - { amount: 220, currency: USD, region: US }
+  retailers:
+    - { name: UGG, url: https://www.ugg.com, region: GLOBAL }
+    - { name: Aimé Leon Dore, url: https://www.aimeleondore.com, region: GLOBAL }
+sources:
+  - name: WWD — Ugg and Aimé Leon Dore Team Up on Slipper
+    url: https://wwd.com/footwear-news/shoe-industry-news/ugg-aime-leon-dore-slipper-release-date-method-man-redman-1239408182/

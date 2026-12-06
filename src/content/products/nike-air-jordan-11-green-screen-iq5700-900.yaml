@@ -1,0 +1,22 @@
+# 날짜·가격·스타일 코드: 리테일러·매체 다수 일치(2차). Nike 공식 페이지 확인 전까지 draft.
+draft: true
+brand: nike
+model: Air Jordan 11 Retro
+modelLine: nike-air-jordan-11
+name: Air Jordan 11 "Green Screen"
+category: sneaker
+nickname: Green Screen
+styleCode: IQ5700-900
+# TODO: 공식 컬러명 — Nike 런치 페이지 확인 후 기입
+release:
+  date: 2026-11-14
+  dateConfidence: confirmed
+  prices:
+    - { amount: 255, currency: USD, region: US }
+  retailers:
+    - { name: Nike SNKRS, url: https://www.nike.com/launch, region: GLOBAL }
+sources:
+  - name: Hibbett — Air Jordan 11 "Green Screen"
+    url: https://www.hibbett.com/blog-sneaker-releases/jordan-11-retro-green-screen.html
+  - name: Sneaker Freaker — Air Jordan 11 "Green Screen" IQ5700-900
+    url: https://www.sneakerfreaker.com/releases/air-jordan-11-green-screen-IQ5700-900-price-buy-release-date

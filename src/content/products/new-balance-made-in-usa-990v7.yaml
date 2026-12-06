@@ -1,0 +1,25 @@
+# 출처: New Balance 공식 상품 페이지·발매 캘린더. 운영자 재확인 전까지 draft.
+draft: true
+brand: new-balance
+model: Made in USA 990v7
+madeIn: United States
+name: New Balance Made in USA 990v7
+category: sneaker
+# TODO: 컬러명·스타일 코드 — 공식 상품 페이지에서 확인 후 기입
+materials:
+  - 피그스킨 스웨이드·메시 갑피, 텀블드 레더 포인트
+  - 풀 렝스 FuelCell 미드솔, 뒤꿈치 ENCAP
+release:
+  date: 2026-11-06
+  dateConfidence: confirmed
+  prices:
+    - { amount: 199.99, currency: USD, region: US }
+  retailers:
+    - { name: New Balance, url: https://www.newbalance.com/made-in-usa-990v7/, region: US }
+  drops:
+    - { region: US, date: 2026-11-06, time: '10:00', retailer: newbalance.com, note: 미국 동부 시간 }
+sources:
+  - name: New Balance — Made in USA 990v7
+    url: https://www.newbalance.com/made-in-usa-990v7/
+  - name: New Balance — Release Calendar
+    url: https://www.newbalance.com/nb-launches/

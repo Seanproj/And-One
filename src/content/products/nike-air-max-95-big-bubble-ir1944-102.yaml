@@ -1,0 +1,23 @@
+# 공식 협업 아님 — '7-Eleven'은 통칭. 날짜·가격: 매체 다수 일치(2차). draft.
+draft: true
+brand: nike
+model: Air Max 95 Big Bubble
+name: Nike Air Max 95 Big Bubble "Sport Green and Safety Orange"
+category: sneaker
+colorway: Sport Green and Safety Orange
+nickname: 7-Eleven
+styleCode: IR1944-102
+release:
+  date: 2026-12-04
+  dateConfidence: confirmed
+  prices:
+    - { amount: 190, currency: USD, region: US }
+    - { amount: 175, currency: GBP, region: UK }
+    - { amount: 190, currency: EUR, region: EU }
+  retailers:
+    - { name: Nike SNKRS, url: https://www.nike.com/launch, region: GLOBAL }
+sources:
+  - name: Nice Kicks — Nike Air Max 95 "7-Eleven" IR1944-102
+    url: https://www.nicekicks.com/nike-air-max-95-7-eleven-ir1944-102/
+  - name: Sneaker Bar Detroit — Air Max 95 "7-Eleven" December release (소송 경과)
+    url: https://sneakerbardetroit.com/7-eleven-nike-air-max-95-lawsuit/
