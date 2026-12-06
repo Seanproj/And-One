@@ -94,6 +94,32 @@ export function releaseStatus(product: Product, now: Date = new Date()): Release
 /* 링크·관계                                                           */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/* 토픽: SNEAKERS / STREETWEAR — 따로 입력하지 않고 기사에서 자동으로 정한다 */
+/* ------------------------------------------------------------------ */
+
+export type Topic = 'sneakers' | 'streetwear';
+export const TOPICS: { slug: Topic; label: string }[] = [
+  { slug: 'sneakers', label: 'Sneakers' },
+  { slug: 'streetwear', label: 'Streetwear' },
+];
+export const topicHref = (t: Topic) => url(`/${t}/`);
+
+/** 신발 제품이 연결됐거나 SNEAKER CULTURE 섹션이면 sneakers, 아니면 streetwear */
+export async function articleTopics(articles: Article[]): Promise<Map<string, Topic>> {
+  const sneakerIds = new Set(
+    (await getCollection('products', (p) => p.data.category === 'sneaker')).map((p) => p.id),
+  );
+  return new Map(
+    articles.map((a) => [
+      a.id,
+      a.data.section === 'sneaker-culture' || a.data.products.some((p) => sneakerIds.has(p.id))
+        ? 'sneakers'
+        : 'streetwear',
+    ]),
+  );
+}
+
 export const articleHref = (id: string) => url(`/articles/${id}/`);
 export const brandHref = (id: string) => url(`/brands/${id}/`);
 export const productHref = (id: string) => url(`/products/${id}/`);

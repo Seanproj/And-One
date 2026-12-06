@@ -3,17 +3,36 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Credit from '../components/article/Credit.astro';
 import Empty from '../components/Empty.astro';
-import { articleHref, getArticles } from '../lib/content';
-import { getSection, sectionHref } from '../lib/sections';
+import FeedTabs from '../components/FeedTabs.astro';
+import FeedGrid from '../components/FeedGrid.astro';
+import DropCard from '../components/home/DropCard.astro';
+import {
+  articleHref,
+  articleTopics,
+  getArticles,
+  getProducts,
+  releaseStatus,
+  TOPICS,
+  type Product,
+} from '../lib/content';
 import { formatDate, formatIndex, isoDate } from '../lib/format';
 import { url } from '../lib/url';
 
 const articles = await getArticles();
+const topics = await articleTopics(articles);
 // 커버 스토리: featured 중 최신, 없으면 가장 최근 글
 const cover = articles.find((a) => a.data.featured) ?? articles[0];
 const rest = articles.filter((a) => a !== cover);
-// 블로그형: 커버 아래로 최신 글을 카드로 (2026.12 피드백)
 const latest = rest.slice(0, 12);
+
+// UPCOMING DROPS: 날짜순 예정 → 날짜 미정(TBA)
+const time = (p: Product) => p.data.release?.date?.getTime() ?? 0;
+const products = (await getProducts()).filter((p) => p.data.release);
+const drops = [
+  ...products.filter((p) => releaseStatus(p) === 'upcoming').sort((a, b) => time(a) - time(b)),
+  ...products.filter((p) => releaseStatus(p) === 'tba'),
+].slice(0, 10);
+const coverTopic = cover ? TOPICS.find((t) => t.slug === topics.get(cover.id))!.label : '';
 ---
 
 <BaseLayout headerVariant="masthead">
@@ -43,9 +62,7 @@ const latest = rest.slice(0, 12);
             ) : (
               <span>{formatIndex(cover.data.no)}</span>
             )}
-            <a href={sectionHref(cover.data.section)} class="text-muted hover:text-signal">
-              {getSection(cover.data.section).no} {getSection(cover.data.section).label}
-            </a>
+            <span class="font-bold">{coverTopic}</span>
           </p>
           <h1 id="cover-title" class="headline-ko mt-4 text-4xl sm:text-5xl">
             <a href={articleHref(cover.id)} class="hover:text-signal">
@@ -80,59 +97,44 @@ const latest = rest.slice(0, 12);
     </section>
   )}
 
-  {latest.length > 0 && (
-    <section class="wrap mt-16" aria-labelledby="latest-title">
-      <div class="rule flex items-baseline justify-between gap-4 pt-2">
-        <h2 id="latest-title" class="display text-4xl sm:text-5xl">
-          Latest
+  {drops.length > 0 && (
+    <section class="wrap mt-16" aria-labelledby="drops-title">
+      <div class="rule flex items-baseline justify-between gap-4 pt-3">
+        <h2 id="drops-title" class="display text-3xl sm:text-4xl">
+          Upcoming Drops
         </h2>
-        {rest.length > latest.length && (
-          <a href={url('/archive/')} class="meta shrink-0 font-bold hover:text-signal">
-            All →
-          </a>
-        )}
+        <a href={url('/releases/')} class="meta shrink-0 font-bold hover:text-signal">
+          Releases →
+        </a>
       </div>
-      <ol class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {latest.map((a) => (
-          <li>
-            <article class="flex flex-col">
-              <a href={articleHref(a.id)} tabindex="-1" aria-hidden="true" class="block">
-                <Image
-                  src={a.data.cover.src}
-                  alt=""
-                  widths={[400, 640, 800]}
-                  sizes="(min-width: 1024px) 31vw, (min-width: 640px) 47vw, 100vw"
-                  class="aspect-[4/3] w-full object-cover"
-                />
-              </a>
-              <p class="meta mt-3 flex flex-wrap gap-x-3">
-                {a.data.draft ? (
-                  <span class="bg-ink px-1.5 text-paper">DRAFT</span>
-                ) : (
-                  <span>{formatIndex(a.data.no)}</span>
-                )}
-                <a href={sectionHref(a.data.section)} class="text-muted hover:text-signal">
-                  {getSection(a.data.section).label}
-                </a>
-              </p>
-              <h3 class="headline-ko mt-2 text-xl sm:text-2xl">
-                <a href={articleHref(a.id)} class="hover:text-signal">
-                  {a.data.title}
-                </a>
-              </h3>
-              {a.data.titleEn && (
-                <p lang="en" class="display mt-1 text-base text-muted">
-                  {a.data.titleEn}
-                </p>
-              )}
-              <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{a.data.dek}</p>
-              <p class="meta mt-2 text-muted">
-                <time datetime={isoDate(a.data.publishedAt)}>{formatDate(a.data.publishedAt)}</time>
-              </p>
-            </article>
-          </li>
-        ))}
-      </ol>
+      <div>
+        <ul
+          class="mt-6 flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]"
+          aria-label="발매 예정 신발, 옆으로 넘겨 보기"
+        >
+          {drops.map((p) => (
+            <DropCard product={p} />
+          ))}
+        </ul>
+      </div>
     </section>
   )}
+
+  <section class="wrap mt-16" aria-labelledby="latest-title">
+    <h2 id="latest-title" class="sr-only">
+      Latest
+    </h2>
+    <FeedTabs current="all" />
+    <FeedGrid articles={latest} topics={topics} />
+    {rest.length > latest.length && (
+      <p class="mt-12 text-center">
+        <a
+          href={url('/archive/')}
+          class="meta inline-flex min-h-11 items-center border border-ink px-6 font-bold hover:bg-ink hover:text-paper"
+        >
+          All Stories →
+        </a>
+      </p>
+    )}
+  </section>
 </BaseLayout>

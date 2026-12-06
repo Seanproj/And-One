@@ -1,0 +1,42 @@
+---
+/**
+ * D-DAY 배지. 빌드 시 서울 날짜 기준으로 계산하고,
+ * 페이지를 연 순간 작은 스크립트가 다시 계산한다(빌드가 하루 늦어도 맞게).
+ */
+import { isoDate } from '../lib/format';
+import { todayInSeoul } from '../lib/content';
+
+interface Props {
+  date: Date;
+  class?: string;
+}
+const { date, class: cls } = Astro.props;
+const target = isoDate(date);
+const diff = Math.round((Date.parse(target) - Date.parse(todayInSeoul())) / (24 * 60 * 60 * 1000));
+const label = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : 'OUT NOW';
+---
+
+<span
+  data-dday={target}
+  class:list={[
+    'meta inline-block px-1.5 py-0.5 font-bold',
+    diff === 0 ? 'bg-signal text-paper' : diff > 0 ? 'bg-ink text-paper' : 'border border-ink',
+    cls,
+  ]}
+>
+  {label}
+</span>
+
+<script>
+  // 서울 기준 오늘 날짜(YYYY-MM-DD)
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+  document.querySelectorAll<HTMLElement>('[data-dday]').forEach((el) => {
+    const d = Math.round((Date.parse(el.dataset.dday!) - Date.parse(today)) / 86400000);
+    el.textContent = d > 0 ? `D-${d}` : d === 0 ? 'D-DAY' : 'OUT NOW';
+    el.classList.toggle('bg-signal', d === 0);
+    el.classList.toggle('bg-ink', d > 0);
+    el.classList.toggle('text-paper', d >= 0);
+    el.classList.toggle('border', d < 0);
+    el.classList.toggle('border-ink', d < 0);
+  });
+</script>

@@ -18,17 +18,20 @@ const today = todayIso.replaceAll('-', '.');
 const isMasthead = variant === 'masthead';
 const path = Astro.url.pathname;
 const MENU = [
+  { href: url('/sneakers/'), label: 'Sneakers' },
+  { href: url('/streetwear/'), label: 'Streetwear' },
+  { href: url('/kr-drop/'), label: 'KR Drop' },
   { href: url('/releases/'), label: 'Releases' },
   { href: url('/collabs/'), label: 'Collabs' },
   { href: url('/brands/'), label: 'Brands' },
-  { href: url('/search/'), label: 'Search' },
 ];
+const searchHref = url('/search/');
 ---
 
 <header class="wrap">
   {/* 워드마크(작게) → 메뉴. 섹션 내비는 두지 않는다 (2026.12 피드백: 블로그형 간소화) */}
   <div
-    class:list={['flex items-end justify-between gap-4', isMasthead ? 'pt-5 pb-2' : 'pt-4 pb-2']}
+    class:list={['flex items-center justify-between gap-4', isMasthead ? 'pt-5 pb-2' : 'pt-4 pb-2']}
   >
     <a
       href={url('/')}
@@ -37,12 +40,33 @@ const MENU = [
     >
       <Wordmark decorative class="block h-auto w-full" />
     </a>
-    <time datetime={todayIso} class="meta hidden shrink-0 pb-0.5 text-muted sm:block">
-      {today}
-    </time>
+    <div class="flex items-center gap-4">
+      <time datetime={todayIso} class="meta hidden shrink-0 text-muted sm:block">
+        {today}
+      </time>
+      <a
+        href={searchHref}
+        aria-label="검색"
+        aria-current={path.startsWith(searchHref) ? 'page' : undefined}
+        class="-mr-2 flex size-11 items-center justify-center hover:text-signal"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m15.5 15.5 5 5" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
   </div>
 
-  <nav aria-label="메뉴" class="rule border-b-2 border-ink">
+  <nav aria-label="메뉴" class="border-y border-ink">
     <ul class="-mx-4 flex gap-x-5 overflow-x-auto px-4 whitespace-nowrap [scrollbar-width:none] sm:mx-0 sm:px-0">
       {MENU.map((l) => {
         const active = path.startsWith(l.href);

@@ -13,7 +13,7 @@
  */
 @theme inline {
   --color-ink: #0a0a0a;
-  --color-paper: #fafaf7;
+  --color-paper: #ffffff;
   --color-signal: #e10600;
   --color-muted: #5c5c57;
   --color-hairline: #d6d6cf;
@@ -59,12 +59,12 @@
 
 /* 공통 유틸리티 — @utility로 정의해야 다른 곳에서 @apply·variant(hover: 등)를 쓸 수 있다 */
 
-/* 굵은 블랙 룰 (잡지 구분선) */
+/* 구분선 — 2026.12 리디자인: 굵은 선 대신 가는 선으로 정리 */
 @utility rule {
-  border-top: 2px solid var(--color-ink);
+  border-top: 1px solid var(--color-ink);
 }
 @utility rule-thin {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-hairline);
 }
 
 /* 모노 메타 라벨: NO. 0042 — 2026.12.04 */

@@ -1,0 +1,34 @@
+---
+/** ALL / SNEAKERS / STREETWEAR — 자바스크립트 없이 페이지 링크로 */
+import { TOPICS, topicHref, type Topic } from '../lib/content';
+import { url } from '../lib/url';
+
+interface Props {
+  current: Topic | 'all';
+}
+const { current } = Astro.props;
+const tabs = [{ href: url('/'), label: 'All', key: 'all' as const }].concat(
+  TOPICS.map((t) => ({ href: topicHref(t.slug), label: t.label, key: t.slug as never })),
+);
+---
+
+<nav aria-label="피드" class="border-b border-hairline">
+  <ul class="flex gap-x-6">
+    {tabs.map((t) => (
+      <li>
+        <a
+          href={t.href}
+          aria-current={t.key === current ? 'page' : undefined}
+          class:list={[
+            'meta -mb-px flex min-h-11 items-center border-b-2 font-bold',
+            t.key === current
+              ? 'border-ink text-ink'
+              : 'border-transparent text-muted hover:text-ink',
+          ]}
+        >
+          {t.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

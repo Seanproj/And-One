@@ -1,0 +1,21 @@
+# 날짜·가격·스타일 코드: 매체 다수 일치(2차). Nike 공식 페이지 확인 전까지 draft.
+draft: true
+brand: nike
+model: Kobe 8 Protro
+name: Nike Kobe 8 Protro "Shanghai Fireworks"
+category: sneaker
+nickname: Shanghai Fireworks
+styleCode: IO6259-800
+release:
+  date: 2026-11-11
+  dateConfidence: confirmed
+  prices:
+    - { amount: 200, currency: USD, region: US }
+  retailers:
+    - { name: Nike SNKRS, url: https://www.nike.com/launch, region: GLOBAL }
+  # 아동(GS) IV5459-800, US$125
+sources:
+  - name: Nice Kicks — Nike Kobe 8 Protro "Shanghai Fireworks"
+    url: https://www.nicekicks.com/shoes/nike-kobe-8-protro-shanghai-fireworks-io6259-800/
+  - name: Sole Retriever — Kobe 8 Protro Shanghai Fireworks IO6259-800
+    url: https://www.soleretriever.com/sneaker-release-dates/nike/kobe-8/nike-kobe-8-protro-shanghai-fireworks-io6259-800
