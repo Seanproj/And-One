@@ -1,0 +1,22 @@
+# 날짜·가격은 보도(2차). $190이 다수, $180 보도도 있음. Nike 공식 발표 확인 전.
+# TODO: Nike SNKRS 공식 확인 후 confirmed로. 나머지 두 컬러(IQ9951-002, -400)는 Corteiz 단독 여부 확인 후 엔트리 추가.
+draft: true
+brand: nike
+collaborators: [corteiz]
+model: Shox R419
+name: Corteiz × Nike Shox R419 "Metallic Silver"
+category: sneaker
+nickname: Silver Surfer
+styleCode: IQ9951-001
+release:
+  date: 2026-11-20
+  dateConfidence: expected
+  prices:
+    - { amount: 190, currency: USD, region: US }
+  retailers:
+    - { name: Nike SNKRS, url: https://www.nike.com/launch, region: GLOBAL }
+sources:
+  - name: Sneaker News — Corteiz × Nike Shox R419 "Metallic Silver"
+    url: https://sneakernews.com/2026/11/09/corteiz-nike-shox-r419-metallic-silver-iq9951-001/
+  - name: Sneaker Files — Corteiz × Nike Shox R419 Pack
+    url: https://www.sneakerfiles.com/corteiz-nike-shox-r419-2026/

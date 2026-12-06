@@ -1,0 +1,18 @@
+# Hypebeast 보도(2차): 2026.12 예상, $200. Nike 공식 미발표. Martine Rose 공식 사이트는 "Arriving Soon".
+# TODO: 스타일 코드·컬러·정확한 날짜 — Nike 공식 확인 후 기입.
+draft: true
+brand: nike
+collaborators: [martine-rose]
+model: MR Trax SP
+name: Martine Rose × Nike MR Trax SP
+category: sneaker
+release:
+  window: '2026.12'
+  dateConfidence: rumored
+  prices:
+    - { amount: 200, currency: USD, region: US }
+sources:
+  - name: Hypebeast — Martine Rose Nike MR Trax SP
+    url: https://hypebeast.com/2026/11/martine-rose-nike-mr-trax-sp-release-date
+  - name: Sneakerjagers — Martine Rose × Nike Trax MR SP
+    url: https://www.sneakerjagers.com/en/n/martine-rose-nike-trax-mr-sp/8263
