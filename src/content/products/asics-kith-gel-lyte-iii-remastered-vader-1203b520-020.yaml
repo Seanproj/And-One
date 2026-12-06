@@ -1,0 +1,25 @@
+# 출처: Kith 상품 페이지(가격), Sneaker News(날짜·판매 방식).
+draft: true
+brand: asics
+collaborators: [kith]
+model: GEL-LYTE III Remastered
+name: Ronnie Fieg for ASICS GEL-LYTE III Remastered "Darth Vader"
+category: sneaker
+nickname: Darth Vader
+styleCode: 1203B520-020
+# 컬러: Castlerock
+release:
+  date: 2026-11-25
+  dateConfidence: confirmed
+  prices:
+    - { amount: 220, currency: USD, region: US }
+  retailers:
+    - { name: Kith, url: https://kith.com/products/ai1203b520-020, region: GLOBAL }
+  drops:
+    - { region: UK, date: 2026-11-20, method: in-store, retailer: Kith London, note: 런던 매장 선발매 }
+    - { region: US, date: 2026-11-25, time: '11:00', method: raffle, retailer: Kith, note: 'Kith 매장·웹·앱 드로우 (미국 동부 시간)' }
+sources:
+  - name: Kith — Ronnie Fieg for ASICS GEL-LYTE III Remastered
+    url: https://kith.com/products/ai1203b520-020
+  - name: Sneaker News — Kith × Star Wars × ASICS GEL-LYTE III "Vader"
+    url: https://sneakernews.com/2026/11/18/kith-star-wars-asics-gel-lyte-iii-vader-2026/

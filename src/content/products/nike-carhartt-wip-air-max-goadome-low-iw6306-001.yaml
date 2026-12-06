@@ -1,0 +1,22 @@
+# 출처: Nike SNKRS 런치 페이지(가격·날짜), Complex·Gear Patrol(조기 발매·컬러 수).
+# 컬러 3개: Black/Twilight Marsh(IW6306-001), Light British Tan/Twilight Marsh(IW6306-200), Carhartt WIP 단독 1종.
+draft: true
+brand: nike
+collaborators: [carhartt-wip]
+model: Air Max Goadome Low
+name: Carhartt WIP × Nike Air Max Goadome Low "Black"
+category: sneaker
+styleCode: IW6306-001
+release:
+  date: 2026-11-20
+  dateConfidence: confirmed
+  prices:
+    - { amount: 190, currency: USD, region: US }
+  retailers:
+    - { name: Nike SNKRS, url: https://www.nike.com/launch/r/IW6306-001, region: GLOBAL }
+    - { name: Carhartt WIP, url: https://us.carhartt-wip.com, region: GLOBAL }
+sources:
+  - name: Nike SNKRS — IW6306-001
+    url: https://www.nike.com/launch/r/IW6306-001
+  - name: Complex — Carhartt WIP × Nike Air Max Goadome Low
+    url: https://complex.com/sneakers/a/victor-deng/carhartt-wip-nike-air-max-goadome-low-release-date
