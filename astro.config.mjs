@@ -5,9 +5,9 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // 배포처별로 빌드 환경 변수로 바꾼다 (docs/DEPLOY.md).
-// - Cloudflare Pages: 기본값 그대로 (루트 배포). TODO: 실제 도메인이 정해지면 교체
+// - Cloudflare (Workers 정적 배포): 기본값 그대로 (루트 배포). 개인 도메인을 연결하면 교체
 // - GitHub Pages: SITE_URL=https://seanproj.github.io BASE_PATH=/And-One (.github/workflows/pages.yml)
-const SITE = process.env.SITE_URL ?? 'https://and-one.pages.dev';
+const SITE = process.env.SITE_URL ?? 'https://and-one.slow-news.workers.dev';
 const BASE = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
