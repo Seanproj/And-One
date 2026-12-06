@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: SITE.name,
     description: SITE.tagline,
-    site: new URL(import.meta.env.BASE_URL, context.site ?? 'https://and-one.pages.dev').href,
+    site: new URL(import.meta.env.BASE_URL, context.site ?? 'https://and-one.sean1027-lee.workers.dev').href,
     customData: '<language>ko</language>',
     items: articles.map((a) => ({
       title: a.data.title,

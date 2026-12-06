@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://and-one.pages.dev/sitemap-index.xml
+Sitemap: https://and-one.sean1027-lee.workers.dev/sitemap-index.xml
