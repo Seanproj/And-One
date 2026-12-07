@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
-import FeedTabs from '../components/FeedTabs.astro';
 import FeedGrid from '../components/FeedGrid.astro';
 import { articleTopics, getArticles } from '../lib/content';
 
@@ -12,8 +11,7 @@ const articles = all.filter((a) => topics.get(a.id) === 'sneakers');
 
 <BaseLayout title="Sneakers" description="스니커즈 — 발매, 모델의 역사, 협업, 신어 본 기록.">
   <PageHead title="Sneakers" lead="스니커즈 — 발매, 모델의 역사, 협업, 신어 본 기록." />
-  <section class="wrap mt-10" aria-label="Sneakers 글">
-    <FeedTabs current="sneakers" />
+  <section class="wrap mt-2" aria-label="Sneakers 글">
     <FeedGrid articles={articles} topics={topics} />
   </section>
 </BaseLayout>
