@@ -50,18 +50,14 @@
 | 섹션 | 주소 | 지금 들어 있는 초안 |
 |---|---|---|
 | 01 BRAND FILE | [/sections/brand-file/](https://seanproj.github.io/And-One/sections/brand-file/) | Stüssy 브랜드 파일 |
-| 02 SNEAKER CULTURE | [/sections/sneaker-culture/](https://seanproj.github.io/And-One/sections/sneaker-culture/) | adidas Samba 이야기 |
-| 03 STREET STYLE | [/sections/street-style/](https://seanproj.github.io/And-One/sections/street-style/) | 겨울 레이어링 × 로우 스니커즈 |
-| 04 COLLABORATION | [/sections/collaboration/](https://seanproj.github.io/And-One/sections/collaboration/) | Nike × Stüssy 기록 |
+| 02 SNEAKER CULTURE | [/sections/sneaker-culture/](https://seanproj.github.io/And-One/sections/sneaker-culture/) | (초안 삭제됨) |
+| 03 STREET STYLE | [/sections/street-style/](https://seanproj.github.io/And-One/sections/street-style/) | (초안 삭제됨) |
+| 04 COLLABORATION | [/sections/collaboration/](https://seanproj.github.io/And-One/sections/collaboration/) | (초안 삭제됨) |
 | 05 PRODUCT STUDY | [/sections/product-study/](https://seanproj.github.io/And-One/sections/product-study/) | SAMPLE만 있음 → 질문지 답변 후 실제 글 작성 |
-| 06 THE LATEST | [/sections/the-latest/](https://seanproj.github.io/And-One/sections/the-latest/) | 2026 W49 주간 소식 5건 |
+| 06 THE LATEST | [/sections/the-latest/](https://seanproj.github.io/And-One/sections/the-latest/) | (초안 삭제됨) |
 
 기사 바로가기:
 - [Stüssy 브랜드 파일](https://seanproj.github.io/And-One/articles/stussy-brand-file/)
-- [adidas Samba](https://seanproj.github.io/And-One/articles/adidas-samba-history/)
-- [Nike × Stüssy](https://seanproj.github.io/And-One/articles/nike-stussy-collaboration/)
-- [THE LATEST W49](https://seanproj.github.io/And-One/articles/the-latest-w49/)
-- [겨울 레이어링](https://seanproj.github.io/And-One/articles/winter-layering-low-sneakers/)
 - [PRODUCT STUDY 샘플](https://seanproj.github.io/And-One/articles/sample-product-study/)
 
 ### 2-2. 찾는 곳 — 아카이브
@@ -126,11 +122,11 @@
 ### 휴대폰에서
 - [ ] 홈을 열었을 때 첫 화면에 로고와 커버 기사가 바로 보이는가
 - [ ] 섹션 띠(01–06)를 옆으로 밀어 끝까지 갈 수 있는가. 오른쪽 끝이 흐리게 처리되어 "더 있다"는 게 느껴지는가
-- [ ] 기사 본문 글자 크기와 줄 간격이 편한가 (Samba 글처럼 긴 글로)
+- [ ] 기사 본문 글자 크기와 줄 간격이 편한가 (긴 글로)
 - [ ] 기사 하단 **Share** 버튼 → 휴대폰 공유 창이 뜨는가. **Copy link** → "링크를 복사했습니다"가 뜨는가
 - [ ] RELEASES의 **캘린더 구독** → 캘린더 앱에 ZX 8000(12.04), AJ11(12.12)이 들어오는가
 - [ ] 메뉴·푸터 링크를 손가락으로 누르기 편한가
-- [ ] 인스타그램 카드 이미지([예시](https://seanproj.github.io/And-One/ig/adidas-samba-history.png))를 저장해 피드 미리보기로 보았을 때 어떤가
+- [ ] 인스타그램 카드 이미지(기사 주소 뒤 `/ig/<기사주소>.png`)를 저장해 피드 미리보기로 보았을 때 어떤가
 - [ ] 카카오톡에 기사 링크를 보냈을 때 미리보기 카드가 뜨는가
 
 ### PC에서
